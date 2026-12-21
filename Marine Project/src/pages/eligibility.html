@@ -1,0 +1,114 @@
+---
+title: Check Your Eligibility | XYZ Maritime Careers
+description: A quick, preliminary Merchant Navy eligibility check for Deck, Marine Engineering, ETO, GP Rating and Catering courses.
+nav: eligibility
+og_image: port-aerial
+---
+    <section class="page-hero page-hero--short" aria-labelledby="page-title">
+      <div class="page-hero__media">{{photo:port-aerial|100vw|eager}}</div>
+      <div class="container page-hero__content">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="{{root}}">Home</a><span aria-hidden="true">/</span><span aria-current="page">Eligibility</span></nav>
+        <h1 id="page-title">Check your eligibility</h1>
+        <p class="lede">Answer a few questions for a preliminary check against indicative criteria. It takes about a minute.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Eligibility checker">
+      <div class="container form-layout">
+        <form class="form-card" id="eligibility-form" novalidate data-contact-url="{{root}}contact/">
+          <h2>Your details</h2>
+          <p>Fields marked <span class="req" aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+
+          <div class="error-summary" role="alert" tabindex="-1" hidden>
+            <h3>Please check the following</h3>
+            <ul></ul>
+          </div>
+
+          <div class="form-grid">
+            <div class="field field--full">
+              <label for="e-name">Full name <span class="req" aria-hidden="true">*</span></label>
+              <input id="e-name" name="fullName" type="text" autocomplete="name" required aria-describedby="e-name-error">
+              <p class="field__error" id="e-name-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="e-age">Age (years) <span class="req" aria-hidden="true">*</span></label>
+              <input id="e-age" name="age" type="number" inputmode="decimal" min="14" max="45" step="0.5" required aria-describedby="e-age-error">
+              <p class="field__error" id="e-age-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="e-phone">Contact number <span class="req" aria-hidden="true">*</span></label>
+              <input id="e-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="e-phone-error">
+              <p class="field__error" id="e-phone-error" hidden></p>
+            </div>
+            <div class="field field--full">
+              <label for="e-course">Preferred course <span class="req" aria-hidden="true">*</span></label>
+              <select id="e-course" name="course" required aria-describedby="e-course-error">
+                <option value="">Choose a course</option>
+                <option value="deck">Deck Officer (B.Sc Nautical Science / DNS)</option>
+                <option value="engine">Marine Engineering (B.Tech)</option>
+                <option value="eto">Electro-Technical Officer (ETO)</option>
+                <option value="gp">GP Rating</option>
+                <option value="catering">Catering (CCMC)</option>
+              </select>
+              <p class="field__error" id="e-course-error" hidden></p>
+            </div>
+            <div class="field field--full">
+              <label for="e-stream">Highest qualification or stream <span class="req" aria-hidden="true">*</span></label>
+              <select id="e-stream" name="stream" required aria-describedby="e-stream-error">
+                <option value="">Choose one</option>
+                <option value="10th">10th pass</option>
+                <option value="12pcm">12th with Physics, Chemistry and Maths</option>
+                <option value="12other">12th in another stream</option>
+                <option value="graduate-pcm">Graduate (studied PCM in 12th)</option>
+                <option value="graduate-other">Graduate (other)</option>
+              </select>
+              <p class="field__error" id="e-stream-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="e-tenth">10th percentage <span class="req" aria-hidden="true">*</span></label>
+              <input id="e-tenth" name="tenth" type="number" inputmode="decimal" min="0" max="100" step="0.01" required aria-describedby="e-tenth-error">
+              <p class="field__error" id="e-tenth-error" hidden></p>
+            </div>
+            <div class="field" data-show-for="stream:12pcm stream:12other stream:graduate-pcm stream:graduate-other" hidden>
+              <label for="e-twelfth">12th percentage</label>
+              <input id="e-twelfth" name="twelfth" type="number" inputmode="decimal" min="0" max="100" step="0.01" aria-describedby="e-twelfth-error">
+              <p class="field__error" id="e-twelfth-error" hidden></p>
+            </div>
+            <div class="field" data-field="pcm" data-show-for="deck engine" data-require-both hidden>
+              <label for="e-pcm">PCM average in 12th (%) <span class="req" aria-hidden="true">*</span></label>
+              <input id="e-pcm" name="pcm" type="number" inputmode="decimal" min="0" max="100" step="0.01" aria-describedby="e-pcm-hint e-pcm-error">
+              <p class="field__hint" id="e-pcm-hint">Average of Physics, Chemistry and Maths marks.</p>
+              <p class="field__error" id="e-pcm-error" hidden></p>
+            </div>
+            <div class="field" data-show-for="deck engine gp">
+              <label for="e-english">English percentage</label>
+              <input id="e-english" name="english" type="number" inputmode="decimal" min="0" max="100" step="0.01" aria-describedby="e-english-hint e-english-error">
+              <p class="field__hint" id="e-english-hint">From 10th or 12th, whichever is higher.</p>
+              <p class="field__error" id="e-english-error" hidden></p>
+            </div>
+            <div class="field" data-field="degree" data-show-for="eto" hidden>
+              <label for="e-degree">Degree or diploma <span class="req" aria-hidden="true">*</span></label>
+              <select id="e-degree" name="degree" aria-describedby="e-degree-error">
+                <option value="">Choose one</option>
+                <option value="electrical">Electrical or Electronics engineering</option>
+                <option value="other-eng">Another engineering branch</option>
+                <option value="none">No engineering degree or diploma</option>
+              </select>
+              <p class="field__error" id="e-degree-error" hidden></p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn--navy" type="submit">Check eligibility</button>
+          </div>
+          <p class="form-legal">This is a preliminary check only. Final eligibility depends on the Directorate General of Shipping, the Indian Maritime University and the institute. Your details stay in your browser and are not sent anywhere.</p>
+        </form>
+
+        <div class="result" id="eligibility-result" aria-live="polite">
+          <div class="result__empty">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M15.8 8.2l-2.1 5.5-5.5 2.1 2.1-5.5z"/></svg>
+            <p>Your preliminary result will appear here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
