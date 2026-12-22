@@ -29,7 +29,8 @@ og_image: hero
         </svg>
 
         <div class="voyage__view" data-voyage-view>
-          <div class="voyage__poster">{{photo:bridge-crew|60vw|eager}}</div>
+          <div class="voyage__poster"><picture><source media="(max-width: 760px)" srcset="{{root}}assets/img/hero-ship-960.webp 960w, {{root}}assets/img/hero-ship.webp 1529w" sizes="100vw"><img src="{{root}}assets/img/hero-ship-wide.webp" width="3058" height="1505" alt="" fetchpriority="high" decoding="async"></picture></div>
+          <p class="voyage__loading" aria-hidden="true"><span></span>Loading 3D ship…</p>
           <canvas class="voyage__canvas" aria-hidden="true"></canvas>
           <div class="voyage__shade" aria-hidden="true"></div>
         </div>

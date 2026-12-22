@@ -37,7 +37,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); }
   });
-  window.addEventListener('resize', function () { if (window.innerWidth > 1320) setMenu(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1360) setMenu(false); });
 
   /* ---------- Hero image fade-in ---------- */
   // The headline animates in with CSS; the photo fades in once it has loaded.

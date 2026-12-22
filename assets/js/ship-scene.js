@@ -1,4 +1,4 @@
-/* XYZ — real-time 3D voyage for the homepage.
+/* Real-time 3D voyage for the ship tour page.
    A 240 m container ship, modelled in code at real-world scale, sails a reflective
    ocean in late-afternoon light. Scrolling moves the camera between departments.
    If WebGL is unavailable, the photo poster underneath stays visible. */
@@ -58,7 +58,7 @@ function init() {
   // failIfMajorPerformanceCaveat: no 3D at all on software rendering; the photo stays instead.
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
   const tier = gpuTier(renderer, small);
-  if (tier === 'off') { renderer.dispose(); return; }
+  if (tier === 'off') { renderer.dispose(); section.classList.add('no-3d'); return; }
   const Q = {
     high: { pr: 1.25, prMin: 0.8, ao: true, msaa: 4, bloom: true, shadow: 2048, shadowEvery: 2, refl: 640, reflEvery: 1 },
     mid: { pr: 1.0, prMin: 0.7, ao: false, msaa: 4, bloom: true, shadow: 2048, shadowEvery: 3, refl: 512, reflEvery: 2 },
@@ -567,7 +567,7 @@ function buildShip(body) {
   rail([[-HL + 0.4, DECK, hullW(-HL + 0.4, DECK) - 0.15], [-HL + 0.4, DECK, -hullW(-HL + 0.4, DECK) + 0.15]]);
 
   /* --- Hull markings: company name amidships and on the transom --- */
-  const nameTex = textTexture('XYZ', 2048, 512, '800 400px "Manrope", "Segoe UI", Arial, sans-serif', '#ecebe6', 60);
+  const nameTex = textTexture('', 2048, 512, '800 400px "Manrope", "Segoe UI", Arial, sans-serif', '#ecebe6', 60);
   const decal = (w, h, tex) => new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.7, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 });
   const nameMat = decal(0, 0, nameTex);
   [1, -1].forEach((sd) => {
@@ -719,7 +719,7 @@ function buildShip(body) {
   const capX = FUN_X - fH * 0.1;
   box(9.0, 0.2, 5.8, std(0x0b0b0c, 0.9, 0.2), capX, FUN_TOP - 0.1, 0, body);
   [[-1.8, -1.2], [-1.8, 1.2], [0.6, 0]].forEach(([dx, dz], i) => cyl(0.45 + (i === 2 ? 0.2 : 0), 0.45 + (i === 2 ? 0.2 : 0), 2.4, std(0x2a2826, 0.7, 0.5), capX + dx, FUN_TOP + 1, dz, body, 16));
-  const funLogo = decal(0, 0, textTexture('XYZ', 1024, 256, '800 190px "Manrope", "Segoe UI", Arial, sans-serif', '#d6ae55', 24));
+  const funLogo = decal(0, 0, textTexture('', 1024, 256, '800 190px "Manrope", "Segoe UI", Arial, sans-serif', '#d6ae55', 24));
   [1, -1].forEach((sd) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 0.9), funLogo);
     m.position.set(FUN_X - 9 * 0.1, DECK + 20 + 9, sd * 3.13); if (sd < 0) m.rotation.y = Math.PI;
@@ -1036,7 +1036,7 @@ function containerTextures() {
   const g = c.getContext('2d');
   const rnd = seeded(3);
   const code = () => {
-    const pre = ['XYZU', 'XYZU', 'TRKU', 'OCNU', 'MRLU'][Math.floor(rnd() * 5)];
+    const pre = ['SEAU', 'SEAU', 'TRKU', 'OCNU', 'MRLU'][Math.floor(rnd() * 5)];
     return pre + ' ' + String(Math.floor(100000 + rnd() * 899999)) + ' ' + Math.floor(rnd() * 10);
   };
   for (let r = 0; r < 4; r++) {
@@ -1208,5 +1208,5 @@ function proceduralWaterNormals() {
 }
 
 if (section && canvas && !saveData) {
-  try { init(); } catch (err) { console.warn('3D voyage unavailable:', err); }
+  try { init(); } catch (err) { section.classList.add('no-3d'); console.warn('3D voyage unavailable:', err); }
 }

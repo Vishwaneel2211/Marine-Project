@@ -510,7 +510,7 @@ main :focus-visible { outline-color: var(--ocean-2); }
 .voyage { position: relative; background: var(--navy); color: var(--white); }
 .voyage__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; isolation: isolate; }
 .voyage__poster, .voyage__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.voyage__poster img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+.voyage__poster img { width: 100%; height: 100%; object-fit: cover; object-position: 75% 50%; }
 .voyage__canvas { display: block; opacity: 0; transition: opacity 1.6s var(--ease); }
 .voyage.is-3d .voyage__canvas { opacity: 1; }
 .voyage.is-3d .voyage__poster { visibility: hidden; }
@@ -899,7 +899,7 @@ html:has(body.home) { scroll-snap-type: y proximity; scroll-padding-top: 0; }
 .main-nav .sub-menu { position: absolute; left: -12px; top: calc(100% + 6px); z-index: 5; display: grid; gap: 0; min-width: 250px; padding: 10px; list-style: none; background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow-lg); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .25s var(--ease), transform .3s var(--ease), visibility 0s linear .3s; }
 .main-nav .sub-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
 .has-sub.is-open > .sub-menu { opacity: 1; visibility: visible; transform: none; transition: opacity .25s var(--ease), transform .3s var(--ease), visibility 0s; }
-@media (hover: hover) and (min-width: 1321px) {
+@media (hover: hover) and (min-width: 1361px) {
   .has-sub:hover > .sub-menu { opacity: 1; visibility: visible; transform: none; transition: opacity .25s var(--ease), transform .3s var(--ease), visibility 0s; }
   .has-sub:hover .nav-chev { transform: rotate(180deg); }
 }
@@ -1217,7 +1217,7 @@ html:has(body.home) { scroll-snap-type: y proximity; scroll-padding-top: 0; }
 }
 
 /* Mobile menu: dropdown becomes an inline list */
-@media (max-width: 1320px) {
+@media (max-width: 1360px) {
   .main-nav li.has-sub { flex-wrap: wrap; }
   .main-nav li.has-sub > a { flex: 1; }
   .sub-toggle { width: 52px; height: 60px; margin: 0; border-bottom: 1px solid var(--line-dark); border-radius: 0; }
@@ -1235,20 +1235,19 @@ html:has(body.home) { scroll-snap-type: y proximity; scroll-padding-top: 0; }
 }
 
 /* ---------- Responsive ---------- */
-@media (min-width: 1321px) { .header-phone { display: none; } }
+@media (min-width: 1361px) { .header-phone { display: none; } }
 @media (max-width: 1560px) {
   .main-nav a:not(.btn) { padding: 0 7px; font-size: .875rem; }
   .header-cta { padding: 0 16px; }
   .main-nav a:not(.btn)::after { left: 8px; right: 8px; }
   .header-inner { gap: 18px; }
-  .site-header .header-inner { max-width: 1440px; }
   .logo__text { font-size: 1.2rem; }
   .logo__mark { width: 34px; height: 34px; }
   .main-nav ul { gap: 0; }
   .main-nav a:not(.btn) { padding: 0 6px; font-size: .84rem; }
   .sub-toggle { margin-left: -4px; width: 22px; }
 }
-@media (max-width: 1320px) {
+@media (max-width: 1360px) {
   .menu-toggle { display: grid; }
   .header-cta { display: none; }
   .main-nav {
@@ -1324,4 +1323,21 @@ html:has(body.home) { scroll-snap-type: y proximity; scroll-padding-top: 0; }
 .panel-dark .contact-list { margin-top: 24px; }
 /* backdrop-filter would make the header the containing block of the fixed mobile menu */
 body.menu-open .site-header { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--navy); }
-@media (max-width: 1320px) { .main-nav a:not(.btn) { display: flex; } }
+@media (max-width: 1360px) { .main-nav a:not(.btn) { display: flex; } }
+
+/* Header: wider bar so nine links and the CTA fit at every desktop width */
+.site-header .header-inner { max-width: 1440px; }
+@media (min-width: 1561px) and (max-width: 1799px) {
+  .logo__text { font-size: 1.3rem; }
+  .main-nav a:not(.btn) { padding: 0 7px; font-size: .875rem; }
+  .main-nav a:not(.btn)::after { left: 7px; right: 7px; }
+  .header-inner { gap: 18px; }
+}
+
+/* Ship tour: loading badge until the 3D scene draws its first frame */
+.voyage__loading { position: absolute; left: 50%; transform: translateX(-50%); bottom: 32px; z-index: 3; display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 999px; background: rgba(10, 35, 66, .72); color: #DCE8F4; font-size: .8125rem; font-weight: 600; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); pointer-events: none; animation: loadGone .4s 40s forwards; }
+.voyage__loading span { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(63, 162, 242, .35); border-top-color: var(--gold); animation: spin .9s linear infinite; }
+.voyage.is-3d .voyage__loading, .voyage.no-3d .voyage__loading, .no-js .voyage__loading { display: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes loadGone { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .voyage__loading span { animation: none; } }

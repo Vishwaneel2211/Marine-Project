@@ -215,6 +215,13 @@ def build():
         page = page.replace("{{breadcrumb}}", meta.get("crumb", ""))
         page = page.replace("{{content}}", body)
         page = expand(page, root)
+        # Inline the 3D scene. Browsers refuse to load a module script file when a page is
+        # opened straight from disk (file://), but an inline module still runs there.
+        scene_tag = f'<script type="module" src="{root}assets/js/ship-scene.js"></script>'
+        if scene_tag in page:
+            scene = (ROOT / "assets/js/ship-scene.js").read_text(encoding="utf-8")
+            assert "</script" not in scene.lower()
+            page = page.replace(scene_tag, f'<script type="module">\n{scene}\n</script>')
         # Cache-bust CSS and JS so visitors always get the latest version.
         for asset in ("assets/css/site.css", "assets/js/site.js", "assets/js/ship-scene.js"):
             digest = hashlib.md5((ROOT / asset).read_bytes()).hexdigest()[:8]
