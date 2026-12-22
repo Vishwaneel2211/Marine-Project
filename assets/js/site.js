@@ -1,4 +1,4 @@
-/* XYZ Maritime Careers — shared site behaviour */
+/* Merchant Navy career consultancy — shared site behaviour */
 (function () {
   'use strict';
 
@@ -37,7 +37,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); }
   });
-  window.addEventListener('resize', function () { if (window.innerWidth > 1180) setMenu(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1320) setMenu(false); });
 
   /* ---------- Hero image fade-in ---------- */
   // The headline animates in with CSS; the photo fades in once it has loaded.
@@ -224,23 +224,7 @@
     } else select(first);
   }
 
-  /* ---------- Subtle 3D depth: card tilt and hero parallax ---------- */
-  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (finePointer && !reduced) {
-    $$('.course-card, .fee-card, .value, .tl-item__body, .aside-card').forEach(function (el) {
-      el.setAttribute('data-tilt', '');
-      el.addEventListener('pointermove', function (e) {
-        var r = el.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-        el.style.transition = 'transform .12s linear, box-shadow .4s';
-        el.style.transform = 'perspective(900px) rotateX(' + (-py * 5).toFixed(2) + 'deg) rotateY(' + (px * 6).toFixed(2) + 'deg) translateY(-3px)';
-      });
-      el.addEventListener('pointerleave', function () {
-        el.style.transition = 'transform .6s cubic-bezier(.22,.61,.36,1), box-shadow .4s';
-        el.style.transform = '';
-      });
-    });
-  }
+  /* ---------- Gentle hero photo drift on inner pages ---------- */
   var heroPhoto = $('.page-hero__media img');
   if (heroPhoto && !reduced) {
     var pTick = false;
@@ -248,7 +232,7 @@
       pTick = false;
       var y = window.scrollY;
       if (y > window.innerHeight * 1.2) return;
-      heroPhoto.style.transform = 'translate3d(0,' + (y * 0.28).toFixed(1) + 'px,0) scale(' + (1.06 + y * 0.00008).toFixed(4) + ')';
+      heroPhoto.style.transform = 'translate3d(0,' + (y * 0.15).toFixed(1) + 'px,0) scale(' + (1.06 + y * 0.00008).toFixed(4) + ')';
     }
     window.addEventListener('scroll', function () { if (!pTick) { pTick = true; requestAnimationFrame(parallax); } }, { passive: true });
     parallax();
@@ -310,213 +294,155 @@
   });
   var PHONE_RE = /^(\+?91)?[6-9]\d{9}$/;
   function phoneOk(v) { return PHONE_RE.test(v.replace(/[\s-]/g, '')); }
-  function pct(v) { var n = Number(v); return v !== '' && !isNaN(n) && n >= 0 && n <= 100; }
   var whatsapp = document.body.getAttribute('data-whatsapp') || '';
-  function waLink(text) { return 'https://wa.me/' + whatsapp + '?text=' + encodeURIComponent(text); }
-  var COURSE_LABEL = {
-    deck: 'Deck Officer (B.Sc Nautical Science / DNS)',
-    engine: 'Marine Engineering (B.Tech / GME)',
-    eto: 'Electro-Technical Officer (ETO)',
-    gp: 'GP Rating',
-    catering: 'Catering (CCMC)',
-    unsure: 'Not sure yet'
-  };
 
-  /* ---------- WhatsApp buttons ---------- */
+  /* ---------- WhatsApp buttons (only rendered once a number is configured) ---------- */
   $$('[data-whatsapp-link]').forEach(function (a) {
-    a.href = waLink(a.getAttribute('data-whatsapp-link') || 'Hello XYZ, I would like Merchant Navy career guidance.');
-    a.target = '_blank';
-    a.rel = 'noopener';
+    if (!whatsapp) return;
+    a.href = 'https://wa.me/' + whatsapp + '?text=' + encodeURIComponent(a.getAttribute('data-whatsapp-link') || 'Hello, I would like Merchant Navy career guidance.');
+    a.target = '_blank'; a.rel = 'noopener';
   });
 
-  /* ---------- Contact / counselling form ---------- */
-  var cForm = $('#contact-form');
-  if (cForm) {
-    var params = new URLSearchParams(location.search);
-    var pre = params.get('course');
-    if (pre && cForm.elements.course.querySelector('option[value="' + pre + '"]')) cForm.elements.course.value = pre;
-
-    var cRules = {
-      name: function (v) { return v.length >= 2 || 'Enter your full name.'; },
-      phone: function (v) { return phoneOk(v) || 'Enter a 10-digit Indian mobile number, for example 98765 43210.'; },
-      email: function (v) { return v === '' || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || 'Enter an email address like name@example.com, or leave it blank.'; },
-      course: function (v) { return !!v || 'Choose the course you are interested in, or "Not sure yet".'; },
-      consent: function (v) { return v === true || 'Tick the box so a counsellor can contact you.'; }
-    };
-    liveValidate(cForm, cRules);
-    var cSummary = $('.error-summary', cForm);
-    var cSuccess = $('#contact-success');
-    cForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!validateAll(cForm, cRules, cSummary)) return;
-      var d = {
-        name: cForm.elements.name.value.trim(), phone: cForm.elements.phone.value.trim(), email: cForm.elements.email.value.trim(),
-        course: COURSE_LABEL[cForm.elements.course.value], message: cForm.elements.message.value.trim()
-      };
-      var btn = $('[type="submit"]', cForm);
-      btn.disabled = true; btn.textContent = 'Sending…';
-      // Front-end only: connect a form service or CRM here to receive enquiries.
-      setTimeout(function () {
-        var text = 'Hello XYZ, I would like free counselling.\nName: ' + d.name + '\nPhone: ' + d.phone +
-          (d.email ? '\nEmail: ' + d.email : '') + '\nCourse: ' + d.course + (d.message ? '\nMessage: ' + d.message : '');
-        $('[data-success-name]', cSuccess).textContent = d.name.split(' ')[0];
-        $('[data-success-phone]', cSuccess).textContent = d.phone;
-        $('[data-success-wa]', cSuccess).href = waLink(text);
-        cForm.hidden = true;
-        cSuccess.hidden = false;
-        cSuccess.focus();
-        btn.disabled = false; btn.textContent = 'Send enquiry';
-      }, reduced ? 100 : 700);
-    });
-    var again = $('[data-again]', cSuccess);
-    if (again) again.addEventListener('click', function () {
-      cForm.reset(); cSuccess.hidden = true; cForm.hidden = false; cForm.elements.name.focus();
-    });
-  }
-
-  /* ---------- Eligibility checker ----------
-     Indicative criteria only. Verify every value against the current
-     DG Shipping circular and the institute's prospectus before publishing.
-     Use null where a requirement has not been confirmed yet.           */
+  /* ---------- Enquiry forms ----------
+     Every form with [data-enquiry-form] is validated here. Submissions are sent
+     to window.SITE_FORMS.endpoint (see assets/js/form-config.js). While no
+     endpoint is set, nothing is sent and the visitor is told so honestly. */
   var RULES = {
-    deck: { label: 'Deck Officer (B.Sc Nautical Science / DNS)', ageMin: 17, ageMax: 25, needs: '12pcm', pcmMin: 60, engMin: 50, tenthMin: null },
-    engine: { label: 'Marine Engineering (B.Tech)', ageMin: 17, ageMax: 25, needs: '12pcm', pcmMin: 60, engMin: 50, tenthMin: null },
-    eto: { label: 'Electro-Technical Officer (ETO)', ageMin: null, ageMax: null, needs: 'degree-electrical', pcmMin: null, engMin: null, tenthMin: null },
-    gp: { label: 'GP Rating', ageMin: 17.5, ageMax: 25, needs: '10th', pcmMin: null, engMin: 40, tenthMin: 40 },
-    catering: { label: 'Catering (CCMC)', ageMin: null, ageMax: null, needs: '10th', pcmMin: null, engMin: null, tenthMin: null }
+    name: function (v) { return v.length >= 2 || 'Enter your full name.'; },
+    phone: function (v) { return phoneOk(v) || 'Enter a 10-digit mobile number, for example 98765 43210.'; },
+    email: function (v, el) {
+      if (v === '') return el.required ? 'Enter your email address.' : true;
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || 'Enter an email address like name@example.com.';
+    },
+    education: function (v) { return !!v || 'Choose your current education level.'; },
+    course: function (v) { return !!v || 'Choose a course, or "Not sure yet".'; },
+    city: function (v) { return v.length >= 2 || 'Enter your city or state.'; },
+    year: function (v) {
+      var n = +v, now = new Date().getFullYear();
+      return (/^\d{4}$/.test(v) && n >= now - 15 && n <= now + 4) || 'Enter a 4-digit year, for example ' + now + '.';
+    },
+    consent: function (v) { return v === true || 'Tick the box so we can contact you about your enquiry.'; }
   };
-  var eForm = $('#eligibility-form');
-  if (eForm) {
-    var eOut = $('#eligibility-result');
-    var conds = $$('[data-show-for]', eForm);
-    function syncConditional() {
-      var course = eForm.elements.course.value;
-      var stream = eForm.elements.stream.value;
-      conds.forEach(function (el) {
-        var list = el.getAttribute('data-show-for').split(' ');
-        var show = list.indexOf(course) > -1 || list.indexOf('stream:' + stream) > -1;
-        if (el.hasAttribute('data-require-both')) show = list.indexOf(course) > -1 && stream !== '10th';
-        el.hidden = !show;
+  var cfg = window.SITE_FORMS || {};
+  var params = new URLSearchParams(location.search);
+  $$('[data-enquiry-form]').forEach(function (form) {
+    var rules = {};
+    Object.keys(RULES).forEach(function (k) {
+      var el = form.elements[k];
+      if (el && el.type !== 'hidden' && (el.required || k === 'email')) rules[k] = RULES[k];
+    });
+    var pre = params.get('course');
+    if (pre && form.elements.course && form.elements.course.tagName === 'SELECT' && form.elements.course.querySelector('option[value="' + pre + '"]')) form.elements.course.value = pre;
+    liveValidate(form, rules);
+    var summary = $('.error-summary', form);
+    var success = form.nextElementSibling && form.nextElementSibling.hasAttribute('data-form-success') ? form.nextElementSibling : null;
+    var btn = $('[type="submit"]', form), label = btn.textContent;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!validateAll(form, rules, summary)) return;
+      var data = { form: form.getAttribute('data-enquiry-form'), page: location.pathname, submitted: new Date().toISOString() };
+      Array.prototype.forEach.call(form.elements, function (el) {
+        if (!el.name) return;
+        data[el.name] = el.type === 'checkbox' ? el.checked : el.value.trim();
+      });
+      btn.disabled = true; btn.textContent = 'Sending…';
+      function done(sent) {
+        btn.disabled = false; btn.textContent = label;
+        if (!success) return;
+        $('[data-form-offline]', success).hidden = sent;
+        $('[data-form-sent]', success).hidden = !sent;
+        form.hidden = true; success.hidden = false; success.focus();
+      }
+      if (!cfg.endpoint) { setTimeout(function () { done(false); }, reduced ? 50 : 500); return; }
+      var headers = { 'Content-Type': 'application/json', 'Accept': 'application/json' };
+      Object.keys(cfg.headers || {}).forEach(function (h) { headers[h] = cfg.headers[h]; });
+      fetch(cfg.endpoint, { method: 'POST', headers: headers, body: JSON.stringify(data) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); done(true); })
+        .catch(function () {
+          btn.disabled = false; btn.textContent = label;
+          $('ul', summary).innerHTML = '<li>Sorry, your enquiry could not be sent. Please try again, or contact us by phone or email.</li>';
+          summary.hidden = false; summary.focus();
+        });
+    });
+    if (success) {
+      var again = $('[data-form-again]', success);
+      if (again) again.addEventListener('click', function () {
+        form.reset(); success.hidden = true; form.hidden = false;
+        var first = form.querySelector('input:not([type=hidden]), select, textarea'); if (first) first.focus();
       });
     }
-    eForm.addEventListener('change', syncConditional);
-    syncConditional();
+  });
 
-    var eRules = {
-      fullName: function (v) { return v.length >= 2 || 'Enter your full name.'; },
-      age: function (v) { var n = Number(v); return (v !== '' && n >= 14 && n <= 45) || 'Enter your age in years, for example 18.'; },
-      course: function (v) { return !!v || 'Choose the course you are interested in.'; },
-      stream: function (v) { return !!v || 'Choose your highest qualification or stream.'; },
-      tenth: function (v) { return pct(v) || 'Enter your 10th percentage, between 0 and 100.'; },
-      twelfth: function (v) { return v === '' || pct(v) || 'Enter a percentage between 0 and 100, or leave it blank.'; },
-      pcm: function (v) { return pct(v) || 'Enter your PCM average, between 0 and 100.'; },
-      english: function (v) { return v === '' || pct(v) || 'Enter a percentage between 0 and 100, or leave it blank.'; },
-      degree: function (v) { return !!v || 'Choose your degree or diploma.'; },
-      phone: function (v) { return phoneOk(v) || 'Enter a 10-digit Indian mobile number, for example 98765 43210.'; }
-    };
-    liveValidate(eForm, eRules);
-    var eSummary = $('.error-summary', eForm);
+  /* ---------- Navigation dropdowns ---------- */
+  $$('.sub-toggle').forEach(function (t) {
+    var li = t.parentElement;
+    function set(open) { t.setAttribute('aria-expanded', String(open)); li.classList.toggle('is-open', open); }
+    t.addEventListener('click', function (e) { e.stopPropagation(); set(t.getAttribute('aria-expanded') !== 'true'); });
+    li.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); t.focus(); } });
+    li.addEventListener('focusout', function (e) { if (!li.contains(e.relatedTarget)) set(false); });
+    document.addEventListener('click', function (e) { if (!li.contains(e.target)) set(false); });
+  });
 
-    eForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      syncConditional();
-      if (!validateAll(eForm, eRules, eSummary)) return;
-      var f = eForm.elements;
-      var d = {
-        name: f.fullName.value.trim(), age: Number(f.age.value), course: f.course.value, stream: f.stream.value,
-        tenth: Number(f.tenth.value), twelfth: f.twelfth.value === '' ? null : Number(f.twelfth.value),
-        pcm: $('[data-field="pcm"]', eForm).hidden ? null : Number(f.pcm.value),
-        english: f.english.value === '' ? null : Number(f.english.value),
-        degree: $('[data-field="degree"]', eForm).hidden ? null : f.degree.value
-      };
-      var r = RULES[d.course];
-      var out = [];
-      function add(s, t, x) { out.push({ s: s, t: t, x: x }); }
-
-      // Age
-      if (r.ageMin == null) add('info', 'Age', 'Age limits for this course are being confirmed. A counsellor will check this with you.');
-      else if (d.age >= r.ageMin && d.age <= r.ageMax) add('pass', 'Age', d.age + ' is within the indicative ' + r.ageMin + ' to ' + r.ageMax + ' year range.');
-      else if (d.age < r.ageMin) add('warn', 'Age', 'The indicative minimum is ' + r.ageMin + '. You can start preparing now.');
-      else add('fail', 'Age', 'The indicative upper limit is ' + r.ageMax + ' years.');
-
-      // Qualification
-      if (r.needs === '12pcm') {
-        if (d.stream === '12pcm' || d.stream === 'graduate-pcm') add('pass', 'Qualification', 'This course needs 12th with Physics, Chemistry and Maths, which you have.');
-        else add('fail', 'Qualification', 'This course needs 12th with Physics, Chemistry and Maths.');
-        if (d.pcm != null) {
-          if (d.pcm >= r.pcmMin) add('pass', 'PCM average', d.pcm + '% meets the indicative ' + r.pcmMin + '% minimum.');
-          else add('fail', 'PCM average', 'The indicative minimum is ' + r.pcmMin + '% in PCM.');
-        }
-      } else if (r.needs === 'degree-electrical') {
-        if (d.degree === 'electrical') add('pass', 'Qualification', 'A degree or diploma in Electrical or Electronics engineering is the usual entry route.');
-        else if (d.degree) add('fail', 'Qualification', 'ETO entry usually needs a degree or diploma in Electrical or Electronics engineering.');
-      } else {
-        add('pass', 'Qualification', '10th pass is the usual entry level for this course.');
-        if (r.tenthMin != null) {
-          if (d.tenth >= r.tenthMin) add('pass', '10th marks', d.tenth + '% meets the indicative ' + r.tenthMin + '% minimum.');
-          else add('warn', '10th marks', 'The indicative minimum is ' + r.tenthMin + '%. Some institutes may differ.');
-        }
-      }
-
-      // English
-      if (r.engMin != null) {
-        if (d.english == null) add('info', 'English', 'Add your English marks to check the indicative ' + r.engMin + '% minimum.');
-        else if (d.english >= r.engMin) add('pass', 'English', d.english + '% meets the indicative ' + r.engMin + '% minimum.');
-        else add('fail', 'English', 'The indicative minimum in English is ' + r.engMin + '%.');
-      }
-      add('info', 'Medical fitness', 'All sea-going courses need a medical and eyesight test by a DG-approved doctor.');
-
-      var fails = out.filter(function (c) { return c.s === 'fail'; }).length;
-      var warns = out.filter(function (c) { return c.s === 'warn'; }).length;
-      var head = fails ? 'Some requirements are not met yet' : (warns ? 'Likely eligible, with points to confirm' : 'You appear to meet the indicative criteria');
-      var sub = 'Preliminary assessment for ' + esc(r.label) + ', ' + esc(d.name.split(' ')[0]) + '.';
-      var msg = 'Hello XYZ, I checked my eligibility for ' + r.label + '. Name: ' + d.name + ', age ' + d.age + ', 10th ' + d.tenth + '%' + (d.pcm != null ? ', PCM ' + d.pcm + '%' : '') + '.';
-      var icon = { pass: '✓', warn: '!', fail: '×', info: 'i' };
-      eOut.innerHTML =
-        '<div class="result-card" tabindex="-1">' +
-        '<h2>' + head + '</h2><p>' + sub + '</p>' +
-        '<ul class="checks">' + out.map(function (c) {
-          return '<li class="s-' + c.s + '"><i aria-hidden="true">' + icon[c.s] + '</i><div><strong>' + c.t + '</strong><span>' + c.x + '</span></div></li>';
-        }).join('') + '</ul>' +
-        '<p class="note">This is a preliminary assessment only. Final eligibility depends on the Directorate General of Shipping, the Indian Maritime University and the institute\'s own requirements.</p>' +
-        '<div class="form-actions"><a class="btn btn--navy" href="' + esc($('[data-contact-url]').getAttribute('data-contact-url')) + '?course=' + d.course + '">Book free counselling</a>' +
-        '<a class="btn btn--whatsapp" target="_blank" rel="noopener" href="' + esc(waLink(msg)) + '">Discuss on WhatsApp</a></div>' +
-        '</div>';
-      var card = $('.result-card', eOut);
-      card.focus({ preventScroll: true });
-      if (window.innerWidth <= 900) card.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  /* ---------- Course directory filter ---------- */
+  var grid = $('[data-course-grid]');
+  if (grid) {
+    var status = $('[data-filter-status]');
+    $$('[data-filter]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.getAttribute('data-filter'), shown = 0;
+        $$('[data-filter]').forEach(function (o) { var on = o === b; o.classList.toggle('is-active', on); o.setAttribute('aria-pressed', String(on)); });
+        $$('.course-card', grid).forEach(function (c) {
+          var show = f === 'all' || c.getAttribute('data-dept') === f;
+          c.hidden = !show;
+          if (show) { shown++; c.classList.remove('is-in'); void c.offsetWidth; c.classList.add('is-in'); }
+        });
+        if (status) status.textContent = shown + (shown === 1 ? ' course' : ' courses') + ' shown';
+      });
     });
   }
 
-  /* ---------- Course finder (courses page) ---------- */
-  var finder = $('#course-finder');
-  if (finder) {
-    var fOut = $('.finder__result', finder);
-    var base = finder.getAttribute('data-base');
-    var MAP = {
-      deck: { t: 'Deck Officer', u: 'deck-officer/', x: 'B.Sc Nautical Science (3 years) or DNS (1 year) after 12th with PCM.' },
-      engine: { t: 'Marine Engineering', u: 'marine-engineering/', x: 'B.Tech Marine Engineering (4 years) after 12th with PCM, or GME (1 year) for mechanical engineering graduates.' },
-      eto: { t: 'Electro-Technical Officer', u: 'eto/', x: 'A short pre-sea ETO course for Electrical and Electronics engineering graduates.' },
-      gp: { t: 'GP Rating', u: 'gp-rating/', x: 'A 6-month pre-sea course after 10th, for work on deck and in the engine room.' },
-      catering: { t: 'Catering (CCMC)', u: 'catering/', x: 'A 6-month course after 10th for the ship\'s galley and catering department.' }
-    };
-    function suggest() {
-      var q = finder.querySelector('[name="f-qual"]').value;
-      var i = finder.querySelector('[name="f-interest"]').value;
-      if (!q || !i) { fOut.hidden = true; return; }
-      var k;
-      if (i === 'hospitality') k = 'catering';
-      else if (q === '10th' || q === '12other') k = 'gp';
-      else if (q === 'grad-elec') k = i === 'machines' ? 'eto' : 'deck';
-      else if (q === 'grad-mech') k = i === 'navigate' ? 'deck' : 'engine';
-      else if (i === 'handson') k = 'gp';
-      else k = i === 'navigate' ? 'deck' : 'engine';
-      var m = MAP[k];
-      var extra = (q === '10th' || q === '12other') && (i === 'navigate' || i === 'machines')
-        ? ' Officer courses need 12th with PCM, so GP Rating is the usual way in; ratings can later progress through sea service and exams.' : '';
-      fOut.innerHTML = '<h3>Suggested: ' + m.t + '</h3><p>' + m.x + extra + '</p><a class="link-arrow link-arrow--light" href="' + base + m.u + '">View ' + m.t + ' course</a>';
-      fOut.hidden = false;
-    }
-    finder.addEventListener('change', suggest);
+  /* ---------- Text search for institutes and FAQs ---------- */
+  function searchable(input, items, empty) {
+    if (!input) return;
+    input.addEventListener('input', function () {
+      var q = input.value.trim().toLowerCase(), n = 0;
+      items.forEach(function (it) { var ok = !q || it.textContent.toLowerCase().indexOf(q) > -1; it.hidden = !ok; if (ok) n++; });
+      if (empty) empty.hidden = n > 0;
+    });
   }
+  searchable($('[data-inst-search]'), $$('[data-inst]'), $('[data-inst-empty]'));
+  searchable($('[data-faq-search]'), $$('[data-faq]'), $('[data-faq-empty]'));
+
+  /* ---------- Smooth accordion open/close ---------- */
+  if (!reduced) {
+    $$('details.acc').forEach(function (d) {
+      var sum = $('summary', d), body = $('.acc__body', d);
+      sum.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (d.open) {
+          body.style.height = body.scrollHeight + 'px';
+          requestAnimationFrame(function () { body.style.height = '0px'; });
+          body.addEventListener('transitionend', function te() { body.removeEventListener('transitionend', te); d.open = false; body.style.height = ''; });
+        } else {
+          d.open = true; body.style.height = '0px';
+          requestAnimationFrame(function () { body.style.height = body.scrollHeight + 'px'; });
+          body.addEventListener('transitionend', function te() { body.removeEventListener('transitionend', te); body.style.height = ''; });
+        }
+      });
+    });
+  }
+
+  /* ---------- Route line and timeline draw as they scroll into view ---------- */
+  $$('[data-route], [data-timeline]').forEach(function (el) {
+    if (reduced) { el.style.setProperty('--p', 1); return; }
+    var tick = false;
+    function upd() {
+      tick = false;
+      var r = el.getBoundingClientRect(), vh = window.innerHeight;
+      var p = Math.min(1, Math.max(0, (vh * 0.8 - r.top) / (r.height + vh * 0.2)));
+      el.style.setProperty('--p', p.toFixed(3));
+    }
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+  });
 })();

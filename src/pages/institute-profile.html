@@ -1,0 +1,44 @@
+---
+title: Institute Profile Template | [CONSULTANCY NAME]
+description: Template for a verified maritime institute profile: location, official contact, programmes, admission information and official links.
+nav: institutes
+body_class: 
+og_image: port-ships
+---
+    <section class="page-hero page-hero--short" aria-labelledby="page-title">
+      <div class="page-hero__media">{{photo:port-ships|100vw|eager}}</div>
+      <div class="container page-hero__content">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="{{root}}index.html">Home</a><span aria-hidden="true">/</span><a href="{{root}}institutes.html">Institutes</a><span aria-hidden="true">/</span><span aria-current="page">Institute profile</span></nav>
+        <p class="hero__kicker">Institute profile</p>
+        <h1 id="page-title">[INSTITUTE NAME]</h1>
+        <p class="lede">Profile template. Each detail is published only after it has been confirmed from an official source.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Institute details">
+      <div class="container detail">
+        <div class="prose" data-reveal>
+          <div class="note" role="note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg><p>Confirm current course availability, approvals, fees and admission dates directly with the institute and the relevant official authority.</p></div>
+          <h2>Location and official contact</h2>
+          <p>Address: {{ph:INSTITUTE ADDRESS}}<br>Official website: {{ph:OFFICIAL LINK}}<br>Admissions contact: {{ph:OFFICIAL CONTACT}}</p>
+          <h2>Programmes and approval status</h2>
+          <div class="table-wrap"><table class="compare compare--sm">
+            <caption class="sr-only">Programmes and verification details</caption>
+            <thead><tr><th scope="col">Programme</th><th scope="col">Approval / affiliation</th><th scope="col">Source</th><th scope="col">Date checked</th></tr></thead>
+            <tbody><tr><th scope="row">{{ph:PROGRAMME}}</th><td>{{ph:STATUS}}</td><td>{{ph:SOURCE}}</td><td>{{ph:DATE}}</td></tr></tbody>
+          </table></div>
+          <h2>Admission information</h2>
+          <p>{{ph:ADMISSION PROCESS, FROM THE OFFICIAL NOTICE}}</p>
+          <h2>Fees</h2>
+          <p>Shown only if confirmed: {{ph:VERIFIED FEES, DATE, INCLUSIONS / EXCLUSIONS}}</p>
+          <h2>Accommodation</h2>
+          <p>Shown only if confirmed: {{ph:ACCOMMODATION DETAILS}}</p>
+        </div>
+        <aside class="aside-card on-dark" aria-label="Get help">
+          <h2>Questions about this institute?</h2>
+          <p>We can help you understand the information and what to check.</p>
+          <a class="btn btn--gold" href="{{root}}contact.html">Send an Enquiry</a>
+          <a class="btn btn--outline-light" href="{{root}}institutes.html">Back to directory</a>
+        </aside>
+      </div>
+    </section>

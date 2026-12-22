@@ -1,216 +1,145 @@
 ---
-title: Merchant Navy Courses | XYZ Maritime Careers
-description: Compare Merchant Navy courses after 10th, 12th and graduation: Deck Officer, Marine Engineering, ETO, GP Rating and Catering, with duration and indicative eligibility.
+title: Merchant Navy Courses | [CONSULTANCY NAME]
+description: Compare Merchant Navy programmes: GP Rating, DNS, B.Sc. Nautical Science, B.Tech Marine Engineering, ETO and maritime catering.
 nav: courses
+body_class: 
 og_image: bridge-crew
 ---
-    <section class="page-hero" aria-labelledby="page-title">
+    <section class="page-hero page-hero--short" aria-labelledby="page-title">
       <div class="page-hero__media">{{photo:bridge-crew|100vw|eager}}</div>
       <div class="container page-hero__content">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="{{root}}">Home</a><span aria-hidden="true">/</span><span aria-current="page">Courses</span></nav>
-        <h1 id="page-title">Merchant Navy courses</h1>
-        <p class="lede">Every route into the Merchant Navy, grouped by department, with duration, indicative eligibility and where each one leads.</p>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="{{root}}index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Courses</span></nav>
+        <p class="hero__kicker">Courses</p>
+        <h1 id="page-title">Compare Merchant Navy Courses</h1>
+        <p class="lede">These programmes lead to different departments and have different entry routes and durations. Open any course for a full, plain-English guide.</p>
       </div>
     </section>
 
-    <section class="section section--tight section--white" aria-labelledby="finder-title">
+    <section class="section" aria-labelledby="dir-title">
       <div class="container">
-        <form class="finder" id="course-finder" data-base="{{root}}courses/" onsubmit="return false" data-reveal>
-          <h2 id="finder-title">Not sure where to start?</h2>
-          <p>Answer two questions to see the course that usually fits. A counsellor will confirm it with you.</p>
-          <div class="finder__grid">
-            <div class="field">
-              <label for="f-qual">Your highest qualification</label>
-              <select id="f-qual" name="f-qual">
-                <option value="">Choose one</option>
-                <option value="10th">10th pass</option>
-                <option value="12pcm">12th with Physics, Chemistry and Maths</option>
-                <option value="12other">12th in another stream</option>
-                <option value="grad-mech">Mechanical engineering degree</option>
-                <option value="grad-elec">Electrical or Electronics engineering degree or diploma</option>
-              </select>
+        <div class="note" role="note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg><p>Course names, durations, eligibility, medical and eyesight standards, fees and admission processes can change and differ by programme and institute. Items marked <span class="tbv">To be verified</span> must be checked against current notices from the Directorate General of Shipping (DGS), the Indian Maritime University (IMU) and the institute.</p></div>
+        <div class="dir-head" data-reveal>
+          <h2 id="dir-title">Course directory</h2>
+          <div class="filters" role="group" aria-label="Filter courses by department"><button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All courses</button><button type="button" class="filter" data-filter="deck" aria-pressed="false">Deck</button><button type="button" class="filter" data-filter="engine" aria-pressed="false">Engine</button><button type="button" class="filter" data-filter="electrical" aria-pressed="false">Electrical</button><button type="button" class="filter" data-filter="ratings" aria-pressed="false">Ratings</button><button type="button" class="filter" data-filter="catering" aria-pressed="false">Catering</button></div>
+        </div>
+        <p class="sr-only" aria-live="polite" data-filter-status></p>
+        <div class="course-grid" data-course-grid>
+          <article class="course-card" data-dept="ratings" data-reveal style="--i:0">
+            <a class="course-card__media" href="{{root}}gp-rating.html" tabindex="-1" aria-hidden="true">{{photo:deck-rope|(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw}}<span class="course-card__duration">6 months</span></a>
+            <div class="course-card__body">
+              <p class="course-card__dept"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-2.5 5h-13z"/><path d="M6 15V10h9l3 5M9 10V6h4v4"/></svg>Deck and engine (ratings)</p>
+              <h3><a href="{{root}}gp-rating.html">GP Rating (General Purpose Rating)</a></h3>
+              <p class="course-card__desc">A pre-sea course that prepares you to work as a rating, a crew member who supports officers on deck and in the engine room.</p>
+              <dl>
+                <div><dt>Duration</dt><dd>6 months {{tbv}}</dd></div>
+                <div><dt>Entry qualification</dt><dd>10th pass {{tbv}}</dd></div>
+                <div><dt>Type</dt><dd>Pre-sea training course</dd></div>
+              </dl>
+              <a class="link-arrow" href="{{root}}gp-rating.html">View Details<span class="sr-only"> for GP Rating</span></a>
             </div>
-            <div class="field">
-              <label for="f-interest">What interests you most?</label>
-              <select id="f-interest" name="f-interest">
-                <option value="">Choose one</option>
-                <option value="navigate">Navigating and commanding a ship</option>
-                <option value="machines">Engines, machinery and electrical systems</option>
-                <option value="handson">Hands-on work and going to sea quickly</option>
-                <option value="hospitality">Cooking and hospitality</option>
-              </select>
+          </article>
+          <article class="course-card" data-dept="deck" data-reveal style="--i:1">
+            <a class="course-card__media" href="{{root}}dns.html" tabindex="-1" aria-hidden="true">{{photo:bridge-crew|(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw}}<span class="course-card__duration">1 year</span></a>
+            <div class="course-card__body">
+              <p class="course-card__dept"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21M8 10h8M4.5 13.5A7.5 7.5 0 0 0 12 21a7.5 7.5 0 0 0 7.5-7.5"/></svg>Deck</p>
+              <h3><a href="{{root}}dns.html">DNS (Diploma in Nautical Science)</a></h3>
+              <p class="course-card__desc">A one-year diploma that begins the deck officer route, usually followed by onboard training as a deck cadet.</p>
+              <dl>
+                <div><dt>Duration</dt><dd>1 year {{tbv}}</dd></div>
+                <div><dt>Entry qualification</dt><dd>12th with Physics, Chemistry and Mathematics (PCM) {{tbv}}</dd></div>
+                <div><dt>Type</dt><dd>Diploma</dd></div>
+              </dl>
+              <a class="link-arrow" href="{{root}}dns.html">View Details<span class="sr-only"> for DNS</span></a>
             </div>
-          </div>
-          <div class="finder__result" aria-live="polite" hidden></div>
-        </form>
+          </article>
+          <article class="course-card" data-dept="deck" data-reveal style="--i:2">
+            <a class="course-card__media" href="{{root}}bsc-nautical-science.html" tabindex="-1" aria-hidden="true">{{photo:officers-nav|(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw}}<span class="course-card__duration">3 years</span></a>
+            <div class="course-card__body">
+              <p class="course-card__dept"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M15.8 8.2l-2.1 5.5-5.5 2.1 2.1-5.5z"/></svg>Deck</p>
+              <h3><a href="{{root}}bsc-nautical-science.html">B.Sc. Nautical Science</a></h3>
+              <p class="course-card__desc">A degree programme in navigation, ship handling, cargo work and safety, leading towards the deck officer route.</p>
+              <dl>
+                <div><dt>Duration</dt><dd>3 years {{tbv}}</dd></div>
+                <div><dt>Entry qualification</dt><dd>12th with PCM {{tbv}}</dd></div>
+                <div><dt>Type</dt><dd>Degree</dd></div>
+              </dl>
+              <a class="link-arrow" href="{{root}}bsc-nautical-science.html">View Details<span class="sr-only"> for B.Sc. Nautical Science</span></a>
+            </div>
+          </article>
+          <article class="course-card" data-dept="engine" data-reveal style="--i:0">
+            <a class="course-card__media" href="{{root}}btech-marine-engineering.html" tabindex="-1" aria-hidden="true">{{photo:engine-pipes|(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw}}<span class="course-card__duration">4 years</span></a>
+            <div class="course-card__body">
+              <p class="course-card__dept"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/></svg>Engine</p>
+              <h3><a href="{{root}}btech-marine-engineering.html">B.Tech Marine Engineering</a></h3>
+              <p class="course-card__desc">An engineering degree in ship machinery, propulsion and power systems, leading towards the marine engineer route.</p>
+              <dl>
+                <div><dt>Duration</dt><dd>4 years {{tbv}}</dd></div>
+                <div><dt>Entry qualification</dt><dd>12th with PCM {{tbv}}</dd></div>
+                <div><dt>Type</dt><dd>Degree</dd></div>
+              </dl>
+              <a class="link-arrow" href="{{root}}btech-marine-engineering.html">View Details<span class="sr-only"> for B.Tech Marine Engineering</span></a>
+            </div>
+          </article>
+          <article class="course-card" data-dept="electrical" data-reveal style="--i:1">
+            <a class="course-card__media" href="{{root}}eto.html" tabindex="-1" aria-hidden="true">{{photo:switchboard|(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw}}<span class="course-card__duration">About 4 months</span></a>
+            <div class="course-card__body">
+              <p class="course-card__dept"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Electrical / electro-technical</p>
+              <h3><a href="{{root}}eto.html">ETO (Electro-Technical Officer) course</a></h3>
+              <p class="course-card__desc">A pre-sea course for engineering graduates who want to look after a ship's electrical, electronic and automation systems.</p>
+              <dl>
+                <div><dt>Duration</dt><dd>About 4 months {{tbv}}</dd></div>
+                <div><dt>Entry qualification</dt><dd>Degree or diploma in electrical or electronics engineering {{tbv}}</dd></div>
+                <div><dt>Type</dt><dd>Pre-sea training course</dd></div>
+              </dl>
+              <a class="link-arrow" href="{{root}}eto.html">View Details<span class="sr-only"> for ETO</span></a>
+            </div>
+          </article>
+          <article class="course-card" data-dept="catering" data-reveal style="--i:2">
+            <a class="course-card__media" href="{{root}}catering.html" tabindex="-1" aria-hidden="true">{{photo:galley|(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw}}<span class="course-card__duration">6 months</span></a>
+            <div class="course-card__body">
+              <p class="course-card__dept"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14h10v6H7z"/><path d="M7 14a4 4 0 1 1 1.5-7.7A4 4 0 0 1 15.5 6 4 4 0 1 1 17 14"/></svg>Catering and hospitality</p>
+              <h3><a href="{{root}}catering.html">CCMC (Certificate Course in Maritime Catering)</a></h3>
+              <p class="course-card__desc">A course in shipboard cooking, food hygiene and hospitality for work in the galley and catering team.</p>
+              <dl>
+                <div><dt>Duration</dt><dd>6 months {{tbv}}</dd></div>
+                <div><dt>Entry qualification</dt><dd>10th pass {{tbv}}</dd></div>
+                <div><dt>Type</dt><dd>Certificate course</dd></div>
+              </dl>
+              <a class="link-arrow" href="{{root}}catering.html">View Details<span class="sr-only"> for Catering (CCMC)</span></a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="section" aria-label="Courses by department">
+    <section class="section section--white" aria-labelledby="table-title">
       <div class="container">
-        <nav class="chips" aria-label="Jump to a department">
-          <a href="#deck">Deck</a>
-          <a href="#engine">Engine</a>
-          <a href="#electrical">Electrical</a>
-          <a href="#ratings">Ratings</a>
-          <a href="#catering">Catering</a>
-        </nav>
-
-        <p class="note">Eligibility shown is indicative and changes from year to year. Always confirm against the current Directorate General of Shipping notice and the institute's prospectus. Items marked <span class="tbc">to be confirmed</span> are still being verified.</p>
-
-        <div class="category" id="deck">
-          <div class="category__head" data-reveal>
-            <h2>Deck department</h2>
-            <p>Deck officers navigate the ship, handle cargo operations and lead the deck crew. The path leads to Master (Captain).</p>
-          </div>
-          <div class="course-grid">
-            <article class="course-card" data-reveal>
-              <div class="course-card__media">{{photo:officers-nav|(max-width: 640px) 100vw, (max-width: 1120px) 50vw, 33vw}}<span class="course-card__duration"><b>3</b> years</span></div>
-              <div class="course-card__body">
-                <p class="course-card__dept">Degree, after 12th</p>
-                <h3>B.Sc Nautical Science</h3>
-                <p class="course-card__desc">Degree programme with pre-sea training, followed by sea time as a deck cadet.</p>
-                <dl>
-                  <div><dt>Indicative eligibility</dt><dd>12th with PCM, 60% in PCM, 50% in English, age 17 to 25.</dd></div>
-                  <div><dt>Leads to</dt><dd>Deck Cadet, then Third Officer after the CoC exam.</dd></div>
-                </dl>
-                <a class="link-arrow" href="{{root}}courses/deck-officer/">Learn more</a>
-              </div>
-            </article>
-            <article class="course-card" data-reveal>
-              <div class="course-card__media">{{photo:ship-aerial|(max-width: 640px) 100vw, (max-width: 1120px) 50vw, 33vw}}<span class="course-card__duration"><b>1</b> year</span></div>
-              <div class="course-card__body">
-                <p class="course-card__dept">Diploma, after 12th</p>
-                <h3>Diploma in Nautical Science (DNS)</h3>
-                <p class="course-card__desc">One-year pre-sea diploma, usually taken with a shipping company sponsorship.</p>
-                <dl>
-                  <div><dt>Indicative eligibility</dt><dd>12th with PCM, 60% in PCM, 50% in English, age 17 to 25.</dd></div>
-                  <div><dt>Leads to</dt><dd>Deck Cadet, then Third Officer after the CoC exam.</dd></div>
-                </dl>
-                <a class="link-arrow" href="{{root}}courses/deck-officer/">Learn more</a>
-              </div>
-            </article>
-          </div>
+        <div class="section-head" data-reveal>
+          <p class="kicker kicker--blue">At a glance</p>
+          <h2 id="table-title">All courses in one table</h2>
+          <p>A course, a qualification, a department and a job role are different things. This table shows how they connect.</p>
         </div>
-
-        <div class="category" id="engine">
-          <div class="category__head" data-reveal>
-            <h2>Engine department</h2>
-            <p>Marine engineers operate and maintain the main engine, generators and all machinery on board. The path leads to Chief Engineer.</p>
-          </div>
-          <div class="course-grid">
-            <article class="course-card" data-reveal>
-              <div class="course-card__media">{{photo:engine-wheel|(max-width: 640px) 100vw, (max-width: 1120px) 50vw, 33vw}}<span class="course-card__duration"><b>4</b> years</span></div>
-              <div class="course-card__body">
-                <p class="course-card__dept">Degree, after 12th</p>
-                <h3>B.Tech Marine Engineering</h3>
-                <p class="course-card__desc">Four-year engineering degree with workshop and simulator training.</p>
-                <dl>
-                  <div><dt>Indicative eligibility</dt><dd>12th with PCM, 60% in PCM, 50% in English, age 17 to 25.</dd></div>
-                  <div><dt>Leads to</dt><dd>Trainee Marine Engineer, then Fourth Engineer after the CoC exam.</dd></div>
-                </dl>
-                <a class="link-arrow" href="{{root}}courses/marine-engineering/">Learn more</a>
-              </div>
-            </article>
-            <article class="course-card" data-reveal>
-              <div class="course-card__media">{{photo:engine-pipes|(max-width: 640px) 100vw, (max-width: 1120px) 50vw, 33vw}}<span class="course-card__duration"><b>1</b> year</span></div>
-              <div class="course-card__body">
-                <p class="course-card__dept">For graduates</p>
-                <h3>Graduate Marine Engineering (GME)</h3>
-                <p class="course-card__desc">One-year conversion course for mechanical engineering graduates.</p>
-                <dl>
-                  <div><dt>Indicative eligibility</dt><dd>B.E. or B.Tech in Mechanical engineering. Marks and age limit: <span class="tbc">to be confirmed</span></dd></div>
-                  <div><dt>Leads to</dt><dd>Trainee Marine Engineer, then Fourth Engineer after the CoC exam.</dd></div>
-                </dl>
-                <a class="link-arrow" href="{{root}}courses/marine-engineering/">Learn more</a>
-              </div>
-            </article>
-          </div>
+        <div class="table-wrap" data-reveal>
+          <table class="compare">
+            <caption class="sr-only">Summary of Merchant Navy courses</caption>
+            <thead><tr><th scope="col">Course</th><th scope="col">Type</th><th scope="col">Department</th><th scope="col">Planned duration</th><th scope="col">Entry qualification</th></tr></thead>
+            <tbody><tr><th scope="row"><a href="{{root}}gp-rating.html">GP Rating</a></th><td>Pre-sea training course</td><td>Deck and engine (ratings)</td><td>6 months {{tbv}}</td><td>10th pass {{tbv}}</td></tr><tr><th scope="row"><a href="{{root}}dns.html">DNS</a></th><td>Diploma</td><td>Deck</td><td>1 year {{tbv}}</td><td>12th with Physics, Chemistry and Mathematics (PCM) {{tbv}}</td></tr><tr><th scope="row"><a href="{{root}}bsc-nautical-science.html">B.Sc. Nautical Science</a></th><td>Degree</td><td>Deck</td><td>3 years {{tbv}}</td><td>12th with PCM {{tbv}}</td></tr><tr><th scope="row"><a href="{{root}}btech-marine-engineering.html">B.Tech Marine Engineering</a></th><td>Degree</td><td>Engine</td><td>4 years {{tbv}}</td><td>12th with PCM {{tbv}}</td></tr><tr><th scope="row"><a href="{{root}}eto.html">ETO</a></th><td>Pre-sea training course</td><td>Electrical / electro-technical</td><td>About 4 months {{tbv}}</td><td>Degree or diploma in electrical or electronics engineering {{tbv}}</td></tr><tr><th scope="row"><a href="{{root}}catering.html">Catering (CCMC)</a></th><td>Certificate course</td><td>Catering and hospitality</td><td>6 months {{tbv}}</td><td>10th pass {{tbv}}</td></tr></tbody>
+          </table>
         </div>
-
-        <div class="category" id="electrical">
-          <div class="category__head" data-reveal>
-            <h2>Electrical department</h2>
-            <p>Electro-Technical Officers look after the ship's electrical power, electronics, automation and navigation equipment.</p>
-          </div>
-          <div class="course-grid">
-            <article class="course-card" data-reveal>
-              <div class="course-card__media">{{photo:switchboard|(max-width: 640px) 100vw, (max-width: 1120px) 50vw, 33vw}}<span class="course-card__duration"><b>4</b> months (approx.)</span></div>
-              <div class="course-card__body">
-                <p class="course-card__dept">For graduates and diploma holders</p>
-                <h3>Electro-Technical Officer (ETO)</h3>
-                <p class="course-card__desc">Pre-sea ETO course covering marine electrical systems and safety.</p>
-                <dl>
-                  <div><dt>Indicative eligibility</dt><dd>Degree or diploma in Electrical or Electronics engineering. Age limit: <span class="tbc">to be confirmed</span></dd></div>
-                  <div><dt>Leads to</dt><dd>Trainee ETO, then ETO after sea service and certification.</dd></div>
-                </dl>
-                <a class="link-arrow" href="{{root}}courses/eto/">Learn more</a>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <div class="category" id="ratings">
-          <div class="category__head" data-reveal>
-            <h2>Ratings</h2>
-            <p>Ratings are skilled crew who work on deck or in the engine room under the officers. This is the quickest route to sea after 10th.</p>
-          </div>
-          <div class="course-grid">
-            <article class="course-card" data-reveal>
-              <div class="course-card__media">{{photo:deck-rope|(max-width: 640px) 100vw, (max-width: 1120px) 50vw, 33vw}}<span class="course-card__duration"><b>6</b> months</span></div>
-              <div class="course-card__body">
-                <p class="course-card__dept">After 10th</p>
-                <h3>General Purpose (GP) Rating</h3>
-                <p class="course-card__desc">Pre-sea course for work in both the deck and engine departments.</p>
-                <dl>
-                  <div><dt>Indicative eligibility</dt><dd>10th pass with 40% marks and 40% in English, age 17.5 to 25.</dd></div>
-                  <div><dt>Leads to</dt><dd>Trainee rating on deck or in the engine room.</dd></div>
-                </dl>
-                <a class="link-arrow" href="{{root}}courses/gp-rating/">Learn more</a>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <div class="category" id="catering">
-          <div class="category__head" data-reveal>
-            <h2>Catering department</h2>
-            <p>The catering team runs the ship's galley and provisions, keeping the crew fed and healthy at sea.</p>
-          </div>
-          <div class="course-grid">
-            <article class="course-card" data-reveal>
-              <div class="course-card__media">{{photo:galley|(max-width: 640px) 100vw, (max-width: 1120px) 50vw, 33vw}}<span class="course-card__duration"><b>6</b> months</span></div>
-              <div class="course-card__body">
-                <p class="course-card__dept">After 10th</p>
-                <h3>Certificate Course in Maritime Catering (CCMC)</h3>
-                <p class="course-card__desc">Training in galley operations, food preparation, hygiene and service.</p>
-                <dl>
-                  <div><dt>Indicative eligibility</dt><dd>10th pass. Marks and age limit: <span class="tbc">to be confirmed</span></dd></div>
-                  <div><dt>Leads to</dt><dd>Trainee in the ship's catering department.</dd></div>
-                </dl>
-                <a class="link-arrow" href="{{root}}courses/catering/">Learn more</a>
-              </div>
-            </article>
-          </div>
-        </div>
+        <p class="table-note">Other marine technical or diploma pathways may exist. We will add them once the exact programme name and details are confirmed: {{ph:OTHER PROGRAMMES}}</p>
       </div>
     </section>
 
-    <section class="section section--white" aria-labelledby="careers-title">
-      <div class="container split">
-        <figure class="split__media split__media--wide" data-reveal>
-          {{photo:crew-teal|(max-width: 900px) 100vw, 50vw}}
-        </figure>
-        <div class="split__content" data-reveal>
-          <p class="eyebrow">Career opportunities</p>
-          <h2 class="h2" id="careers-title">Where these courses lead</h2>
-          <p>Each course is the start of a career path. Officers progress through ranks by completing sea service and passing Certificate of Competency exams. Ratings can also progress with experience and further certification.</p>
-          <div class="section-foot">
-            <a class="btn btn--navy" href="{{root}}careers/">Explore career opportunities</a>
-            <a class="link-arrow" href="{{root}}eligibility/">Check your eligibility</a>
+    <section class="section section--cta">
+      <div class="container">
+        <div class="cta-strip cta-strip--lg" data-reveal>
+          <div class="cta-strip__media">{{photo:horizon|(max-width: 900px) 100vw, 34vw}}</div>
+          <svg class="cta-strip__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+          <div class="cta-strip__text">
+            <h2>Not sure which course fits you?</h2>
+            <p>Tell us about your education and interests. We will help you compare the options.</p>
           </div>
+          <div class="cta-strip__actions"><a class="btn btn--white" href="{{root}}contact.html">Ask a Counsellor <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn--outline-light" href="{{root}}eligibility.html">Check Eligibility <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         </div>
       </div>
     </section>
-
-{{include:cta}}

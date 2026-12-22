@@ -1,369 +1,312 @@
 ---
-title: XYZ Maritime Careers | Merchant Navy Career Guidance for Freshers
-description: Expert Merchant Navy career guidance for students after 10th, 12th and graduation: course selection, IMU-CET preparation, admissions and sponsorship.
+title: [CONSULTANCY NAME] | Merchant Navy Career Guidance for Freshers
+description: Exploring the Merchant Navy after 10th, 12th or graduation? Understand career options, compare suitable courses and get clear guidance on the admission process.
 nav: home
-body_class: has-voyage
-og_image: hero
+body_class: home
+og_image: sunset-ship
 ---
-    <section class="voyage" id="voyage" aria-labelledby="hero-title" data-voyage>
-      <div class="voyage__stage" data-voyage-stage>
-        <svg class="voyage__chart" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <g class="chart__grid">
-            <path d="M0 150H1440M0 300H1440M0 450H1440M0 600H1440M0 750H1440M160 0V900M400 0V900M640 0V900M880 0V900M1120 0V900M1360 0V900"/>
-          </g>
-          <g class="chart__contours">
-            <path d="M-20 210C90 170 160 120 230 160S330 260 430 230 540 120 600 70"/>
-            <path d="M-20 250C110 210 180 170 250 205S350 300 455 270 575 160 640 100"/>
-            <path d="M60 120C120 90 190 70 250 95S330 150 300 190 200 210 150 180 40 150 60 120Z"/>
-            <path d="M90 125C130 108 180 98 225 115S280 150 255 172 190 182 160 165 75 140 90 125Z"/>
-            <path d="M-20 760C120 700 220 720 300 790S420 900 520 920"/>
-            <path d="M-20 820C100 770 200 780 270 840S370 920 430 940"/>
-            <path d="M1180 820C1240 760 1320 760 1380 800S1460 870 1470 900"/>
-            <path d="M1040 900C1090 830 1180 800 1260 840"/>
-          </g>
-          <g class="chart__labels">
-            <text x="200" y="168">178</text><text x="64" y="182">50W</text><text x="340" y="182">118</text>
-            <text x="268" y="226">100</text><text x="140" y="232">BOTC</text><text x="96" y="412">1W</text>
-            <text x="632" y="430">31W</text><text x="1296" y="430">9&deg;</text><text x="1290" y="710">801N</text><text x="1360" y="880">181</text>
-          </g>
-        </svg>
-
-        <div class="voyage__view" data-voyage-view>
-          <div class="voyage__poster">{{photo:bridge-crew|60vw|eager}}</div>
-          <canvas class="voyage__canvas" aria-hidden="true"></canvas>
-          <div class="voyage__shade" aria-hidden="true"></div>
-        </div>
-
-        <div class="bridge-ring" data-bridge-ring aria-hidden="true">
-          <div class="bridge-ring__frame bridge-photo">
-            <img src="{{root}}assets/img/bridge-officer.webp" width="1024" height="1024" alt="" decoding="async" fetchpriority="high">
-            <span class="bridge-photo__sun"></span>
-            <span class="bridge-photo__glint"></span>
-          </div>
-          <div class="bridge-ring__sweep"></div>
-          <svg class="bridge-ring__dial" viewBox="-132 -132 264 264" data-dial></svg>
-          <svg class="bridge-ring__fixed" viewBox="-132 -132 264 264">
-            <circle r="100.6" class="ring-edge"/>
-            <circle r="103.5" class="ring-faint"/>
-            <text y="-122" class="ring-cardinal">N</text><text x="125" y="3" class="ring-cardinal">E</text>
-            <text y="128" class="ring-cardinal">S</text><text x="-125" y="3" class="ring-cardinal">W</text>
-          </svg>
-        </div>
-
-        <div class="voyage__hotspots" aria-hidden="true"></div>
-        <nav class="voyage__rail" aria-label="Ship tour">
-          <ol>
-            <li><a href="#tour-deck" data-rail="2"><span>01</span>Bridge</a></li>
-            <li><a href="#tour-engine" data-rail="3"><span>02</span>Engine room</a></li>
-            <li><a href="#tour-eto" data-rail="4"><span>03</span>Electronics</a></li>
-            <li><a href="#tour-gp" data-rail="5"><span>04</span>Mooring deck</a></li>
-            <li><a href="#tour-catering" data-rail="6"><span>05</span>Galley</a></li>
-          </ol>
-        </nav>
-        <p class="voyage__hud" aria-hidden="true"><span>Speed <b data-hud-speed>17.5</b> kn</span><span>Heading <b data-hud-heading>072</b>&deg;</span><span class="voyage__live">Live 3D</span></p>
+    <!-- Page 1: hero -->
+    <section class="hero hero--home" aria-labelledby="hero-title">
+      <div class="hero__media">
+        <picture>
+          <source media="(max-width: 760px)" srcset="{{root}}assets/img/hero-ship-960.webp 960w, {{root}}assets/img/hero-ship.webp 1529w" sizes="100vw">
+          <img src="{{root}}assets/img/hero-ship-wide.webp" width="3058" height="1505" alt="A loaded container ship sailing across the open sea at sunset" fetchpriority="high" decoding="async">
+        </picture>
       </div>
-
-      <div class="voyage__steps">
-        <div class="voyage__step voyage__step--hero" data-step>
-          <div class="container hero-deck">
-            <div class="hero-copy">
-              <h1 class="hero-title" id="hero-title"><span class="line"><span>Set your course /</span></span> <span class="line"><span>Command the oceans</span></span></h1>
-              <p class="hero-code">[ XYZ Merchant Navy career consultancy // Independent guidance ]</p>
-              <p class="hero-lede">Independent guidance for freshers entering the Merchant Navy. From IMU-CET preparation and course selection to sponsorship and admissions, we help you plan your career at sea with precision.</p>
-              <div class="hero__actions">
-                <a class="btn btn--gold" href="{{root}}courses/">Explore Merchant Navy Courses <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                <a class="btn btn--glass" href="{{root}}contact/">Book Free Counselling</a>
-              </div>
-            </div>
-
-            <div class="radar" data-radar>
-              <h2 class="sr-only">Your route to sea</h2>
-              <svg class="radar__art" viewBox="0 0 300 216" aria-hidden="true">
-                <circle cx="-100" cy="108" r="140" class="radar__ring radar__ring--main"/><circle cx="-100" cy="108" r="96" class="radar__ring"/>
-                <circle cx="-100" cy="108" r="186" class="radar__ring radar__ring--dash"/>
-                <path d="M-100 108L40 108M-100 108L20 30M-100 108L20 186" class="radar__spoke"/>
-                <path class="radar__trace" d="M14.2 27 A140 140 0 0 1 14.2 189" pathLength="1"/>
-              </svg>
-              <ol class="radar__steps">
-                <li style="--i:0;--x:14.2px"><a href="{{root}}process/"><span class="radar__dot"></span><span class="radar__label">01 // IMU-CET preparation</span><span class="radar__badge">Entrance exam for B.Sc, B.Tech and DNS seats</span></a></li>
-                <li style="--i:1;--x:37.4px"><a href="{{root}}sponsorship/"><span class="radar__dot"></span><span class="radar__label">02 // Sponsorship guidance</span><span class="radar__badge">Preparing for company tests and interviews</span></a></li>
-                <li style="--i:2;--x:37.4px"><a href="{{root}}process/"><span class="radar__dot"></span><span class="radar__label">03 // Pre-sea cadet training</span><span class="radar__badge">Your course at a maritime training institute</span></a></li>
-                <li style="--i:3;--x:14.2px"><a href="{{root}}careers/"><span class="radar__dot"></span><span class="radar__label">04 // Sea time &amp; officer's licence</span><span class="radar__badge">Onboard training, then the competency exams</span></a></li>
-              </ol>
-            </div>
-
-            <div class="console" data-console>
-              <div class="console__stats" aria-live="polite">
-                <div><span class="console__label">Course length</span><b data-stat="len"><span data-num>3</span><small data-unit> yrs</small></b></div>
-                <div><span class="console__label">Min. marks</span><b data-stat="marks"><span data-num>60</span><small data-unit>% PCM</small></b></div>
-                <div><span class="console__label">Entry</span><b data-stat="entry"><span data-text>After 12th</span></b></div>
-              </div>
-              <div class="console__tabs" role="tablist" aria-label="Choose a course">
-                <span class="console__glider" aria-hidden="true"></span>
-                <button type="button" role="tab" aria-selected="true" data-course="deck">Deck officer</button>
-                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-course="engine">Marine engineer</button>
-                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-course="eto">ETO</button>
-                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-course="gp">GP rating</button>
-              </div>
-              <a class="btn btn--ghost-gold console__cta" href="{{root}}eligibility/">Check eligibility <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
+      <div class="container hero__content">
+        <div class="hero__inner">
+          <p class="hero__kicker">Merchant Navy career guidance</p>
+          <h1 id="hero-title">Your Journey to a <span>Career at Sea</span> Starts Here.</h1>
+          <p class="hero__sub">Exploring the Merchant Navy after 10th, 12th or graduation? We help you understand career options, compare suitable courses and navigate the admission process with clear, personalised guidance.</p>
+          <div class="hero__actions">
+            <a class="btn btn--gold" href="{{root}}courses.html">Explore Courses <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn btn--play" href="{{root}}contact.html"><span class="btn__play" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span>Talk to a Counsellor</a>
           </div>
         </div>
-
-        <article class="voyage__step" id="tour-overview" data-step aria-labelledby="tour-overview-title">
-          <div class="container">
-            <div class="voyage__card">
-              <p class="eyebrow">Tour the ship</p>
-              <h2 id="tour-overview-title">Step aboard a working container ship</h2>
-              <p>Five departments keep a merchant ship running around the clock. Keep scrolling to visit each one and see where your career at sea could begin.</p>
-              <a class="link-arrow link-arrow--light" href="#tour-deck">Start at the bridge</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="voyage__step" id="tour-deck" data-step aria-labelledby="tour-deck-title">
-          <div class="container">
-            <div class="voyage__card">
-              <p class="voyage__count">01 <span>/ 05</span> &middot; Deck department</p>
-              <h2 id="tour-deck-title">Command the bridge</h2>
-              <p>Deck officers navigate the ship, keep watch on the bridge and manage cargo operations. It is the path that leads to Master, the captain of the ship.</p>
-              <p class="voyage__meta">B.Sc Nautical Science (3 years) or DNS (1 year), after 12th with PCM</p>
-              <a class="link-arrow link-arrow--light" href="{{root}}courses/deck-officer/">Explore Deck Officer courses</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="voyage__step" id="tour-engine" data-step aria-labelledby="tour-engine-title">
-          <div class="container">
-            <div class="voyage__card">
-              <p class="voyage__count">02 <span>/ 05</span> &middot; Engine department</p>
-              <h2 id="tour-engine-title">Power the voyage</h2>
-              <p>Below the funnel sits the engine room. Marine engineers run the main engine, generators and every machine that keeps the ship moving, with a path to Chief Engineer.</p>
-              <p class="voyage__meta">B.Tech Marine Engineering (4 years) after 12th with PCM, or GME (1 year) for mechanical graduates</p>
-              <a class="link-arrow link-arrow--light" href="{{root}}courses/marine-engineering/">Explore Marine Engineering</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="voyage__step" id="tour-eto" data-step aria-labelledby="tour-eto-title">
-          <div class="container">
-            <div class="voyage__card">
-              <p class="voyage__count">03 <span>/ 05</span> &middot; Electrical department</p>
-              <h2 id="tour-eto-title">Keep every system alive</h2>
-              <p>Radar, navigation electronics, power distribution and automation. The Electro-Technical Officer looks after all of it.</p>
-              <p class="voyage__meta">Pre-sea ETO course for Electrical and Electronics engineering graduates</p>
-              <a class="link-arrow link-arrow--light" href="{{root}}courses/eto/">Explore the ETO course</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="voyage__step" id="tour-gp" data-step aria-labelledby="tour-gp-title">
-          <div class="container">
-            <div class="voyage__card">
-              <p class="voyage__count">04 <span>/ 05</span> &middot; Ratings</p>
-              <h2 id="tour-gp-title">Hands-on from day one</h2>
-              <p>General Purpose Ratings work on deck and in the engine room: mooring, maintenance and watchkeeping support. It is the quickest route to sea after 10th.</p>
-              <p class="voyage__meta">GP Rating, 6 months, after 10th</p>
-              <a class="link-arrow link-arrow--light" href="{{root}}courses/gp-rating/">Explore GP Rating</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="voyage__step" id="tour-catering" data-step aria-labelledby="tour-catering-title">
-          <div class="container">
-            <div class="voyage__card">
-              <p class="voyage__count">05 <span>/ 05</span> &middot; Catering department</p>
-              <h2 id="tour-catering-title">The heart of life on board</h2>
-              <p>Inside the accommodation block, the catering team runs the galley and keeps the whole crew fed and well looked after on long voyages.</p>
-              <p class="voyage__meta">Certificate Course in Maritime Catering (CCMC), 6 months, after 10th</p>
-              <a class="link-arrow link-arrow--light" href="{{root}}courses/catering/">Explore the catering course</a>
-            </div>
-          </div>
-        </article>
-
-        <div class="voyage__step voyage__step--final" data-step>
-          <div class="container">
-            <div class="voyage__card voyage__card--final">
-              <p class="eyebrow">Five departments. One ship.</p>
-              <h2>Find your place on board</h2>
-              <p>Not sure which role suits you? A free counselling session will help you decide.</p>
-              <div class="hero__actions">
-                <a class="btn btn--gold" href="{{root}}courses/">View all courses</a>
-                <a class="btn btn--outline-light" href="{{root}}eligibility/">Check your eligibility</a>
-              </div>
-            </div>
-          </div>
-        </div>
+        <p class="hero__badge" aria-hidden="true"><svg class="hero__badge-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M15.8 8.2l-2.1 5.5-5.5 2.1 2.1-5.5z"/></svg><span>Your dream.<br>Our guidance.</span></p>
       </div>
+      <a class="hero__down" href="#explore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Scroll to explore</span></a>
+      <svg class="hero__wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V70C240 20 520 0 760 34s480 70 680 20v66z" fill="currentColor"/></svg>
     </section>
 
-    <!-- Why choose XYZ -->
-    <section class="section section--white" aria-labelledby="why-title">
-      <div class="container split">
-        <figure class="split__media" data-reveal>
-          {{photo:officers|(max-width: 900px) 100vw, 40vw}}
-          <figcaption>Clear, honest guidance from the first question to the day you join.</figcaption>
-        </figure>
-        <div class="split__content" data-reveal>
-          <p class="eyebrow">Why choose XYZ</p>
-          <h2 class="h2" id="why-title">Guidance built around one student at a time</h2>
-          <p>Merchant Navy admissions involve entrance tests, medical standards, approved institutes and sponsorship decisions. We help you understand each one and make choices with confidence.</p>
-          <ul class="benefits">
-            <li class="benefit">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-              <h3>Personalised career guidance</h3>
-              <p>Advice based on your marks, fitness, interests and budget.</p>
+    <!-- Page 2: courses, introduction, why speak with us, call to action -->
+    <section class="explore" id="explore" aria-label="Explore courses and how we help">
+      <svg class="explore__wheel" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v5.5M12 16.5V22M2 12h5.5M16.5 12H22M4.9 4.9l3.9 3.9M15.2 15.2l3.9 3.9M4.9 19.1l3.9-3.9M15.2 8.8l3.9-3.9"/></svg>
+      <div class="container explore__inner">
+        <div class="pathway-panel pathway-panel--stack" data-reveal>
+          <div class="pathway-panel__intro">
+            <div>
+              <p class="kicker">Explore courses</p>
+              <h2>Chart Your Course</h2>
+              <p>Programmes we can guide you on. They have different entry routes and durations, so compare them carefully.</p>
+            </div>
+            <a class="btn btn--navy btn--sm" href="{{root}}courses.html">Compare All Courses <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <ul class="path-cards path-cards--6">
+            <li>
+              <a class="path-card" href="{{root}}gp-rating.html">
+                <span class="path-card__media">{{photo:deck-rope|(max-width: 700px) 70vw, (max-width: 1200px) 30vw, 16vw}}</span>
+                <span class="path-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-2.5 5h-13z"/><path d="M6 15V10h9l3 5M9 10V6h4v4"/></svg></span>
+                <span class="path-card__body"><strong>6 months</strong><span>GP Rating</span><em class="tbv tbv--sm">To be verified</em></span>
+                <span class="path-card__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="sr-only">View details</span>
+              </a>
             </li>
-            <li class="benefit">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M15.8 8.2l-2.1 5.5-5.5 2.1 2.1-5.5z"/></svg>
-              <h3>Course selection assistance</h3>
-              <p>Compare deck, engine, electrical, rating and catering routes side by side.</p>
+            <li>
+              <a class="path-card" href="{{root}}dns.html">
+                <span class="path-card__media">{{photo:bridge-crew|(max-width: 700px) 70vw, (max-width: 1200px) 30vw, 16vw}}</span>
+                <span class="path-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21M8 10h8M4.5 13.5A7.5 7.5 0 0 0 12 21a7.5 7.5 0 0 0 7.5-7.5"/></svg></span>
+                <span class="path-card__body"><strong>1 year</strong><span>DNS</span><em class="tbv tbv--sm">To be verified</em></span>
+                <span class="path-card__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="sr-only">View details</span>
+              </a>
             </li>
-            <li class="benefit">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
-              <h3>Admission support</h3>
-              <p>Help shortlisting approved institutes and completing applications.</p>
+            <li>
+              <a class="path-card" href="{{root}}bsc-nautical-science.html">
+                <span class="path-card__media">{{photo:officers-nav|(max-width: 700px) 70vw, (max-width: 1200px) 30vw, 16vw}}</span>
+                <span class="path-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M15.8 8.2l-2.1 5.5-5.5 2.1 2.1-5.5z"/></svg></span>
+                <span class="path-card__body"><strong>3 years</strong><span>B.Sc. Nautical Science</span><em class="tbv tbv--sm">To be verified</em></span>
+                <span class="path-card__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="sr-only">View details</span>
+              </a>
             </li>
-            <li class="benefit">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-1.5Z"/><path d="M8 7h6M8 11h6"/></svg>
-              <h3>IMU-CET preparation guidance</h3>
-              <p>A study plan and practice approach for the common entrance test.</p>
+            <li>
+              <a class="path-card" href="{{root}}btech-marine-engineering.html">
+                <span class="path-card__media">{{photo:engine-pipes|(max-width: 700px) 70vw, (max-width: 1200px) 30vw, 16vw}}</span>
+                <span class="path-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/></svg></span>
+                <span class="path-card__body"><strong>4 years</strong><span>B.Tech Marine Engineering</span><em class="tbv tbv--sm">To be verified</em></span>
+                <span class="path-card__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="sr-only">View details</span>
+              </a>
             </li>
-            <li class="benefit">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="5.5"/><path d="M15.3 13.2 16.8 21 12 18.3 7.2 21l1.5-7.8"/></svg>
-              <h3>Sponsorship guidance</h3>
-              <p>Preparation for company tests, interviews and reading offer terms.</p>
+            <li>
+              <a class="path-card" href="{{root}}eto.html">
+                <span class="path-card__media">{{photo:switchboard|(max-width: 700px) 70vw, (max-width: 1200px) 30vw, 16vw}}</span>
+                <span class="path-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+                <span class="path-card__body"><strong>About 4 months</strong><span>ETO</span><em class="tbv tbv--sm">To be verified</em></span>
+                <span class="path-card__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="sr-only">View details</span>
+              </a>
             </li>
-            <li class="benefit">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13l2 2 4-4"/></svg>
-              <h3>Documentation support</h3>
-              <p>Checklists for certificates, passport, medicals and joining papers.</p>
+            <li>
+              <a class="path-card" href="{{root}}catering.html">
+                <span class="path-card__media">{{photo:galley|(max-width: 700px) 70vw, (max-width: 1200px) 30vw, 16vw}}</span>
+                <span class="path-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14h10v6H7z"/><path d="M7 14a4 4 0 1 1 1.5-7.7A4 4 0 0 1 15.5 6 4 4 0 1 1 17 14"/></svg></span>
+                <span class="path-card__body"><strong>6 months</strong><span>Catering (CCMC)</span><em class="tbv tbv--sm">To be verified</em></span>
+                <span class="path-card__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="sr-only">View details</span>
+              </a>
             </li>
           </ul>
         </div>
+
+        <div class="about-row" data-reveal>
+          <a class="about-row__media" href="{{root}}career-paths.html">
+            <img src="{{root}}assets/img/bridge-officer.webp" alt="A ship's officer in uniform on the bridge, looking out to sea" loading="lazy" decoding="async">
+            <span class="about-row__label">Explore career paths <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+          <div class="about-row__text">
+            <p class="kicker kicker--blue">Quick introduction</p>
+            <h2>A Clearer Way to Explore a Marine Career</h2>
+            <p>The Merchant Navy offers different shipboard career areas: deck, engine, electrical and catering. Each has its own courses and training.</p>
+            <p>The right pathway depends on your education, interests, eligibility and the current requirements of each programme. We help you make sense of the options.</p>
+            <a class="btn btn--navy btn--sm" href="{{root}}about.html">About Us <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="why">
+            <h2>Why Speak With Us?</h2>
+            <ul>
+            <li><span class="why__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>One-to-one guidance</li>
+            <li><span class="why__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-1.5Z"/><path d="M8 7h6M8 11h6"/></svg></span>Course information in simple language</li>
+            <li><span class="why__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M15 5h3v16H6V5h3"/><path d="M9 12l2 2 4-4"/></svg></span>Help understanding eligibility</li>
+            <li><span class="why__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>Institute research support</li>
+            <li><span class="why__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13l2 2 4-4"/></svg></span>Application guidance</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cta-strip" data-reveal>
+          <div class="cta-strip__media">{{photo:ship-wake|(max-width: 900px) 100vw, 30vw}}</div>
+          <svg class="cta-strip__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+          <div class="cta-strip__text">
+            <h2>Not sure which path is right for you?</h2>
+            <p>Speak with our team for clear, personalised guidance.</p>
+          </div>
+          <a class="btn btn--white" href="{{root}}contact.html">Talk to a Counsellor <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
       </div>
     </section>
 
-    <!-- How it works -->
-    <section class="section section--navy on-dark" aria-labelledby="how-title">
+    <!-- Career departments -->
+    <section class="section section--white" aria-labelledby="dept-title">
       <div class="container">
-        <div class="section-head section-head--split" data-reveal>
-          <div>
-            <p class="eyebrow">How it works</p>
-            <h2 id="how-title">Four steps to the right course</h2>
-          </div>
-          <p>A simple, transparent process. Your first counselling session is free and carries no obligation.</p>
+        <div class="section-head" data-reveal>
+          <p class="kicker kicker--blue">Explore career departments</p>
+          <h2 id="dept-title">Different careers on one ship</h2>
+          <p>A ship needs people with very different skills. Here are the main departments, in plain language.</p>
         </div>
-        <ol class="steps" data-reveal>
-          <li class="step">
-            <p class="step__num">Step 01</p>
-            <h3>Free counselling</h3>
-            <p>A one-to-one conversation about your education, goals and questions.</p>
+        <ul class="dept-cards">
+          <li class="dept-card" data-reveal style="--i:0">
+            <a href="{{root}}career-paths.html#deck">
+              <span class="dept-card__media">{{photo:deck-sunset|(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw}}</span>
+              <span class="dept-card__body">
+                <h3>Deck department</h3>
+                <p>Navigation, cargo operations, watchkeeping and ship safety. Deck career routes and qualifications vary, so the right entry point depends on your education.</p>
+                <span class="link-arrow">Learn about this career</span>
+              </span>
+            </a>
           </li>
-          <li class="step">
-            <p class="step__num">Step 02</p>
-            <h3>Eligibility assessment</h3>
-            <p>We review age, marks, stream and medical standards for each course.</p>
+          <li class="dept-card" data-reveal style="--i:1">
+            <a href="{{root}}career-paths.html#engine">
+              <span class="dept-card__media">{{photo:engine-wheel|(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw}}</span>
+              <span class="dept-card__body">
+                <h3>Engine department</h3>
+                <p>Operating and maintaining the engines, machinery and technical systems that keep a ship moving.</p>
+                <span class="link-arrow">Learn about this career</span>
+              </span>
+            </a>
           </li>
-          <li class="step">
-            <p class="step__num">Step 03</p>
-            <h3>Course selection</h3>
-            <p>Choose the course and institutes that suit your profile and plans.</p>
+          <li class="dept-card" data-reveal style="--i:2">
+            <a href="{{root}}career-paths.html#electrical">
+              <span class="dept-card__media">{{photo:electrical|(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw}}</span>
+              <span class="dept-card__body">
+                <h3>Electrical / electro-technical</h3>
+                <p>Electrical, electronic, automation and control systems on board, where such roles apply.</p>
+                <span class="link-arrow">Learn about this career</span>
+              </span>
+            </a>
           </li>
-          <li class="step">
-            <p class="step__num">Step 04</p>
-            <h3>Admission guidance</h3>
-            <p>Support with entrance exams, applications, documents and joining.</p>
+          <li class="dept-card" data-reveal style="--i:3">
+            <a href="{{root}}career-paths.html#catering">
+              <span class="dept-card__media">{{photo:galley|(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw}}</span>
+              <span class="dept-card__body">
+                <h3>Catering / hotel services</h3>
+                <p>Food preparation, galley work and hospitality on board, where such pathways are available.</p>
+                <span class="link-arrow">Learn about this career</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+        <div class="section-foot" data-reveal><a class="btn btn--navy" href="{{root}}career-paths.html">Compare Career Paths <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+    </section>
+
+    <!-- How we help -->
+    <section class="section section--route" aria-labelledby="help-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="kicker kicker--blue">How the consultancy helps</p>
+          <h2 id="help-title">From first question to admission guidance</h2>
+          <p>A simple, step-by-step process. You stay in control of every decision.</p>
+        </div>
+        <ol class="route" data-route>
+          <li class="route__line" aria-hidden="true"><span></span></li>
+          <li class="route-step" data-reveal style="--i:0">
+            <span class="route-step__num">01</span>
+            <span class="route-step__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+            <h3>Understand your profile</h3>
+            <p>We start with your education, interests, goals and questions.</p>
+          </li>
+          <li class="route-step" data-reveal style="--i:1">
+            <span class="route-step__num">02</span>
+            <span class="route-step__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span>
+            <h3>Preliminary eligibility discussion</h3>
+            <p>We talk through the published requirements that may apply to you.</p>
+          </li>
+          <li class="route-step" data-reveal style="--i:2">
+            <span class="route-step__num">03</span>
+            <span class="route-step__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></span>
+            <h3>Explore suitable pathways</h3>
+            <p>We compare the courses that could fit your profile and plans.</p>
+          </li>
+          <li class="route-step" data-reveal style="--i:3">
+            <span class="route-step__num">04</span>
+            <span class="route-step__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>
+            <h3>Research institutes and requirements</h3>
+            <p>We help you look into institutes, approvals and admission details.</p>
+          </li>
+          <li class="route-step" data-reveal style="--i:4">
+            <span class="route-step__num">05</span>
+            <span class="route-step__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13l2 2 4-4"/></svg></span>
+            <h3>Prepare for application and entrance steps</h3>
+            <p>We explain forms, documents and any entrance examinations.</p>
+          </li>
+          <li class="route-step" data-reveal style="--i:5">
+            <span class="route-step__num">06</span>
+            <span class="route-step__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M15.8 8.2l-2.1 5.5-5.5 2.1 2.1-5.5z"/></svg></span>
+            <h3>Admission process guidance</h3>
+            <p>We guide you through the next steps. The institute makes the admission decision.</p>
           </li>
         </ol>
-        <div class="section-foot">
-          <a class="link-arrow" href="{{root}}process/">See the full admission process</a>
+        <div class="section-foot" data-reveal><a class="btn btn--navy" href="{{root}}admission-process.html">See the Admission Process <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+    </section>
+
+    <!-- Parents -->
+    <section class="section section--white" aria-labelledby="parents-title">
+      <div class="container split">
+        <figure class="split__media" data-reveal>
+          {{photo:officers|(max-width: 900px) 100vw, 40vw}}
+          <figcaption>Students and parents can review every detail together before deciding.</figcaption>
+        </figure>
+        <div class="split__content" data-reveal>
+          <p class="kicker kicker--blue">For students and parents</p>
+          <h2 class="h2" id="parents-title">Parents are welcome in every conversation</h2>
+          <p>Choosing a career at sea is a family decision. Parents and guardians can speak with our counsellors, ask questions and review course requirements, fees and institute details before making any decision.</p>
+          <ul class="ticks">
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Understand what each course involves and how long it takes</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Review costs and what fees include, using the institute's own information</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Learn how to check an institute's current approvals</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Ask about medical fitness, eyesight and life at sea</li>
+          </ul>
+          <div class="hero__actions"><a class="btn btn--navy" href="{{root}}contact.html">Book a Family Discussion <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         </div>
       </div>
     </section>
 
-    <!-- Featured courses -->
-    <section class="section" aria-labelledby="courses-title">
+    <!-- FAQ preview -->
+    <section class="section" aria-labelledby="faq-title">
+      <div class="container faq-preview">
+        <div class="section-head" data-reveal>
+          <p class="kicker kicker--blue">Common questions</p>
+          <h2 id="faq-title">Questions students and parents often ask</h2>
+          <p>Short answers to get you started. The Knowledge Centre has more.</p>
+        </div>
+        <div class="acc-list">
+          <details class="acc" data-reveal style="--i:0">
+            <summary>What is the Merchant Navy?<span class="acc__icon" aria-hidden="true"></span></summary>
+            <div class="acc__body"><p>The Merchant Navy is the commercial shipping industry: the ships that carry cargo and passengers around the world, and the trained seafarers who operate them. It is not part of the armed forces.</p></div>
+          </details>
+          <details class="acc" data-reveal style="--i:1">
+            <summary>Can I explore Merchant Navy courses after 10th?<span class="acc__icon" aria-hidden="true"></span></summary>
+            <div class="acc__body"><p>Some pathways, such as GP Rating and maritime catering, may be open after 10th. Requirements differ by course and institute, so we help you check the current published criteria.</p></div>
+          </details>
+          <details class="acc" data-reveal style="--i:2">
+            <summary>What is the difference between the deck and engine departments?<span class="acc__icon" aria-hidden="true"></span></summary>
+            <div class="acc__body"><p>The deck department looks after navigation, cargo and safety. The engine department runs and maintains the ship's machinery. Each has its own courses and training route.</p></div>
+          </details>
+          <details class="acc" data-reveal style="--i:3">
+            <summary>Does completing a course guarantee a job?<span class="acc__icon" aria-hidden="true"></span></summary>
+            <div class="acc__body"><p>No. A course is one step. Jobs depend on further training, sea service, certification and employers' own selection. Anyone promising a guaranteed job should be treated with caution.</p></div>
+          </details>
+          <details class="acc" data-reveal style="--i:4">
+            <summary>Can my parents speak with a counsellor too?<span class="acc__icon" aria-hidden="true"></span></summary>
+            <div class="acc__body"><p>Yes. Parents and guardians are welcome to join the discussion and review course requirements, costs and institute details before any decision is made.</p></div>
+          </details>
+        </div>
+        <div class="section-foot" data-reveal><a class="btn btn--navy" href="{{root}}knowledge-centre.html">Visit the Knowledge Centre <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="section section--cta">
       <div class="container">
-        <div class="section-head section-head--split" data-reveal>
-          <div>
-            <p class="eyebrow">Featured courses</p>
-            <h2 id="courses-title">Merchant Navy courses we guide you through</h2>
+        <div class="cta-strip cta-strip--lg" data-reveal>
+          <div class="cta-strip__media">{{photo:sunset-sea|(max-width: 900px) 100vw, 34vw}}</div>
+          <svg class="cta-strip__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+          <div class="cta-strip__text">
+            <h2>Not sure which path is right for you?</h2>
+            <p>Speak with our team. We will explain your options in simple language.</p>
           </div>
-          <p>Eligibility shown is indicative. Requirements are set by the Directorate General of Shipping and each institute, and we confirm them with you during counselling.</p>
-        </div>
-        <div class="course-grid">
-          <article class="course-card" data-reveal>
-            <div class="course-card__media">{{photo:bridge|(max-width: 640px) 100vw, (max-width: 1120px) 50vw, 33vw}}<span class="course-card__duration"><b>3</b> years</span></div>
-            <div class="course-card__body">
-              <p class="course-card__dept">Deck department</p>
-              <h3>B.Sc Nautical Science</h3>
-              <p class="course-card__desc">A degree programme that prepares you to join as a deck cadet and progress to officer ranks.</p>
-              <dl><div><dt>Indicative eligibility</dt><dd>12th with PCM, 60% average in PCM, age 17 to 25, through IMU-CET.</dd></div></dl>
-              <a class="link-arrow" href="{{root}}courses/deck-officer/">Learn more</a>
-            </div>
-          </article>
-          <article class="course-card" data-reveal>
-            <div class="course-card__media">{{photo:engine-wheel|(max-width: 640px) 100vw, (max-width: 1120px) 50vw, 33vw}}<span class="course-card__duration"><b>4</b> years</span></div>
-            <div class="course-card__body">
-              <p class="course-card__dept">Engine department</p>
-              <h3>B.Tech Marine Engineering</h3>
-              <p class="course-card__desc">An engineering degree that leads to the marine engineer officer path.</p>
-              <dl><div><dt>Indicative eligibility</dt><dd>12th with PCM, 60% average in PCM, age 17 to 25, through IMU-CET.</dd></div></dl>
-              <a class="link-arrow" href="{{root}}courses/marine-engineering/">Learn more</a>
-            </div>
-          </article>
-          <article class="course-card" data-reveal>
-            <div class="course-card__media">{{photo:ship-aerial|(max-width: 640px) 100vw, (max-width: 1120px) 50vw, 33vw}}<span class="course-card__duration"><b>1</b> year</span></div>
-            <div class="course-card__body">
-              <p class="course-card__dept">Deck department</p>
-              <h3>Diploma in Nautical Science (DNS)</h3>
-              <p class="course-card__desc">A one-year pre-sea diploma followed by shipboard training as a deck cadet.</p>
-              <dl><div><dt>Indicative eligibility</dt><dd>12th with PCM, 60% average in PCM, age 17 to 25, through IMU-CET.</dd></div></dl>
-              <a class="link-arrow" href="{{root}}courses/deck-officer/">Learn more</a>
-            </div>
-          </article>
-          <article class="course-card" data-reveal>
-            <div class="course-card__media">{{photo:switchboard|(max-width: 640px) 100vw, (max-width: 1120px) 50vw, 33vw}}<span class="course-card__duration"><b>4</b> months (approx.)</span></div>
-            <div class="course-card__body">
-              <p class="course-card__dept">Electrical department</p>
-              <h3>Electro-Technical Officer (ETO)</h3>
-              <p class="course-card__desc">A pre-sea course for engineers who want to look after a ship's electrical systems.</p>
-              <dl><div><dt>Indicative eligibility</dt><dd>Degree or diploma in Electrical or Electronics engineering. Age limit: <span class="tbc">to be confirmed</span></dd></div></dl>
-              <a class="link-arrow" href="{{root}}courses/eto/">Learn more</a>
-            </div>
-          </article>
-          <article class="course-card" data-reveal>
-            <div class="course-card__media">{{photo:deck-crew|(max-width: 640px) 100vw, (max-width: 1120px) 50vw, 33vw}}<span class="course-card__duration"><b>6</b> months</span></div>
-            <div class="course-card__body">
-              <p class="course-card__dept">Deck and engine</p>
-              <h3>GP Rating</h3>
-              <p class="course-card__desc">General Purpose Rating: a pre-sea course to join as a rating in the deck or engine department.</p>
-              <dl><div><dt>Indicative eligibility</dt><dd>10th pass with 40% marks and 40% in English, age 17.5 to 25.</dd></div></dl>
-              <a class="link-arrow" href="{{root}}courses/gp-rating/">Learn more</a>
-            </div>
-          </article>
-          <article class="course-card" data-reveal>
-            <div class="course-card__media">{{photo:galley|(max-width: 640px) 100vw, (max-width: 1120px) 50vw, 33vw}}<span class="course-card__duration"><b>6</b> months</span></div>
-            <div class="course-card__body">
-              <p class="course-card__dept">Catering department</p>
-              <h3>Certificate Course in Maritime Catering (CCMC)</h3>
-              <p class="course-card__desc">Training for the ship's galley, from food preparation to hygiene and service.</p>
-              <dl><div><dt>Indicative eligibility</dt><dd>10th pass. Marks and age limit: <span class="tbc">to be confirmed</span></dd></div></dl>
-              <a class="link-arrow" href="{{root}}courses/catering/">Learn more</a>
-            </div>
-          </article>
-        </div>
-        <div class="section-foot">
-          <a class="btn btn--navy" href="{{root}}courses/">View all courses</a>
-          <a class="btn btn--outline" href="{{root}}eligibility/">Check your eligibility</a>
+          <div class="cta-strip__actions"><a class="btn btn--white" href="{{root}}contact.html">Send an Enquiry <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn--outline-light" href="{{root}}eligibility.html">Check Eligibility <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         </div>
       </div>
     </section>
-
-{{include:cta}}
-
-    <script type="importmap">
-      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/" } }
-    </script>
-    <script type="module" src="{{root}}assets/js/ship-scene.js"></script>
