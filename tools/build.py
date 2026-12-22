@@ -3,17 +3,17 @@
 XYZ static site builder.
 
 Each page body lives in src/pages/<name>.html. This script wraps every page in the
-shared layout (head, navbar, footer), resolves placeholders and writes it to its
-own folder so every page has a clean URL:
+shared layout (head, navbar, footer), resolves placeholders and writes it to the
+site root under the same name. Only the homepage is called index.html:
 
-    src/pages/index.html                 ->  /index.html               (/)
-    src/pages/about.html                 ->  /about/index.html         (/about/)
-    src/pages/courses--deck-officer.html ->  /courses/deck-officer/index.html
+    src/pages/index.html         ->  /index.html
+    src/pages/about.html         ->  /about.html
+    src/pages/deck-officer.html  ->  /deck-officer.html
 
 Run after editing anything in src/:   python tools/build.py
 
 Placeholders available inside page files
-    {{root}}                 relative path to the site root, e.g. "../"
+    {{root}}                 path to the site root ("./", or "/" on the 404 page)
     {{site:key}}             a value from SITE below (phone, email ...)
     {{photo:key|sizes|eager}} a responsive <img> for an image in IMAGES
     {{img:key:width}}        a single image URL
@@ -31,13 +31,16 @@ SRC = ROOT / "src"
 # Business details. Replace the placeholders with real information.
 # ---------------------------------------------------------------------------
 SITE = {
-    "name": "XYZ Maritime Careers",
-    "phone_display": "+91 00000 00000",
-    "phone_tel": "+910000000000",
-    "whatsapp": "910000000000",           # country code + number, digits only
-    "email": "hello@xyz.example",
-    "address": "Office address to be added<br>City, State PIN",
-    "hours": "Monday to Saturday, 10 am to 6 pm",
+    # Values in [SQUARE BRACKETS] are placeholders. They are highlighted on the
+    # site and listed in PLACEHOLDERS.md every time you build.
+    "name": "[CONSULTANCY NAME]",
+    "phone_display": "[PHONE NUMBER]",
+    "phone_tel": "",                      # e.g. +919876543210 (leave empty until confirmed)
+    "whatsapp": "",                       # country code + number, digits only, e.g. 919876543210
+    "email": "[EMAIL ADDRESS]",
+    "address": "[OFFICE ADDRESS]",
+    "hours": "[BUSINESS HOURS]",
+    "social": "",                         # official social profile links, once confirmed
 }
 
 # ---------------------------------------------------------------------------
@@ -75,14 +78,24 @@ WIDTHS = (640, 1024, 1600, 2200)
 # Navigation and pages
 # ---------------------------------------------------------------------------
 NAV = [
-    ("home", "Home", ""),
-    ("about", "About Us", "about/"),
-    ("courses", "Courses", "courses/"),
-    ("process", "Admission Process", "process/"),
-    ("careers", "Career Opportunities", "careers/"),
-    ("fees", "Fees", "fees/"),
-    ("sponsorship", "Sponsorship", "sponsorship/"),
-    ("eligibility", "Eligibility", "eligibility/"),
+    ("home", "Home", "index.html", None),
+    ("about", "About Us", "about.html", None),
+    ("career-paths", "Career Paths", "career-paths.html", None),
+    ("courses", "Courses", "courses.html", [
+        ("All courses", "courses.html"),
+        ("Eligibility", "eligibility.html"),
+        ("GP Rating", "gp-rating.html"),
+        ("DNS (Diploma in Nautical Science)", "dns.html"),
+        ("B.Sc. Nautical Science", "bsc-nautical-science.html"),
+        ("B.Tech Marine Engineering", "btech-marine-engineering.html"),
+        ("ETO (Electro-Technical Officer)", "eto.html"),
+        ("Catering (CCMC)", "catering.html"),
+    ]),
+    ("admission", "Admission Process", "admission-process.html", None),
+    ("services", "Our Services", "services.html", None),
+    ("institutes", "Institutes", "institutes.html", None),
+    ("knowledge", "Knowledge Centre", "knowledge-centre.html", None),
+    ("contact", "Contact", "contact.html", None),
 ]
 
 
@@ -116,59 +129,108 @@ def parse_page(path):
     return meta, text
 
 
+def ph(text):
+    """Highlight a placeholder so it is easy to spot before launch."""
+    return f'<span class="ph">{text}</span>'
+
+
+def site_value(key, show):
+    v = SITE[key]
+    return ph(v) if show and v.startswith("[") else v
+
+
 def expand(text, root):
     for _ in range(5):  # allow includes inside includes
         text = re.sub(r"\{\{include:([\w-]+)\}\}",
                       lambda m: (SRC / "partials" / f"{m.group(1)}.html").read_text(encoding="utf-8"), text)
+    # {{if:key}} ... {{/if}} keeps the block only when SITE[key] is filled in;
+    # {{ifnot:key}} ... {{/ifnot}} keeps it only while it is still empty.
+    text = re.sub(r"\{\{if:(\w+)\}\}(.*?)\{\{/if\}\}", lambda m: m.group(2) if SITE[m.group(1)] else "", text, flags=re.S)
+    text = re.sub(r"\{\{ifnot:(\w+)\}\}(.*?)\{\{/ifnot\}\}", lambda m: "" if SITE[m.group(1)] else m.group(2), text, flags=re.S)
     text = re.sub(r"\{\{photo:([\w-]+)(?:\|([^|}]*))?(?:\|(\w+))?\}\}",
                   lambda m: photo(m.group(1), m.group(2), m.group(3) or "lazy"), text)
     text = re.sub(r"\{\{img:([\w-]+):(\d+)\}\}", lambda m: img_url(m.group(1), int(m.group(2))), text)
-    text = re.sub(r"\{\{site:(\w+)\}\}", lambda m: SITE[m.group(1)], text)
+    text = re.sub(r"\{\{show:(\w+)\}\}", lambda m: site_value(m.group(1), True), text)
+    text = re.sub(r"\{\{site:(\w+)\}\}", lambda m: site_value(m.group(1), False), text)
+    text = re.sub(r"\{\{ph:([^}]+)\}\}", lambda m: ph("[" + m.group(1) + "]"), text)
+    text = re.sub(r"\{\{tbv\}\}", '<span class="tbv">To be verified</span>', text)
     return text.replace("{{root}}", root)
+
+
+CHEVRON = '<svg class="nav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 
 def nav_items(active, root):
     out = []
-    for key, label, href in NAV:
+    for key, label, href, children in NAV:
         cur = ' aria-current="page"' if key == active else ""
-        out.append(f'<li><a href="{root}{href}"{cur}>{label}</a></li>')
+        if not children:
+            out.append(f'<li><a href="{root}{href}"{cur}>{label}</a></li>')
+            continue
+        sub = "".join(f'<li><a href="{root}{h}">{l}</a></li>' for l, h in children)
+        out.append(
+            f'<li class="has-sub"><a href="{root}{href}"{cur}>{label}</a>'
+            f'<button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-{key}">'
+            f'<span class="sr-only">Show {label} pages</span>{CHEVRON}</button>'
+            f'<ul class="sub-menu" id="sub-{key}">{sub}</ul></li>'
+        )
     return "\n          ".join(out)
+
+
+def placeholder_report(pages):
+    """Write PLACEHOLDERS.md: every [PLACEHOLDER] and 'To be verified' item, by page."""
+    lines = ["# Placeholders and items to verify before launch", "",
+             "Generated by tools/build.py. Fill in SITE values in tools/build.py and edit the",
+             "page sources in src/pages/, then rebuild. Items marked *To be verified* need",
+             "checking against current official sources (DGS, IMU, the institute).", ""]
+    for name, body in pages:
+        found = sorted(set(re.findall(r"\[[A-Z][A-Z0-9 /&'().,-]{2,}\]", body)))
+        tbv = body.count('class="tbv"')
+        if found or tbv:
+            lines.append(f"## {name}")
+            if found:
+                lines.append("Placeholders: " + ", ".join(found))
+            if tbv:
+                lines.append(f"Items marked 'To be verified': {tbv}")
+            lines.append("")
+    (ROOT / "PLACEHOLDERS.md").write_text("\n".join(lines), encoding="utf-8")
 
 
 def build():
     layout = (SRC / "layout.html").read_text(encoding="utf-8")
     pages = sorted((SRC / "pages").glob("*.html"))
     written = []
+    report = []
     for path in pages:
         name = path.stem
-        if name == "index":
-            parts = []
-        elif name == "404":
-            parts = None
-        else:
-            parts = name.split("--")
         meta, body = parse_page(path)
-        if parts is None:
-            out = ROOT / "404.html"
-            root = "/"  # served from any depth, so use absolute links
-        else:
-            out = ROOT.joinpath(*parts, "index.html")
-            root = "../" * len(parts) if parts else "./"
+        out = ROOT / f"{name}.html"
+        root = "/" if name == "404" else "./"  # 404 can be served from any URL
         page = layout
         page = page.replace("{{title}}", html.escape(meta.get("title", SITE["name"])))
         page = page.replace("{{description}}", html.escape(meta.get("description", "")))
         page = page.replace("{{og_image}}", img_url(meta.get("og_image", "hero"), 1200))
         page = page.replace("{{body_class}}", meta.get("body_class", ""))
         page = page.replace("{{nav}}", nav_items(meta.get("nav", ""), root))
+        page = page.replace("{{breadcrumb}}", meta.get("crumb", ""))
         page = page.replace("{{content}}", body)
         page = expand(page, root)
+        # Inline the 3D scene. Browsers refuse to load a module script file when a page is
+        # opened straight from disk (file://), but an inline module still runs there.
+        scene_tag = f'<script type="module" src="{root}assets/js/ship-scene.js"></script>'
+        if scene_tag in page:
+            scene = (ROOT / "assets/js/ship-scene.js").read_text(encoding="utf-8")
+            assert "</script" not in scene.lower()
+            page = page.replace(scene_tag, f'<script type="module">\n{scene}\n</script>')
         # Cache-bust CSS and JS so visitors always get the latest version.
         for asset in ("assets/css/site.css", "assets/js/site.js", "assets/js/ship-scene.js"):
             digest = hashlib.md5((ROOT / asset).read_bytes()).hexdigest()[:8]
             page = page.replace(f'{root}{asset}"', f'{root}{asset}?v={digest}"')
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page, encoding="utf-8")
+        report.append((out.name, page))
         written.append(out.relative_to(ROOT).as_posix())
+    placeholder_report(report)
     print("Built", len(written), "pages:")
     for w in written:
         print("  ", w)

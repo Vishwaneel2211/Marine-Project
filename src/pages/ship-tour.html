@@ -1,0 +1,207 @@
+---
+title: 3D Ship Tour | [CONSULTANCY NAME]
+description: Step aboard a realistic 3D container ship and explore where each Merchant Navy department works, from the bridge to the engine room and galley.
+nav: tour
+body_class: has-voyage
+og_image: hero
+---
+    <section class="voyage" id="voyage" aria-labelledby="hero-title" data-voyage>
+      <div class="voyage__stage" data-voyage-stage>
+        <svg class="voyage__chart" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g class="chart__grid">
+            <path d="M0 150H1440M0 300H1440M0 450H1440M0 600H1440M0 750H1440M160 0V900M400 0V900M640 0V900M880 0V900M1120 0V900M1360 0V900"/>
+          </g>
+          <g class="chart__contours">
+            <path d="M-20 210C90 170 160 120 230 160S330 260 430 230 540 120 600 70"/>
+            <path d="M-20 250C110 210 180 170 250 205S350 300 455 270 575 160 640 100"/>
+            <path d="M60 120C120 90 190 70 250 95S330 150 300 190 200 210 150 180 40 150 60 120Z"/>
+            <path d="M90 125C130 108 180 98 225 115S280 150 255 172 190 182 160 165 75 140 90 125Z"/>
+            <path d="M-20 760C120 700 220 720 300 790S420 900 520 920"/>
+            <path d="M-20 820C100 770 200 780 270 840S370 920 430 940"/>
+            <path d="M1180 820C1240 760 1320 760 1380 800S1460 870 1470 900"/>
+            <path d="M1040 900C1090 830 1180 800 1260 840"/>
+          </g>
+          <g class="chart__labels">
+            <text x="200" y="168">178</text><text x="64" y="182">50W</text><text x="340" y="182">118</text>
+            <text x="268" y="226">100</text><text x="140" y="232">BOTC</text><text x="96" y="412">1W</text>
+            <text x="632" y="430">31W</text><text x="1296" y="430">9&deg;</text><text x="1290" y="710">801N</text><text x="1360" y="880">181</text>
+          </g>
+        </svg>
+
+        <div class="voyage__view" data-voyage-view>
+          <div class="voyage__poster"><picture><source media="(max-width: 760px)" srcset="{{root}}assets/img/hero-ship-960.webp 960w, {{root}}assets/img/hero-ship.webp 1529w" sizes="100vw"><img src="{{root}}assets/img/hero-ship-wide.webp" width="3058" height="1505" alt="" fetchpriority="high" decoding="async"></picture></div>
+          <p class="voyage__loading" aria-hidden="true"><span></span>Loading 3D ship…</p>
+          <canvas class="voyage__canvas" aria-hidden="true"></canvas>
+          <div class="voyage__shade" aria-hidden="true"></div>
+        </div>
+
+        <div class="bridge-ring" data-bridge-ring aria-hidden="true">
+          <div class="bridge-ring__frame bridge-photo">
+            <img src="{{root}}assets/img/bridge-officer.webp" width="1024" height="1024" alt="" decoding="async" fetchpriority="high">
+            <span class="bridge-photo__sun"></span>
+            <span class="bridge-photo__glint"></span>
+          </div>
+          <div class="bridge-ring__sweep"></div>
+          <svg class="bridge-ring__dial" viewBox="-132 -132 264 264" data-dial></svg>
+          <svg class="bridge-ring__fixed" viewBox="-132 -132 264 264">
+            <circle r="100.6" class="ring-edge"/>
+            <circle r="103.5" class="ring-faint"/>
+            <text y="-122" class="ring-cardinal">N</text><text x="125" y="3" class="ring-cardinal">E</text>
+            <text y="128" class="ring-cardinal">S</text><text x="-125" y="3" class="ring-cardinal">W</text>
+          </svg>
+        </div>
+
+        <div class="voyage__hotspots" aria-hidden="true"></div>
+        <nav class="voyage__rail" aria-label="Ship tour">
+          <ol>
+            <li><a href="#tour-deck" data-rail="2"><span>01</span>Bridge</a></li>
+            <li><a href="#tour-engine" data-rail="3"><span>02</span>Engine room</a></li>
+            <li><a href="#tour-eto" data-rail="4"><span>03</span>Electronics</a></li>
+            <li><a href="#tour-gp" data-rail="5"><span>04</span>Mooring deck</a></li>
+            <li><a href="#tour-catering" data-rail="6"><span>05</span>Galley</a></li>
+          </ol>
+        </nav>
+        <p class="voyage__hud" aria-hidden="true"><span>Speed <b data-hud-speed>17.5</b> kn</span><span>Heading <b data-hud-heading>072</b>&deg;</span><span class="voyage__live">Live 3D</span></p>
+      </div>
+
+      <div class="voyage__steps">
+        <div class="voyage__step voyage__step--hero" data-step>
+          <div class="container hero-deck">
+            <div class="hero-copy">
+              <h1 class="hero-title" id="hero-title"><span class="line"><span>Set your course /</span></span> <span class="line"><span>Command the oceans</span></span></h1>
+              <p class="hero-code">[ Merchant Navy career consultancy // Independent guidance ]</p>
+              <p class="hero-lede">Independent guidance for freshers entering the Merchant Navy. From IMU-CET preparation and course selection to sponsorship and admissions, we help you plan your career at sea with precision.</p>
+              <div class="hero__actions">
+                <a class="btn btn--gold" href="{{root}}courses.html">Explore Merchant Navy Courses <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <a class="btn btn--glass" href="{{root}}contact.html">Talk to a Counsellor</a>
+              </div>
+            </div>
+
+            <div class="radar" data-radar>
+              <h2 class="sr-only">Your route to sea</h2>
+              <svg class="radar__art" viewBox="0 0 300 216" aria-hidden="true">
+                <circle cx="-100" cy="108" r="140" class="radar__ring radar__ring--main"/><circle cx="-100" cy="108" r="96" class="radar__ring"/>
+                <circle cx="-100" cy="108" r="186" class="radar__ring radar__ring--dash"/>
+                <path d="M-100 108L40 108M-100 108L20 30M-100 108L20 186" class="radar__spoke"/>
+                <path class="radar__trace" d="M14.2 27 A140 140 0 0 1 14.2 189" pathLength="1"/>
+              </svg>
+              <ol class="radar__steps">
+                <li style="--i:0;--x:14.2px"><a href="{{root}}what-is-imu-cet.html"><span class="radar__dot"></span><span class="radar__label">01 // IMU-CET preparation</span><span class="radar__badge">Entrance exam for B.Sc, B.Tech and DNS seats</span></a></li>
+                <li style="--i:1;--x:37.4px"><a href="{{root}}sponsorship-explained.html"><span class="radar__dot"></span><span class="radar__label">02 // Sponsorship guidance</span><span class="radar__badge">Preparing for company tests and interviews</span></a></li>
+                <li style="--i:2;--x:37.4px"><a href="{{root}}admission-process.html"><span class="radar__dot"></span><span class="radar__label">03 // Pre-sea cadet training</span><span class="radar__badge">Your course at a maritime training institute</span></a></li>
+                <li style="--i:3;--x:14.2px"><a href="{{root}}career-paths.html"><span class="radar__dot"></span><span class="radar__label">04 // Sea time &amp; officer's licence</span><span class="radar__badge">Onboard training, then the competency exams</span></a></li>
+              </ol>
+            </div>
+
+            <div class="console" data-console>
+              <div class="console__stats" aria-live="polite">
+                <div><span class="console__label">Course length</span><b data-stat="len"><span data-num>3</span><small data-unit> yrs</small></b></div>
+                <div><span class="console__label">Min. marks</span><b data-stat="marks"><span data-num>60</span><small data-unit>% PCM</small></b></div>
+                <div><span class="console__label">Entry</span><b data-stat="entry"><span data-text>After 12th</span></b></div>
+              </div>
+              <div class="console__tabs" role="tablist" aria-label="Choose a course">
+                <span class="console__glider" aria-hidden="true"></span>
+                <button type="button" role="tab" aria-selected="true" data-course="deck">Deck officer</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-course="engine">Marine engineer</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-course="eto">ETO</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-course="gp">GP rating</button>
+              </div>
+              <a class="btn btn--ghost-gold console__cta" href="{{root}}eligibility.html">Check eligibility <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </div>
+        </div>
+
+        <article class="voyage__step" id="tour-overview" data-step aria-labelledby="tour-overview-title">
+          <div class="container">
+            <div class="voyage__card">
+              <p class="eyebrow">Tour the ship</p>
+              <h2 id="tour-overview-title">Step aboard a working container ship</h2>
+              <p>Five departments keep a merchant ship running around the clock. Keep scrolling to visit each one and see where your career at sea could begin.</p>
+              <a class="link-arrow link-arrow--light" href="#tour-deck">Start at the bridge</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="voyage__step" id="tour-deck" data-step aria-labelledby="tour-deck-title">
+          <div class="container">
+            <div class="voyage__card">
+              <p class="voyage__count">01 <span>/ 05</span> &middot; Deck department</p>
+              <h2 id="tour-deck-title">Command the bridge</h2>
+              <p>Deck officers navigate the ship, keep watch on the bridge and manage cargo operations. It is the path that leads to Master, the captain of the ship.</p>
+              <p class="voyage__meta">B.Sc Nautical Science (3 years) or DNS (1 year), after 12th with PCM</p>
+              <a class="link-arrow link-arrow--light" href="{{root}}bsc-nautical-science.html">Explore deck officer courses</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="voyage__step" id="tour-engine" data-step aria-labelledby="tour-engine-title">
+          <div class="container">
+            <div class="voyage__card">
+              <p class="voyage__count">02 <span>/ 05</span> &middot; Engine department</p>
+              <h2 id="tour-engine-title">Power the voyage</h2>
+              <p>Below the funnel sits the engine room. Marine engineers run the main engine, generators and every machine that keeps the ship moving, with a path to Chief Engineer.</p>
+              <p class="voyage__meta">B.Tech Marine Engineering (4 years) after 12th with PCM, or GME (1 year) for mechanical graduates</p>
+              <a class="link-arrow link-arrow--light" href="{{root}}btech-marine-engineering.html">Explore marine engineering</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="voyage__step" id="tour-eto" data-step aria-labelledby="tour-eto-title">
+          <div class="container">
+            <div class="voyage__card">
+              <p class="voyage__count">03 <span>/ 05</span> &middot; Electrical department</p>
+              <h2 id="tour-eto-title">Keep every system alive</h2>
+              <p>Radar, navigation electronics, power distribution and automation. The Electro-Technical Officer looks after all of it.</p>
+              <p class="voyage__meta">Pre-sea ETO course for Electrical and Electronics engineering graduates</p>
+              <a class="link-arrow link-arrow--light" href="{{root}}eto.html">Explore the ETO course</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="voyage__step" id="tour-gp" data-step aria-labelledby="tour-gp-title">
+          <div class="container">
+            <div class="voyage__card">
+              <p class="voyage__count">04 <span>/ 05</span> &middot; Ratings</p>
+              <h2 id="tour-gp-title">Hands-on from day one</h2>
+              <p>General Purpose Ratings work on deck and in the engine room: mooring, maintenance and watchkeeping support. It is the quickest route to sea after 10th.</p>
+              <p class="voyage__meta">GP Rating, 6 months, after 10th</p>
+              <a class="link-arrow link-arrow--light" href="{{root}}gp-rating.html">Explore GP Rating</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="voyage__step" id="tour-catering" data-step aria-labelledby="tour-catering-title">
+          <div class="container">
+            <div class="voyage__card">
+              <p class="voyage__count">05 <span>/ 05</span> &middot; Catering department</p>
+              <h2 id="tour-catering-title">The heart of life on board</h2>
+              <p>Inside the accommodation block, the catering team runs the galley and keeps the whole crew fed and well looked after on long voyages.</p>
+              <p class="voyage__meta">Certificate Course in Maritime Catering (CCMC), 6 months, after 10th</p>
+              <a class="link-arrow link-arrow--light" href="{{root}}catering.html">Explore the catering course</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="voyage__step voyage__step--final" data-step>
+          <div class="container">
+            <div class="voyage__card voyage__card--final">
+              <p class="eyebrow">Five departments. One ship.</p>
+              <h2>Find your place on board</h2>
+              <p>Not sure which role suits you? Speak with our team and we will help you understand your options.</p>
+              <div class="hero__actions">
+                <a class="btn btn--gold" href="{{root}}courses.html">View all courses</a>
+                <a class="btn btn--outline-light" href="{{root}}eligibility.html">Check your eligibility</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+{{include:cta}}
+
+
+    <script type="importmap">
+      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/" } }
+    </script>
+    <script type="module" src="{{root}}assets/js/ship-scene.js"></script>
