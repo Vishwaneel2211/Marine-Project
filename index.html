@@ -17,12 +17,116 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/site.css?v=85ef8286">
+  <link rel="stylesheet" href="./assets/css/site.css?v=tri3">
   <script>document.documentElement.classList.add('js');</script>
+  <script>try{if(!sessionStorage.getItem('introSeen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('has-intro')}catch(e){}</script>
   <script src="./assets/js/form-config.js" defer></script>
-  <script src="./assets/js/site.js?v=803d0bd0" defer></script>
+  <script src="./assets/js/site.js?v=intro2" defer></script>
 </head>
 <body class="home" data-whatsapp="">
+
+  <div class="intro" id="intro" role="presentation" aria-hidden="true">
+    <svg class="intro__scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <defs>
+        <linearGradient id="introSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#061528"/><stop offset=".45" stop-color="#143E6E"/><stop offset=".82" stop-color="#5C7FA8"/><stop offset="1" stop-color="#F2B872"/>
+        </linearGradient>
+        <linearGradient id="introSea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1D4A7A"/><stop offset="1" stop-color="#071A33"/>
+        </linearGradient>
+        <radialGradient id="introSun" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#FFE3A8"/><stop offset=".35" stop-color="#FFC676" stop-opacity=".85"/><stop offset="1" stop-color="#F2B872" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="introWakeFade" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#E9F2FA" stop-opacity=".85"/><stop offset="1" stop-color="#E9F2FA" stop-opacity="0"/></linearGradient>
+        <filter id="introSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+        <linearGradient id="introGlass" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFE1A3"/><stop offset="1" stop-color="#F4B967"/>
+        </linearGradient>
+      </defs>
+
+      <rect width="1600" height="900" fill="url(#introSky)"/>
+      <g class="intro__stars" fill="#fff"><circle cx="180" cy="90" r="1.6"/><circle cx="420" cy="160" r="1.2"/><circle cx="690" cy="70" r="1.4"/><circle cx="980" cy="130" r="1.1"/><circle cx="1240" cy="60" r="1.6"/><circle cx="1460" cy="180" r="1.2"/><circle cx="90" cy="240" r="1"/><circle cx="1110" cy="230" r="1"/></g>
+      <circle cx="1120" cy="560" r="230" fill="url(#introSun)"/>
+      <circle cx="1120" cy="560" r="54" fill="#FFE2A6"/>
+      <rect y="560" width="1600" height="340" fill="url(#introSea)"/>
+      <g class="intro__glint" fill="#FFD796"><rect x="1040" y="578" width="160" height="3" rx="1.5"/><rect x="1065" y="596" width="110" height="3" rx="1.5"/><rect x="1020" y="618" width="200" height="3" rx="1.5"/><rect x="1080" y="644" width="80" height="3" rx="1.5"/></g>
+      <path class="intro__wave intro__wave--far" d="M0,585 q50,-10 100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 V900 H0 Z" fill="#163F6B" opacity=".75"/>
+
+      <!-- Ship: outer group sails in, inner group rocks on the swell -->
+      <g class="intro__ship">
+        <g class="intro__bob">
+          <g transform="translate(-565 0) scale(1.25)">
+            <g class="intro__smoke" fill="#C9D3DE" filter="url(#introSoft)">
+              <circle cx="262" cy="-160" r="10"/><circle cx="262" cy="-160" r="10"/><circle cx="262" cy="-160" r="10"/>
+            </g>
+            <!-- mast, radar, flag -->
+            <rect x="447" y="-300" width="5" height="112" fill="#3A4A5C"/>
+            <rect x="425" y="-268" width="50" height="5" rx="2" fill="#3A4A5C"/>
+            <g class="intro__radar"><rect x="430" y="-296" width="40" height="7" rx="3" fill="#7F92A6"/></g>
+            <path class="intro__flag" d="M452,-300 l34,6 l-34,10 Z" fill="#C8102E"/>
+            <!-- funnel -->
+            <path d="M232,-48 L240,-150 L292,-150 L300,-48 Z" fill="#46586B"/>
+            <rect x="238" y="-158" width="56" height="12" rx="2" fill="#1C2733"/>
+            <!-- superstructure -->
+            <path d="M300,-48 L304,-128 L572,-128 L590,-56 Z" fill="#8494A6"/>
+            <path d="M340,-128 L344,-196 L548,-196 L566,-128 Z" fill="#9AA9B9"/>
+            <rect x="330" y="-202" width="232" height="8" rx="2" fill="#6E7F92"/>
+            <g fill="#21344A"><rect x="318" y="-112" width="22" height="14" rx="2"/><rect x="352" y="-112" width="22" height="14" rx="2"/><rect x="386" y="-112" width="22" height="14" rx="2"/><rect x="420" y="-112" width="22" height="14" rx="2"/><rect x="454" y="-112" width="22" height="14" rx="2"/><rect x="488" y="-112" width="22" height="14" rx="2"/><rect x="522" y="-112" width="22" height="14" rx="2"/></g>
+            <!-- bridge window with the captain at the wheel -->
+            <rect x="356" y="-184" width="70" height="34" rx="3" fill="url(#introGlass)"/>
+            <rect x="440" y="-186" width="104" height="40" rx="3" fill="url(#introGlass)"/>
+            <g class="intro__captain">
+              <path d="M468,-146 C468,-160 474,-166 486,-166 C498,-166 504,-160 504,-146 Z" fill="#F7F8FA"/>
+              <rect x="470" y="-163" width="8" height="2.5" rx="1" fill="#D4A63A"/>
+              <rect x="494" y="-163" width="8" height="2.5" rx="1" fill="#D4A63A"/>
+              <path d="M483,-166 L486,-160 L489,-166 Z" fill="#0A2342"/>
+              <rect x="482.5" y="-170" width="7" height="5" fill="#E0B48E"/>
+              <circle cx="486" cy="-176" r="7.5" fill="#E8BE96"/>
+              <path d="M477,-180 C477,-188 495,-189 496,-180 Z" fill="#FFFFFF"/>
+              <rect x="476" y="-181" width="21" height="3.2" rx="1.2" fill="#0A2342"/>
+              <path d="M494,-179.5 L501,-178 L494,-177 Z" fill="#0A2342"/>
+              <circle cx="486" cy="-182.5" r="1.6" fill="#D4A63A"/>
+              <path d="M500,-158 L511,-154" stroke="#F7F8FA" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <g class="intro__wheel" fill="none" stroke="#7A4A22" stroke-width="2">
+              <circle cx="516" cy="-154" r="9"/>
+              <path d="M516,-166 V-142 M504,-154 H528 M507.5,-162.5 L524.5,-145.5 M524.5,-162.5 L507.5,-145.5" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="516" cy="-154" r="2" fill="#7A4A22"/>
+            </g>
+            <path d="M440,-170 H544" stroke="#6E7F92" stroke-width="1.4"/>
+            <!-- forward gun -->
+            <rect x="660" y="-74" width="56" height="20" rx="8" fill="#6E7F92"/>
+            <rect x="706" y="-70" width="70" height="6" rx="3" fill="#56687C"/>
+            <!-- hull -->
+            <path d="M0,-58 L830,-66 L910,-96 L884,8 L70,34 L4,-4 Z" fill="#33475C"/>
+            <path d="M0,-58 L830,-66 L910,-96 L907,-84 L830,-56 L2,-48 Z" fill="#4D6378"/>
+            <path d="M4,-4 L884,-12 L881,0 L30,16 Z" fill="#8B1E2B"/>
+            <text x="780" y="-30" fill="#F2F5F8" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-weight="800" font-size="24" letter-spacing="2">D 21</text>
+            <!-- railing -->
+            <path d="M600,-62 H820 M610,-62 V-76 M650,-62 V-76 M690,-62 V-76 M730,-62 V-76 M770,-62 V-76 M810,-62 V-76 M606,-76 H826" stroke="#B9C6D3" stroke-width="1.4" fill="none"/>
+          </g>
+        </g>
+      </g>
+
+      <path class="intro__wave intro__wave--mid" d="M0,660 q80,-14 160,0 t160,0 t160,0 t160,0 t160,0 t160,0 t160,0 t160,0 t160,0 t160,0 t160,0 t160,0 t160,0 t160,0 t160,0 t160,0 t160,0 t160,0 t160,0 t160,0 V900 H0 Z" fill="#0F3562"/>
+      <!-- wake and bow spray travel with the ship -->
+      <g class="intro__ship intro__ship--foam">
+        <g fill="#E9F2FA">
+          <path class="intro__spray" d="M552,-2 q40,-30 70,-12 q-20,4 -30,16 Z" opacity=".9"/>
+          <ellipse class="intro__spray" cx="560" cy="4" rx="64" ry="7" opacity=".7"/>
+          <path class="intro__wake" d="M-560,2 C-640,0 -760,4 -980,10 L-980,13 C-760,12 -640,12 -560,12 Z" fill="url(#introWakeFade)"/><path class="intro__wake" d="M-520,14 C-620,16 -700,26 -860,30 L-860,32 C-700,30 -620,22 -520,20 Z" fill="url(#introWakeFade)"/>
+        </g>
+      </g>
+      <path class="intro__wave intro__wave--near" d="M0,700 q110,-22 220,0 t220,0 t220,0 t220,0 t220,0 t220,0 t220,0 t220,0 t220,0 t220,0 t220,0 t220,0 t220,0 t220,0 t220,0 V900 H0 Z" fill="#0A2848"/>
+      <path class="intro__wave intro__wave--front" d="M0,770 q150,-26 300,0 t300,0 t300,0 t300,0 t300,0 t300,0 t300,0 t300,0 t300,0 t300,0 t300,0 V900 H0 Z" fill="#061C36"/>
+    </svg>
+    <div class="intro__caption">
+      <span class="intro__kicker">Captain on the bridge</span>
+      <span class="intro__title">Setting course for your Merchant Navy career</span>
+    </div>
+    <button class="intro__skip" type="button" data-intro-skip>Skip intro</button>
+  </div>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header" data-header>
@@ -62,8 +166,8 @@
       <div class="container hero__content">
         <div class="hero__inner">
           <p class="hero__kicker">Merchant Navy career guidance</p>
-          <h1 id="hero-title">Your Journey to a <span>Career at Sea</span> Starts Here.</h1>
-          <p class="hero__sub">Exploring the Merchant Navy after 10th, 12th or graduation? We help you understand career options, compare suitable courses and navigate the admission process with clear, personalised guidance.</p>
+          <h1 id="hero-title"><span class="tri">Your</span> <span class="tri">Journey to a</span> <span class="tri"><span class="accent">Career at Sea</span> Starts Here.</span></h1>
+          <p class="hero__sub"><span class="tri">Exploring the Merchant Navy</span> <span class="tri">after 10th, 12th or graduation? We help you</span> <span class="tri">understand career options, compare suitable courses</span> <span class="tri">and navigate the admission process with clear, personalised guidance.</span></p>
           <div class="hero__actions">
             <a class="btn btn--gold" href="./courses.html">Explore Courses <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <a class="btn btn--play" href="./contact.html"><span class="btn__play" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span>Talk to a Counsellor</a>
@@ -146,10 +250,11 @@
         </div>
 
         <div class="about-row" data-reveal>
-          <a class="about-row__media" href="./career-paths.html">
+          <div class="about-row__media" data-video="./assets/video/marine-intro.mp4">
             <img src="./assets/img/bridge-officer.webp" alt="A ship's officer in uniform on the bridge, looking out to sea" loading="lazy" decoding="async">
-            <span class="about-row__label">Explore career paths <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </a>
+            <button class="about-row__play" type="button" aria-label="Play introduction video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+            <a class="about-row__label" href="./career-paths.html">Explore career paths <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
           <div class="about-row__text">
             <p class="kicker kicker--blue">Quick introduction</p>
             <h2>A Clearer Way to Explore a Marine Career</h2>

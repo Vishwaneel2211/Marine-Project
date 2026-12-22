@@ -432,6 +432,78 @@
     });
   }
 
+  /* ---------- Home intro: ship sailing in (once per session) ---------- */
+  var intro = $('#intro');
+  if (intro && document.documentElement.classList.contains('has-intro')) {
+    try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+    var introDone = false;
+    var endIntro = function (faded) {
+      if (introDone) return;
+      introDone = true;
+      document.removeEventListener('keydown', onIntroKey);
+      var cleanUp = function () {
+        intro.remove();
+        document.documentElement.classList.remove('has-intro');
+      };
+      if (faded === true) { cleanUp(); return; }
+      intro.classList.add('is-leaving');
+      setTimeout(cleanUp, 550);
+    };
+    var onIntroKey = function (e) { if (e.key === 'Escape') endIntro(); };
+    document.addEventListener('keydown', onIntroKey);
+    $('[data-intro-skip]', intro).addEventListener('click', function () { endIntro(); });
+    // The CSS fades it out by itself at ~5.6s; remove it from the page afterwards.
+    setTimeout(function () { endIntro(true); }, 5650);
+  } else if (intro) {
+    intro.remove();
+  }
+
+  /* ---------- Video pop-up (lightbox) opened from a poster image ---------- */
+  var vbox = null;
+  function openVideo(src, poster, label) {
+    if (!vbox) {
+      vbox = document.createElement('dialog');
+      vbox.className = 'video-pop';
+      vbox.innerHTML = '<div class="video-pop__frame"><button class="video-pop__close" type="button" aria-label="Close video">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>' +
+        '<video controls playsinline></video></div>';
+      document.body.appendChild(vbox);
+      var close = function () { vbox.close(); };
+      $('.video-pop__close', vbox).addEventListener('click', close);
+      // Click on the dark backdrop (outside the frame) closes it.
+      vbox.addEventListener('click', function (e) { if (e.target === vbox) close(); });
+      vbox.addEventListener('close', function () {
+        var v = $('video', vbox);
+        v.pause(); v.removeAttribute('src'); v.load();
+        document.body.classList.remove('video-open');
+      });
+    }
+    var v = $('video', vbox);
+    v.src = src;
+    if (poster) v.poster = poster;
+    v.setAttribute('aria-label', label);
+    vbox.setAttribute('aria-label', label);
+    document.body.classList.add('video-open');
+    if (vbox.showModal) vbox.showModal(); else vbox.setAttribute('open', '');
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+
+  $$('[data-video]').forEach(function (box) {
+    var btn = $('.about-row__play', box);
+    if (!btn) return;
+    function go() {
+      var img = $('img', box);
+      openVideo(box.getAttribute('data-video'), img && (img.currentSrc || img.src),
+        btn.getAttribute('aria-label').replace(/^Play /, ''));
+    }
+    btn.addEventListener('click', go);
+    // Clicking anywhere on the picture opens it too, except the career-paths link.
+    box.addEventListener('click', function (e) {
+      if (!e.target.closest('a, button')) go();
+    });
+  });
+
   /* ---------- Route line and timeline draw as they scroll into view ---------- */
   $$('[data-route], [data-timeline]').forEach(function (el) {
     if (reduced) { el.style.setProperty('--p', 1); return; }
