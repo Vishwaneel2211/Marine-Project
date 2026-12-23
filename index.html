@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/site.css?v=tri3">
+  <link rel="stylesheet" href="./assets/css/site.css?v=tri4">
   <script>document.documentElement.classList.add('js');</script>
   <script>try{if(!sessionStorage.getItem('introSeen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('has-intro')}catch(e){}</script>
   <script src="./assets/js/form-config.js" defer></script>
@@ -161,7 +161,9 @@
     <!-- Page 1: hero -->
     <section class="hero hero--home" aria-labelledby="hero-title">
       <div class="hero__media">
-        <img src="./assets/img/hero-ship.webp" srcset="./assets/img/hero-ship-960.webp 960w, ./assets/img/hero-ship.webp 1529w" sizes="100vw" width="1529" height="860" alt="A loaded container ship sailing across the open sea at sunset" fetchpriority="high" decoding="async">
+        <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="./assets/img/hero-ship.webp" aria-hidden="true">
+          <source src="./assets/video/hero-ship.mp4?v=2" type="video/mp4">
+        </video>
       </div>
       <div class="container hero__content">
         <div class="hero__inner">

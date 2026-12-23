@@ -145,8 +145,8 @@ main :focus-visible { outline-color: var(--ocean-2); }
 .hero, .page-hero { position: relative; isolation: isolate; color: var(--white); background: var(--navy); overflow: hidden; }
 .hero { min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; }
 .hero__media, .page-hero__media { position: absolute; inset: 0; z-index: -2; }
-.hero__media img, .page-hero__media img { width: 100%; height: 100%; object-fit: cover; }
-.hero__media img { object-position: 60% 50%; }
+.hero__media img, .hero__media video, .page-hero__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero__media img, .hero__media video { object-position: 60% 50%; }
 .js .hero__media img { transform: scale(1.06); transition: transform 2.8s var(--ease), opacity 1.2s var(--ease); opacity: 0; }
 .js .hero__media img.is-loaded { transform: none; opacity: 1; }
 .hero::after, .page-hero::after {
@@ -737,7 +737,7 @@ html:has(body.home) { scroll-snap-type: y proximity; scroll-padding-top: 0; }
 .hero--home, .explore { scroll-snap-align: start; }
 .hero--home { align-items: center; }
 /* Full-bleed ship photo behind the whole hero; a soft left wash keeps the copy readable. */
-.hero--home .hero__media img { object-position: 62% 50%; background: #0A2342; }
+.hero--home .hero__media img, .hero--home .hero__media video { object-position: 62% 50%; background: #0A2342; }
 .hero--home::after {
   background:
     linear-gradient(90deg, rgba(8, 26, 50, .78) 0%, rgba(8, 26, 50, .55) 30%, rgba(8, 26, 50, .12) 55%, rgba(8, 26, 50, 0) 70%),
@@ -873,7 +873,7 @@ body.video-open { overflow: hidden; }
   .hero--home { align-items: flex-start; background: linear-gradient(180deg, #16243F 0%, #0A2342 55%, #0B2A52 100%); }
   .hero--home::after { display: none; }
   .hero--home .hero__media { inset: auto 0 46px 0; height: 64vw; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 28%); mask-image: linear-gradient(180deg, transparent 0%, #000 28%); }
-  .hero--home .hero__media img { object-position: 50% 60%; }
+  .hero--home .hero__media img, .hero--home .hero__media video { object-position: 50% 60%; }
   .hero--home .hero__content { padding: calc(var(--header-h) + 28px) 0 calc(64vw + 40px); }
   .hero__down { display: none; }
 }

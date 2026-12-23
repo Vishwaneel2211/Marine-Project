@@ -8,7 +8,9 @@ og_image: sunset-ship
     <!-- Page 1: hero -->
     <section class="hero hero--home" aria-labelledby="hero-title">
       <div class="hero__media">
-        <img src="{{root}}assets/img/hero-ship.webp" srcset="{{root}}assets/img/hero-ship-960.webp 960w, {{root}}assets/img/hero-ship.webp 1529w" sizes="100vw" width="1529" height="860" alt="A loaded container ship sailing across the open sea at sunset" fetchpriority="high" decoding="async">
+        <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="{{root}}assets/img/hero-ship.webp" aria-hidden="true">
+          <source src="{{root}}assets/video/hero-ship.mp4?v=2" type="video/mp4">
+        </video>
       </div>
       <div class="container hero__content">
         <div class="hero__inner">
