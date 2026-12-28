@@ -80,18 +80,10 @@ WIDTHS = (640, 1024, 1600, 2200)
 NAV = [
     ("home", "Home", "index.html", None),
     ("about", "About Us", "about.html", None),
-    ("career-paths", "Career Paths", "career-paths.html", [
-        ("All departments", "career-paths.html"),
-        ("How to join", "how-to-join-merchant-navy.html"),
-        ("Ranks and career ladder", "ranks-and-career-ladder.html"),
-        ("Types of ships", "types-of-ships.html"),
-        ("Life at sea", "life-at-sea.html"),
-        ("Careers ashore", "careers-ashore.html"),
-        ("3D ship tour", "ship-tour.html"),
-    ]),
+    ("help", "How We Help", "services.html", None),
     ("courses", "Courses", "courses.html", [
         ("All courses", "courses.html"),
-        ("Eligibility", "eligibility.html"),
+        ("What you need to join", "eligibility.html"),
         ("GP Rating", "gp-rating.html"),
         ("DNS (Diploma in Nautical Science)", "dns.html"),
         ("B.Sc. Nautical Science", "bsc-nautical-science.html"),
@@ -99,16 +91,7 @@ NAV = [
         ("ETO (Electro-Technical Officer)", "eto.html"),
         ("Catering (CCMC)", "catering.html"),
     ]),
-    ("admission", "Admission Process", "admission-process.html", None),
-    ("services", "Our Services", "services.html", None),
-    ("institutes", "Institutes", "institutes.html", None),
-    ("knowledge", "Knowledge Centre", "knowledge-centre.html", [
-        ("Guides and FAQs", "knowledge-centre.html"),
-        ("Certificates and documents", "certificates-and-documents.html"),
-        ("Verify an institute", "verify-maritime-institute.html"),
-        ("Avoid recruitment fraud", "avoid-recruitment-fraud.html"),
-        ("Glossary", "maritime-glossary.html"),
-    ]),
+    ("guides", "Guides", "knowledge-centre.html", None),
     ("contact", "Contact", "contact.html", None),
 ]
 
