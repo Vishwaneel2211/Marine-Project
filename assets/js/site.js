@@ -649,7 +649,7 @@
       if (me.eng < r.eng) gaps.push('the published minimum in English is ' + r.eng + '%');
       if (me.colour === 'yes') gaps.push('the published standard does not allow colour blindness');
       if (!gaps.length) return item(r.name, r.file, 'Worth discussing', '', 'Your marks and age are within the published limits. ' + r.extra);
-      return item(r.name, r.file, 'Does not match yet', ' badge--no', 'From what you entered, ' + gaps.join(' and ') + '. Rules can change, so ask us before you give up on it.');
+      return item(r.name, r.file, 'Does not match yet', ' badge--no', 'From what you entered, ' + gaps.join(' and ') + '. Rules can change and some groups get easier limits, so ask us before you give up on it.');
     };
     fForm.addEventListener('submit', function (e) {
       e.preventDefault();
