@@ -4,6 +4,9 @@ description: Exploring the Merchant Navy after 10th, 12th or graduation? Underst
 nav: home
 body_class: home
 og_image: sunset-ship
+head_partial: home-head
+start_partial: home-intro
+end_partial: home-end
 ---
     <!-- Page 1: hero -->
     <section class="hero hero--home" aria-labelledby="hero-title">
@@ -15,8 +18,8 @@ og_image: sunset-ship
       <div class="container hero__content">
         <div class="hero__inner">
           <p class="hero__kicker">Merchant Navy career guidance</p>
-          <h1 id="hero-title">Your Journey to a <span>Career at Sea</span> Starts Here.</h1>
-          <p class="hero__sub">Exploring the Merchant Navy after 10th, 12th or graduation? We help you understand career options, compare suitable courses and navigate the admission process with clear, personalised guidance.</p>
+          <h1 id="hero-title"><span class="tri">Your</span> <span class="tri">Journey to a</span> <span class="tri"><span class="accent">Career at Sea</span> Starts Here.</span></h1>
+          <p class="hero__sub"><span class="tri">Exploring the Merchant Navy</span> <span class="tri">after 10th, 12th or graduation? We help you</span> <span class="tri">understand career options, compare suitable courses</span> <span class="tri">and navigate the admission process with clear, personalised guidance.</span></p>
           <div class="hero__actions">
             <a class="btn btn--gold" href="{{root}}courses.html">Explore Courses <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <a class="btn btn--play" href="{{root}}contact.html"><span class="btn__play" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span>Talk to a Counsellor</a>
@@ -45,7 +48,7 @@ og_image: sunset-ship
               <a class="path-card" href="{{root}}gp-rating.html">
                 <span class="path-card__media">{{photo:deck-rope|(max-width: 700px) 70vw, (max-width: 1200px) 30vw, 16vw}}</span>
                 <span class="path-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-2.5 5h-13z"/><path d="M6 15V10h9l3 5M9 10V6h4v4"/></svg></span>
-                <span class="path-card__body"><strong>6 months</strong><span>GP Rating</span><em class="tbv tbv--sm">To be verified</em></span>
+                <span class="path-card__body"><strong>6 months</strong><span>GP Rating</span></span>
                 <span class="path-card__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 <span class="sr-only">View details</span>
               </a>
@@ -54,7 +57,7 @@ og_image: sunset-ship
               <a class="path-card" href="{{root}}dns.html">
                 <span class="path-card__media">{{photo:bridge-crew|(max-width: 700px) 70vw, (max-width: 1200px) 30vw, 16vw}}</span>
                 <span class="path-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21M8 10h8M4.5 13.5A7.5 7.5 0 0 0 12 21a7.5 7.5 0 0 0 7.5-7.5"/></svg></span>
-                <span class="path-card__body"><strong>1 year</strong><span>DNS</span><em class="tbv tbv--sm">To be verified</em></span>
+                <span class="path-card__body"><strong>1 year</strong><span>DNS</span></span>
                 <span class="path-card__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 <span class="sr-only">View details</span>
               </a>
@@ -63,7 +66,7 @@ og_image: sunset-ship
               <a class="path-card" href="{{root}}bsc-nautical-science.html">
                 <span class="path-card__media">{{photo:officers-nav|(max-width: 700px) 70vw, (max-width: 1200px) 30vw, 16vw}}</span>
                 <span class="path-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M15.8 8.2l-2.1 5.5-5.5 2.1 2.1-5.5z"/></svg></span>
-                <span class="path-card__body"><strong>3 years</strong><span>B.Sc. Nautical Science</span><em class="tbv tbv--sm">To be verified</em></span>
+                <span class="path-card__body"><strong>3 years</strong><span>B.Sc. Nautical Science</span></span>
                 <span class="path-card__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 <span class="sr-only">View details</span>
               </a>
@@ -72,7 +75,7 @@ og_image: sunset-ship
               <a class="path-card" href="{{root}}btech-marine-engineering.html">
                 <span class="path-card__media">{{photo:engine-pipes|(max-width: 700px) 70vw, (max-width: 1200px) 30vw, 16vw}}</span>
                 <span class="path-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/></svg></span>
-                <span class="path-card__body"><strong>4 years</strong><span>B.Tech Marine Engineering</span><em class="tbv tbv--sm">To be verified</em></span>
+                <span class="path-card__body"><strong>4 years</strong><span>B.Tech Marine Engineering</span></span>
                 <span class="path-card__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 <span class="sr-only">View details</span>
               </a>
@@ -81,7 +84,7 @@ og_image: sunset-ship
               <a class="path-card" href="{{root}}eto.html">
                 <span class="path-card__media">{{photo:switchboard|(max-width: 700px) 70vw, (max-width: 1200px) 30vw, 16vw}}</span>
                 <span class="path-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
-                <span class="path-card__body"><strong>About 4 months</strong><span>ETO</span><em class="tbv tbv--sm">To be verified</em></span>
+                <span class="path-card__body"><strong>85 days</strong><span>ETO</span></span>
                 <span class="path-card__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 <span class="sr-only">View details</span>
               </a>
@@ -90,7 +93,7 @@ og_image: sunset-ship
               <a class="path-card" href="{{root}}catering.html">
                 <span class="path-card__media">{{photo:galley|(max-width: 700px) 70vw, (max-width: 1200px) 30vw, 16vw}}</span>
                 <span class="path-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14h10v6H7z"/><path d="M7 14a4 4 0 1 1 1.5-7.7A4 4 0 0 1 15.5 6 4 4 0 1 1 17 14"/></svg></span>
-                <span class="path-card__body"><strong>6 months</strong><span>Catering (CCMC)</span><em class="tbv tbv--sm">To be verified</em></span>
+                <span class="path-card__body"><strong>6 months</strong><span>Catering (CCMC)</span></span>
                 <span class="path-card__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 <span class="sr-only">View details</span>
               </a>
@@ -99,10 +102,11 @@ og_image: sunset-ship
         </div>
 
         <div class="about-row" data-reveal>
-          <a class="about-row__media" href="{{root}}career-paths.html">
+          <div class="about-row__media" data-video="{{root}}intro.mp4">
             <img src="{{root}}assets/img/bridge-officer.webp" alt="A ship's officer in uniform on the bridge, looking out to sea" loading="lazy" decoding="async">
-            <span class="about-row__label">Explore career paths <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </a>
+            <button class="about-row__play" type="button" aria-label="Play introduction video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+            <a class="about-row__label" href="{{root}}career-paths.html">Explore career paths <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
           <div class="about-row__text">
             <p class="kicker kicker--blue">Quick introduction</p>
             <h2>A Clearer Way to Explore a Marine Career</h2>
@@ -124,7 +128,6 @@ og_image: sunset-ship
 
         <div class="cta-strip" data-reveal>
           <div class="cta-strip__media">{{photo:ship-wake|(max-width: 900px) 100vw, 30vw}}</div>
-          <svg class="cta-strip__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
           <div class="cta-strip__text">
             <h2>Not sure which path is right for you?</h2>
             <p>Speak with our team for clear, personalised guidance.</p>
@@ -185,6 +188,52 @@ og_image: sunset-ship
           </li>
         </ul>
         <div class="section-foot" data-reveal><a class="btn btn--navy" href="{{root}}career-paths.html">Compare Career Paths <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+    </section>
+
+    <!-- Slideshow: discover the Merchant Navy -->
+    <section class="section" aria-labelledby="discover-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="kicker kicker--blue">Discover the Merchant Navy</p>
+          <h2 id="discover-title">Six things to explore first</h2>
+          <p>Follow the route from the basics to life after sea.</p>
+        </div>
+        <div class="slides " data-slides="7000" role="region" aria-roledescription="carousel" aria-label="Discover the Merchant Navy" data-reveal>
+          <div class="slides__track" data-slides-track tabindex="0" aria-label="Discover the Merchant Navy, scrollable">
+            <article class="slide" role="group" aria-roledescription="slide" aria-label="1 of 6: The basics">
+              <div class="slide__text"><p class="slide__tag" style="margin-top:0">Trade, not defence</p><h3>The ships that move the world's goods</h3><p>The Merchant Navy is a civilian career. Its crews carry fuel, food, cars and the containers behind almost everything you buy.</p><a class="btn btn--gold" href="{{root}}merchant-navy-beginners-guide.html">Read the Beginner's Guide <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+              <div class="slide__media">{{photo:ship-aerial|(max-width: 900px) 100vw, 55vw}}</div>
+            </article>
+            <article class="slide" role="group" aria-roledescription="slide" aria-label="2 of 6: Ships">
+              <div class="slide__text"><p class="slide__tag" style="margin-top:0">Types of ships</p><h3>Every ship is a different workplace</h3><p>Tankers, container ships, car carriers and more. Each has its own cargo, routes and routine.</p><a class="btn btn--gold" href="{{root}}types-of-ships.html">Meet the Ships <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+              <div class="slide__media">{{photo:port-ships|(max-width: 900px) 100vw, 55vw}}</div>
+            </article>
+            <article class="slide" role="group" aria-roledescription="slide" aria-label="3 of 6: Ranks">
+              <div class="slide__text"><p class="slide__tag" style="margin-top:0">Career ladder</p><h3>From cadet to command</h3><p>See each rank, what it does and which certificate comes next, on deck and in the engine room.</p><a class="btn btn--gold" href="{{root}}ranks-and-career-ladder.html">See the Ranks <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+              <div class="slide__media">{{photo:officers-nav|(max-width: 900px) 100vw, 55vw}}</div>
+            </article>
+            <article class="slide" role="group" aria-roledescription="slide" aria-label="4 of 6: Life at sea">
+              <div class="slide__text"><p class="slide__tag" style="margin-top:0">On board</p><h3>Night watches, shared meals, wide horizons</h3><p>Follow a working day hour by hour, and weigh the good parts against the hard ones.</p><a class="btn btn--gold" href="{{root}}life-at-sea.html">See a Day on Board <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+              <div class="slide__media">{{photo:deck-sunset|(max-width: 900px) 100vw, 55vw}}</div>
+            </article>
+            <article class="slide" role="group" aria-roledescription="slide" aria-label="5 of 6: Ways in">
+              <div class="slide__text"><p class="slide__tag" style="margin-top:0">How to join</p><h3>Start from where you are now</h3><p>After 10th, 12th, a diploma or a degree: answer five questions and see which routes to look at.</p><a class="btn btn--gold" href="{{root}}how-to-join-merchant-navy.html">Find Your Route <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+              <div class="slide__media">{{photo:deck-crew|(max-width: 900px) 100vw, 55vw}}</div>
+            </article>
+            <article class="slide" role="group" aria-roledescription="slide" aria-label="6 of 6: Ashore">
+              <div class="slide__text"><p class="slide__tag" style="margin-top:0">Later on</p><h3>Sea experience travels well</h3><p>Officers go on to run ports, survey ships, manage fleets, teach and more.</p><a class="btn btn--gold" href="{{root}}careers-ashore.html">Look Ahead <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+              <div class="slide__media">{{photo:port-aerial|(max-width: 900px) 100vw, 55vw}}</div>
+            </article>
+          </div>
+          <div class="slides__nav">
+            <button class="slides__btn" type="button" data-slides-play aria-label="Pause slideshow"><svg class="is-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg><svg class="is-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
+            <ol class="slides__way" style="--n:6"><li><button type="button">The basics</button></li><li><button type="button">Ships</button></li><li><button type="button">Ranks</button></li><li><button type="button">Life at sea</button></li><li><button type="button">Ways in</button></li><li><button type="button">Ashore</button></li></ol>
+            <button class="slides__btn" type="button" data-slides-step="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg></button>
+            <span class="slides__count" aria-hidden="true">1 / 6</span>
+            <button class="slides__btn" type="button" data-slides-step="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -251,10 +300,10 @@ og_image: sunset-ship
           <h2 class="h2" id="parents-title">Parents are welcome in every conversation</h2>
           <p>Choosing a career at sea is a family decision. Parents and guardians can speak with our counsellors, ask questions and review course requirements, fees and institute details before making any decision.</p>
           <ul class="ticks">
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Understand what each course involves and how long it takes</li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Review costs and what fees include, using the institute's own information</li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Learn how to check an institute's current approvals</li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Ask about medical fitness, eyesight and life at sea</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Understand what each course involves and how long it takes</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Review costs and what fees include, using the institute's own information</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Learn how to check an institute's current approvals</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Ask about medical fitness, eyesight and life at sea</span></li>
           </ul>
           <div class="hero__actions"><a class="btn btn--navy" href="{{root}}contact.html">Book a Family Discussion <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         </div>
@@ -263,7 +312,7 @@ og_image: sunset-ship
 
     <!-- FAQ preview -->
     <section class="section" aria-labelledby="faq-title">
-      <div class="container faq-preview">
+      <div class="container faq-split">
         <div class="section-head" data-reveal>
           <p class="kicker kicker--blue">Common questions</p>
           <h2 id="faq-title">Questions students and parents often ask</h2>
@@ -299,7 +348,6 @@ og_image: sunset-ship
       <div class="container">
         <div class="cta-strip cta-strip--lg" data-reveal>
           <div class="cta-strip__media">{{photo:sunset-sea|(max-width: 900px) 100vw, 34vw}}</div>
-          <svg class="cta-strip__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
           <div class="cta-strip__text">
             <h2>Not sure which path is right for you?</h2>
             <p>Speak with our team. We will explain your options in simple language.</p>

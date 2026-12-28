@@ -1,0 +1,97 @@
+---
+title: How to Join the Merchant Navy | [CONSULTANCY NAME]
+description: Routes into the Merchant Navy after 10th, 12th, a diploma or a degree, with a pathway finder based on published DGMA entry criteria.
+nav: career-paths
+body_class: 
+og_image: officers
+---
+    <section class="page-hero page-hero--short" aria-labelledby="page-title">
+      <div class="page-hero__media">{{photo:officers|100vw|eager}}</div>
+      <div class="container page-hero__content">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="{{root}}index.html">Home</a><span aria-hidden="true">/</span><a href="{{root}}career-paths.html">Career Paths</a><span aria-hidden="true">/</span><span aria-current="page">How to Join</span></nav>
+        <p class="hero__kicker">How to join</p>
+        <h1 id="page-title">Find Your Way Into the Merchant Navy</h1>
+        <p class="lede">Your route depends on what you have studied, your marks and your age. Start where you are and see what opens up.</p>
+        <div class="hero__actions"><a class="btn btn--gold" href="{{root}}how-to-join-merchant-navy.html#finder">Use the Pathway Finder <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn--outline-light" href="{{root}}courses.html">Compare Courses</a></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="finder-title" id="finder">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="kicker kicker--blue">Pathway finder</p>
+          <h2 id="finder-title">Which routes should you look at?</h2>
+          <p>Answer five short questions. It takes under a minute.</p>
+        </div>
+        <div class="finder" data-finder data-reveal>
+          <form novalidate>
+            <div class="f f--wide"><label for="pf-level">What have you completed?</label>
+              <select id="pf-level" name="level"><option value="">Choose one</option><option value="10">10th</option><option value="12pcm">12th with Physics, Chemistry and Maths</option><option value="12">12th, other subjects</option><option value="diploma">Diploma</option><option value="degree">Degree</option></select>
+              <span class="f__err" id="pf-level-error" role="alert" hidden></span></div>
+            <div class="f f--wide" data-finder-branch hidden><label for="pf-branch">Branch of your diploma or degree</label>
+              <select id="pf-branch" name="branch"><option value="">Choose the closest</option><option value="mech">Mechanical or marine</option><option value="elec">Electrical or electronics</option><option value="other">Another subject</option></select>
+              <span class="f__err" id="pf-branch-error" role="alert" hidden></span></div>
+            <div class="f"><label for="pf-marks" data-finder-marks>Overall marks (%)</label><input id="pf-marks" name="marks" type="number" inputmode="decimal" min="0" max="100" step="any"><span class="f__err" id="pf-marks-error" role="alert" hidden></span></div>
+            <div class="f"><label for="pf-english">English marks (%)</label><input id="pf-english" name="english" type="number" inputmode="decimal" min="0" max="100" step="any"><span class="f__err" id="pf-english-error" role="alert" hidden></span></div>
+            <div class="f"><label for="pf-age">Age</label><input id="pf-age" name="age" type="number" inputmode="numeric" min="10" max="70"><span class="f__err" id="pf-age-error" role="alert" hidden></span></div>
+            <div class="f"><label for="pf-colour">Any colour blindness?</label><select id="pf-colour" name="colour"><option value="unsure">Not tested</option><option value="no">No</option><option value="yes">Yes</option></select></div>
+            <button class="btn btn--navy" type="submit">Show routes to look at</button>
+            <p class="finder__privacy">For English, use your better mark from 10th or 12th. Nothing you type is sent or saved.</p>
+          </form>
+          <div class="finder__out" data-finder-out tabindex="-1" aria-live="polite">
+            <h3>Your routes will appear here</h3>
+            <p>The finder compares your answers with the entry marks and ages that the Directorate General of Maritime Administration (DGMA) publishes for DNS, B.Sc. Nautical Science and GP Rating.</p>
+            <p>For the other courses it tells you what to check. It is not an eligibility decision.</p>
+          </div>
+        </div>
+<p class="source">Criteria for DNS, B.Sc. Nautical Science and GP Rating: <a href="https://dgma.gov.in/nautical-officer-career" target="_blank" rel="noopener">DGMA: career as a nautical officer</a>. Checked 28 December 2026.</p>      </div>
+    </section>
+
+    <section class="section section--white" aria-labelledby="start-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="kicker kicker--blue">By starting point</p>
+          <h2 id="start-title">Routes by what you have completed</h2>
+        </div>
+        <div class="tabs" data-tabs>
+          <div class="tabs__list" role="tablist" aria-label="Choose your starting point"><button class="tabs__tab" type="button" role="tab" id="tab-after-10th" aria-controls="after-10th" aria-selected="true">After 10th</button><button class="tabs__tab" type="button" role="tab" id="tab-after-12th-pcm" aria-controls="after-12th-pcm" aria-selected="false">After 12th with PCM</button><button class="tabs__tab" type="button" role="tab" id="tab-after-12th-other" aria-controls="after-12th-other" aria-selected="false">After 12th without PCM</button><button class="tabs__tab" type="button" role="tab" id="tab-after-diploma-degree" aria-controls="after-diploma-degree" aria-selected="false">After a diploma or degree</button></div>
+          <div class="tabs__panel" role="tabpanel" id="after-10th" aria-labelledby="tab-after-10th" tabindex="0"><h3>Starting after 10th</h3><p>Two pre-sea courses are usually open to students who have passed 10th. Both lead to ratings or catering roles, not directly to officer rank.</p><ul class="routes"><li><div class="routes__top"><a href="{{root}}gp-rating.html">GP Rating</a><span class="badge">6 months</span></div><p>Trains you to support the officers on deck and in the engine room. DGMA lists 40% marks overall, 40% in English and an age of 17 to 25.</p></li><li><div class="routes__top"><a href="{{root}}catering.html">Catering (CCMC)</a><span class="badge">6 months</span></div><p>Trains you for the galley and the crew's living areas. Confirm current entry rules with the institute.</p></li></ul><p>If you want to become an officer, completing 12th with Physics, Chemistry and Maths opens many more routes.</p></div>
+          <div class="tabs__panel" role="tabpanel" id="after-12th-pcm" aria-labelledby="tab-after-12th-pcm" tabindex="0"><h3>Starting after 12th with PCM</h3><p>This is the widest starting point. Physics, Chemistry and Maths open the deck and engine officer routes.</p><ul class="routes"><li><div class="routes__top"><a href="{{root}}dns.html">DNS</a><span class="badge">1 year + 18 months at sea</span></div><p>The faster start to a deck officer career. DGMA lists 60% in PCM, 50% in English, age 17 to 21, IMU-CET and company sponsorship.</p></li><li><div class="routes__top"><a href="{{root}}bsc-nautical-science.html">B.Sc. Nautical Science</a><span class="badge">3 years + 12 months at sea</span></div><p>A full degree towards deck officer. DGMA lists 60% in PCM, 50% in English, age 17 to 25 and IMU-CET.</p></li><li><div class="routes__top"><a href="{{root}}btech-marine-engineering.html">B.Tech Marine Engineering</a><span class="badge">4 years</span></div><p>A degree towards marine engineer. Check the current marks, age and entrance rules.</p></li></ul></div>
+          <div class="tabs__panel" role="tabpanel" id="after-12th-other" aria-labelledby="tab-after-12th-other" tabindex="0"><h3>Starting after 12th in other subjects</h3><p>Commerce and arts students can still work at sea. The officer courses above ask for PCM, so most start with a rating or catering course.</p><ul class="routes"><li><div class="routes__top"><a href="{{root}}gp-rating.html">GP Rating</a><span class="badge">6 months</span></div><p>Open after 10th or 12th in the published DGMA criteria.</p></li><li><div class="routes__top"><a href="{{root}}catering.html">Catering (CCMC)</a><span class="badge">6 months</span></div><p>A practical route if you enjoy cooking and hospitality.</p></li></ul></div>
+          <div class="tabs__panel" role="tabpanel" id="after-diploma-degree" aria-labelledby="tab-after-diploma-degree" tabindex="0"><h3>Starting after a diploma or degree</h3><p>Engineers can move to sea without starting a new degree. Check that your exact branch is accepted.</p><ul class="routes"><li><div class="routes__top"><a href="{{root}}eto.html">ETO course</a><span class="badge">85 training days</span></div><p>For electrical and electronics graduates and diploma holders who want to run a ship's electrical systems.</p></li><li><div class="routes__top"><a href="{{root}}merchant-navy-after-engineering-or-diploma.html">Graduate Marine Engineering (GME)</a><span class="badge">1 year</span></div><p>For engineering graduates, usually mechanical, who want to become marine engineers.</p></li><li><div class="routes__top"><a href="{{root}}merchant-navy-after-engineering-or-diploma.html">Pre-sea training for diploma holders</a><span class="badge">2 years</span></div><p>A route towards marine engineer for accepted diplomas.</p></li></ul></div>
+        </div>
+<p class="source">Course durations: <a href="https://dgma.gov.in/training-branch/training-branch-list-of-approved-courses" target="_blank" rel="noopener">DGMA: list of approved courses</a>. Entry marks and ages: <a href="https://dgma.gov.in/nautical-officer-career" target="_blank" rel="noopener">DGMA: career as a nautical officer</a>. Checked 28 December 2026.</p>      </div>
+    </section>
+
+    <section class="section section--route" aria-labelledby="steps-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="kicker kicker--blue">The usual order</p>
+          <h2 id="steps-title">Six steps from idea to first ship</h2>
+          <p>The order can change by course and company, but nobody should skip the first three.</p>
+        </div>
+        <ol class="route" data-route>
+          <li class="route__line" aria-hidden="true"><span></span></li>
+          <li class="route-step" data-reveal style="--i:0"><span class="route-step__num">01</span><span class="route-step__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M15.8 8.2l-2.1 5.5-5.5 2.1 2.1-5.5z"/></svg></span><h3>Pick a department</h3><p>Decide whether deck, engine, electrical or catering work suits you. The work is very different.</p></li>
+          <li class="route-step" data-reveal style="--i:1"><span class="route-step__num">02</span><span class="route-step__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M15 5h3v16H6V5h3"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Check the entry rules</h3><p>Compare your marks, age and subjects with the current official criteria.</p></li>
+          <li class="route-step" data-reveal style="--i:2"><span class="route-step__num">03</span><span class="route-step__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Get your eyes and health checked</h3><p>Do this before paying any fee. Use a medical examiner on the official DGMA list.</p></li>
+          <li class="route-step" data-reveal style="--i:3"><span class="route-step__num">04</span><span class="route-step__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-1.5Z"/><path d="M8 7h6M8 11h6"/></svg></span><h3>Take the entrance steps</h3><p>Degree and diploma courses usually need IMU-CET. Sponsored seats add company tests and interviews.</p></li>
+          <li class="route-step" data-reveal style="--i:4"><span class="route-step__num">05</span><span class="route-step__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h3>Join an approved institute</h3><p>Check that the institute and the exact course are both on the DGMA lists.</p></li>
+          <li class="route-step" data-reveal style="--i:5"><span class="route-step__num">06</span><span class="route-step__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13l2 2 4-4"/></svg></span><h3>Get your documents</h3><p>Safety training, seafarer registration and the sea service book come next.</p></li>
+        </ol>
+        <div class="section-foot" data-reveal><a class="btn btn--navy" href="{{root}}admission-process.html">See the Admission Process <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="section section--cta">
+      <div class="container">
+        <div class="cta-strip cta-strip--lg" data-reveal>
+          <div class="cta-strip__media">{{photo:ship-wake|(max-width: 900px) 100vw, 34vw}}</div>
+          <div class="cta-strip__text">
+            <h2>Want a second opinion on your options?</h2>
+            <p>Tell us your marks, age and interests, and a counsellor will go through the routes with you.</p>
+          </div>
+          <div class="cta-strip__actions"><a class="btn btn--white" href="{{root}}contact.html">Talk to a Counsellor <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn--outline-light" href="{{root}}courses.html">Compare Courses <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        </div>
+      </div>
+    </section>

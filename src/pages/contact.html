@@ -64,7 +64,7 @@ og_image: sunset-sea
                 <p class="field__error" id="c-message-error" hidden></p>
               </div>
               <div class="field field--full">
-                <label class="check"><input type="checkbox" id="c-consent" name="consent" required aria-describedby="c-consent-error"> I agree that {{site:name}} may contact me about this enquiry. My details are used only to respond, as explained in the <a href="{{root}}privacy-policy.html">Privacy Policy</a>. <span class="req" aria-hidden="true">*</span></label>
+                <label class="check"><input type="checkbox" id="c-consent" name="consent" required aria-describedby="c-consent-error"><span>I agree that {{site:name}} may contact me about this enquiry. My details are used only to respond, as explained in the <a href="{{root}}privacy-policy.html">Privacy Policy</a>. <span class="req" aria-hidden="true">*</span></span></label>
                 <p class="field__error" id="c-consent-error" hidden></p>
               </div>
             </div>
@@ -92,10 +92,10 @@ og_image: sunset-sea
         <aside class="panel-dark on-dark" aria-labelledby="reach-title" data-reveal>
           <h2 id="reach-title">Contact details</h2>
           <ul class="contact-list">
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4.2-2 1.4a11.5 11.5 0 0 0 6.8 6.8l1.4-2L21 15l-.5 2.4a2.4 2.4 0 0 1-2.4 1.9A15.6 15.6 0 0 1 4.7 5.9a2.4 2.4 0 0 1 1.9-2.4Z"/></svg><div><h3>Phone</h3>{{if:phone_tel}}<a href="tel:{{site:phone_tel}}">{{site:phone_display}}</a>{{/if}}{{ifnot:phone_tel}}<p>{{show:phone_display}}</p>{{/ifnot}}</div></li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><div><h3>Email</h3><p>{{show:email}}</p></div></li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><div><h3>Office</h3><p>{{show:address}}</p></div></li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><h3>Hours</h3><p>{{show:hours}}</p></div></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4.2-2 1.4a11.5 11.5 0 0 0 6.8 6.8l1.4-2L21 15l-.5 2.4a2.4 2.4 0 0 1-2.4 1.9A15.6 15.6 0 0 1 4.7 5.9a2.4 2.4 0 0 1 1.9-2.4Z"/></svg><span><div><h3>Phone</h3>{{if:phone_tel}}<a href="tel:{{site:phone_tel}}">{{site:phone_display}}</a>{{/if}}{{ifnot:phone_tel}}<p>{{show:phone_display}}</p>{{/ifnot}}</div></span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><span><div><h3>Email</h3><p>{{show:email}}</p></div></span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span><div><h3>Office</h3><p>{{show:address}}</p></div></span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><div><h3>Hours</h3><p>{{show:hours}}</p></div></span></li>
           </ul>
           {{if:whatsapp}}<a class="btn btn--whatsapp" data-whatsapp-link="Hello, I would like Merchant Navy career guidance." href="https://wa.me/{{site:whatsapp}}">Chat on WhatsApp</a>{{/if}}
           {{ifnot:whatsapp}}<p class="small">WhatsApp: {{ph:WHATSAPP LINK}} (added once the business number is confirmed)</p>{{/ifnot}}

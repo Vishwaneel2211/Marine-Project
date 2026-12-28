@@ -19,11 +19,11 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{root}}assets/css/site.css">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="{{root}}assets/js/form-config.js" defer></script>
+{{head_partial}}  <script src="{{root}}assets/js/form-config.js" defer></script>
   <script src="{{root}}assets/js/site.js" defer></script>
 </head>
 <body class="{{body_class}}" data-whatsapp="{{site:whatsapp}}">
-  <a class="skip-link" href="#main">Skip to content</a>
+{{start_partial}}  <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header" data-header>
     <div class="container header-inner">
@@ -74,6 +74,19 @@
         </ul>
       </div>
       <div>
+        <h2 class="footer-title">Learn</h2>
+        <ul class="footer-links">
+          <li><a href="{{root}}how-to-join-merchant-navy.html">How to Join</a></li>
+          <li><a href="{{root}}ranks-and-career-ladder.html">Ranks and Career Ladder</a></li>
+          <li><a href="{{root}}types-of-ships.html">Types of Ships</a></li>
+          <li><a href="{{root}}life-at-sea.html">Life at Sea</a></li>
+          <li><a href="{{root}}careers-ashore.html">Careers Ashore</a></li>
+          <li><a href="{{root}}certificates-and-documents.html">Certificates and Documents</a></li>
+          <li><a href="{{root}}avoid-recruitment-fraud.html">Avoid Recruitment Fraud</a></li>
+          <li><a href="{{root}}maritime-glossary.html">Glossary</a></li>
+        </ul>
+      </div>
+      <div>
         <h2 class="footer-title">Courses</h2>
         <ul class="footer-links">
           <li><a href="{{root}}gp-rating.html">GP Rating</a></li>
@@ -97,7 +110,7 @@
       </div>
     </div>
     <div class="container footer-disclaimer">
-      <p><strong>Disclaimer:</strong> {{site:name}} provides guidance and assistance. Admission, course availability, sponsorship and employment are decided by the relevant institutions or employers and are subject to their requirements. We are not a maritime training institute and are not affiliated with the Directorate General of Shipping (DGS) or the Indian Maritime University (IMU).</p>
+      <p><strong>Disclaimer:</strong> {{site:name}} provides guidance and assistance. Admission, course availability, sponsorship and employment are decided by the relevant institutions or employers and are subject to their requirements. We are not a maritime training institute and are not affiliated with the Directorate General of Maritime Administration (DGMA, formerly DG Shipping) or the Indian Maritime University (IMU).</p>
     </div>
     <div class="container footer-bottom">
       <p>&copy; <span data-year>2026</span> {{site:name}}</p>
@@ -109,5 +122,5 @@
       <p>Photography: <a href="https://unsplash.com/license" rel="noopener">Unsplash</a></p>
     </div>
   </footer>
-</body>
+{{end_partial}}</body>
 </html>
