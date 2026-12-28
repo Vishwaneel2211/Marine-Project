@@ -37,7 +37,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); }
   });
-  window.addEventListener('resize', function () { if (window.innerWidth > 1360) setMenu(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1080) setMenu(false); });
 
   /* ---------- Hero image fade-in ---------- */
   // The headline animates in with CSS; the photo fades in once it has loaded.
@@ -324,7 +324,7 @@
       var n = +v, now = new Date().getFullYear();
       return (/^\d{4}$/.test(v) && n >= now - 15 && n <= now + 4) || 'Enter a 4-digit year, for example ' + now + '.';
     },
-    consent: function (v) { return v === true || 'Tick the box so we can contact you about your enquiry.'; }
+    consent: function (v) { return v === true || 'Tick the box so we can contact you.'; }
   };
   var cfg = window.SITE_FORMS || {};
   var params = new URLSearchParams(location.search);
@@ -363,7 +363,7 @@
         .then(function (r) { if (!r.ok) throw new Error(r.status); done(true); })
         .catch(function () {
           btn.disabled = false; btn.textContent = label;
-          $('ul', summary).innerHTML = '<li>Sorry, your enquiry could not be sent. Please try again, or contact us by phone or email.</li>';
+          $('ul', summary).innerHTML = '<li>Sorry, your message could not be sent. Please try again, or contact us by phone or email.</li>';
           summary.hidden = false; summary.focus();
         });
     });
@@ -613,16 +613,16 @@
   if (finder) {
     var fForm = $('form', finder), fOut = $('[data-finder-out]', finder), fStart = fOut.innerHTML, F = fForm.elements;
     var PUBLISHED = {
-      dns: { name: 'DNS', file: 'dns.html', marks: 60, eng: 50, min: 17, max: 21, pcm: true, extra: 'Company sponsorship and IMU-CET are also part of the published route.' },
-      bsc: { name: 'B.Sc. Nautical Science', file: 'bsc-nautical-science.html', marks: 60, eng: 50, min: 17, max: 25, pcm: true, extra: 'IMU-CET is also part of the published route.' },
-      gp: { name: 'GP Rating', file: 'gp-rating.html', marks: 40, eng: 40, min: 17, max: 25, extra: 'Selection is run by the institute.' }
+      dns: { name: 'DNS', file: 'dns.html', marks: 60, eng: 50, min: 17, max: 21, pcm: true, extra: 'You also need the IMU-CET test and a company sponsor.' },
+      bsc: { name: 'B.Sc. Nautical Science', file: 'bsc-nautical-science.html', marks: 60, eng: 50, min: 17, max: 25, pcm: true, extra: 'You also need the IMU-CET test.' },
+      gp: { name: 'GP Rating', file: 'gp-rating.html', marks: 40, eng: 40, min: 17, max: 25, extra: 'The institute chooses its students.' }
     };
     var OTHER = {
-      btech: ['B.Tech Marine Engineering', 'btech-marine-engineering.html', 'A four-year degree after 12th with PCM. Ask for the current marks, age and IMU-CET rules before you apply.'],
+      btech: ['B.Tech Marine Engineering', 'btech-marine-engineering.html', 'A four-year degree after 12th with PCM. Ask for the current rules on marks, age and the test.'],
       ccmc: ['Catering (CCMC)', 'catering.html', 'A six-month maritime catering course. Confirm the current entry rules with the institute.'],
       eto: ['ETO course', 'eto.html', 'For electrical and electronics diplomas or degrees. Confirm that your exact branch and marks are accepted.'],
       gme: ['Graduate Marine Engineering (GME)', 'merchant-navy-after-engineering-or-diploma.html', 'A one-year course for engineering graduates, usually mechanical. Confirm accepted degrees, marks and age limits.'],
-      dip: ['Pre-sea training for diploma holders', 'merchant-navy-after-engineering-or-diploma.html', 'A two-year pre-sea course listed by DGMA. Confirm which diplomas are accepted.']
+      dip: ['Pre-sea training for diploma holders', 'merchant-navy-after-engineering-or-diploma.html', 'A two-year course listed by DGMA. Ask which diplomas are accepted.']
     };
     var toggleBranch = function () {
       var tech = F.level.value === 'diploma' || F.level.value === 'degree';
@@ -631,7 +631,7 @@
     };
     F.level.addEventListener('change', toggleBranch); toggleBranch();
     var fRules = {
-      level: function (v) { return !!v || 'Choose your education level.'; },
+      level: function (v) { return !!v || 'Choose what you have completed.'; },
       age: function (v) { return (v !== '' && +v >= 10 && +v <= 70) || 'Enter your age in years.'; },
       marks: function (v) { return (v !== '' && +v >= 0 && +v <= 100) || 'Enter a number from 0 to 100.'; },
       english: function (v) { return (v !== '' && +v >= 0 && +v <= 100) || 'Enter a number from 0 to 100.'; },
@@ -648,8 +648,8 @@
       if (me.marks < r.marks) gaps.push('the published minimum is ' + r.marks + '% ' + (r.pcm ? 'in PCM' : 'overall'));
       if (me.eng < r.eng) gaps.push('the published minimum in English is ' + r.eng + '%');
       if (me.colour === 'yes') gaps.push('the published standard does not allow colour blindness');
-      if (!gaps.length) return item(r.name, r.file, 'Worth discussing', '', 'What you entered is within the published marks and age range. ' + r.extra);
-      return item(r.name, r.file, 'Does not match yet', ' badge--no', 'On what you entered, ' + gaps.join(' and ') + '. Rules and relaxations can change, so ask before ruling it out.');
+      if (!gaps.length) return item(r.name, r.file, 'Worth discussing', '', 'Your marks and age are within the published limits. ' + r.extra);
+      return item(r.name, r.file, 'Does not match yet', ' badge--no', 'From what you entered, ' + gaps.join(' and ') + '. Rules can change, so ask us before you give up on it.');
     };
     fForm.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -665,11 +665,11 @@
         if (me.level === 'diploma' && me.branch !== 'other') also('dip');
         rows.push(compare(PUBLISHED.gp, me)); also('ccmc');
       }
-      var tip = me.level === '12' ? '<p>DNS, B.Sc. Nautical Science and B.Tech Marine Engineering ask for Physics, Chemistry and Mathematics in 12th.</p>'
-        : me.level === 'diploma' || me.level === 'degree' ? '<p>If you also passed 12th with PCM, choose that option to compare the deck and engineering degree routes too.</p>' : '';
+      var tip = me.level === '12' ? '<p>DNS, B.Sc. Nautical Science and B.Tech Marine Engineering ask for Physics, Chemistry and Maths in 12th.</p>'
+        : me.level === 'diploma' || me.level === 'degree' ? '<p>If you also passed 12th with PCM, choose that option to see the officer courses too.</p>' : '';
       if (me.colour === 'yes' || me.colour === 'unsure') tip += '<p>Get a colour vision test with an approved medical examiner before you pay any fee.</p>';
-      fOut.innerHTML = '<h3>Routes to look at</h3><p>This is a starting point, not an eligibility decision. The institute and the authority make the final decision.</p>' + tip +
-        '<ul class="routes">' + rows.join('') + '</ul><a class="btn btn--navy btn--sm" style="margin-top:22px" href="./contact.html">Discuss these with a counsellor</a>';
+      fOut.innerHTML = '<h3>Courses to look at</h3><p>This is only a guide. The institute and the authority make the final decision.</p>' + tip +
+        '<ul class="routes">' + rows.join('') + '</ul><a class="btn btn--navy btn--sm" style="margin-top:22px" href="./contact.html">Talk to us about these</a>';
       fOut.focus({ preventScroll: true });
       if (window.innerWidth <= 900) fOut.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
     });

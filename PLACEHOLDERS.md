@@ -67,7 +67,6 @@ Items marked 'To be verified': 3
 
 ## gp-rating-and-dns-explained.html
 Placeholders: [BUSINESS HOURS], [CONSULTANCY NAME], [EMAIL ADDRESS], [OFFICE ADDRESS], [PHONE NUMBER], [SOCIAL LINKS]
-Items marked 'To be verified': 2
 
 ## gp-rating.html
 Placeholders: [BUSINESS HOURS], [CONFIRM CURRENT ADMISSION ROUTE], [CONSULTANCY NAME], [EMAIL ADDRESS], [OFFICE ADDRESS], [PHONE NUMBER], [SOCIAL LINKS], [VERIFIED FEE, DATE CHECKED, WHAT IS INCLUDED / EXCLUDED]
