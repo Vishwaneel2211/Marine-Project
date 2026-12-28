@@ -174,19 +174,21 @@
   if (consoleEl) {
     var COURSES = {
       deck: { len: [3, ' yrs'], marks: [60, '% PCM'], entry: 'After 12th' },
-      engine: { len: [4, ' yrs'], marks: [60, '% PCM'], entry: 'After 12th' },
-      eto: { len: [4, ' mos'], marks: null, entry: 'Graduates' },
+      engine: { len: [4, ' yrs'], marks: null, entry: 'After 12th' },
+      eto: { len: [85, ' days'], marks: null, entry: 'Diploma or degree' },
       gp: { len: [6, ' mos'], marks: [40, '% in 10th'], entry: 'After 10th' }
     };
     var tabs = $$('[role="tab"]', consoleEl), glider = $('.console__glider', consoleEl);
     var lenEl = $('[data-stat="len"]', consoleEl), marksEl = $('[data-stat="marks"]', consoleEl), entryEl = $('[data-stat="entry"] [data-text]', consoleEl);
     function countTo(el, target, unit) {
       var num = $('[data-num]', el), u = $('[data-unit]', el);
-      if (target == null) { num.textContent = 'Degree'; u.textContent = ''; return; }
+      var run = el._run = (el._run || 0) + 1; /* a newer choice cancels an older count */
+      if (target == null) { num.textContent = 'Ask institute'; u.textContent = ''; return; }
       u.textContent = unit;
       if (reduced) { num.textContent = target; return; }
       var t0 = performance.now(), dur = 900;
       (function step(now) {
+        if (el._run !== run) return;
         var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
         num.textContent = Math.round(target * e);
         if (k < 1) requestAnimationFrame(step);
@@ -194,6 +196,7 @@
     }
     function moveGlider(tab) {
       glider.style.width = tab.offsetWidth + 'px';
+      glider.style.height = tab.offsetHeight + 'px';
       glider.style.transform = 'translate(' + tab.offsetLeft + 'px,' + tab.offsetTop + 'px)';
     }
     function select(tab, focus) {
@@ -516,5 +519,188 @@
     }
     window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
     upd();
+  });
+
+  /* ---------- Slideshows ----------
+     Slides sit in a native scroll-snap track, so swipe, trackpad and keyboard
+     scrolling work even without this script. */
+  $$('[data-slides]').forEach(function (box) {
+    var track = $('[data-slides-track]', box), slides = $$('.slide', track);
+    var way = $('.slides__way', box), dots = $$('.slides__way button', box);
+    var play = $('[data-slides-play]', box), count = $('.slides__count', box);
+    var now = -1, timer = null, wait = +box.getAttribute('data-slides') || 0;
+    var held = false, inView = false, stopped = reduced || !wait;
+    function mark(i) {
+      if (i === now) return;
+      now = i;
+      slides.forEach(function (s, n) { s.classList.toggle('is-current', n === i); });
+      dots.forEach(function (d, n) {
+        d.classList.toggle('is-past', n < i);
+        if (n === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+      if (way) way.style.setProperty('--p', slides.length > 1 ? i / (slides.length - 1) : 0);
+      if (count) count.textContent = (i + 1) + ' / ' + slides.length;
+    }
+    function go(i) {
+      i = (i + slides.length) % slides.length;
+      track.scrollTo({ left: i * track.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
+    }
+    function run() {
+      clearInterval(timer); timer = null;
+      box.classList.toggle('is-paused', stopped);
+      if (play) play.setAttribute('aria-label', stopped ? 'Play slideshow' : 'Pause slideshow');
+      if (!stopped && !held && inView) timer = setInterval(function () { go(now + 1); }, wait);
+    }
+    var sTick = false;
+    track.addEventListener('scroll', function () {
+      if (sTick) return;
+      sTick = true;
+      requestAnimationFrame(function () { sTick = false; mark(Math.round(track.scrollLeft / Math.max(1, track.clientWidth))); });
+    }, { passive: true });
+    window.addEventListener('resize', function () { track.scrollTo({ left: now * track.clientWidth, behavior: 'auto' }); });
+    // Any deliberate move stops the automatic slideshow for good.
+    function manual(i) { stopped = true; run(); go(i); }
+    dots.forEach(function (d, n) { d.addEventListener('click', function () { manual(n); }); });
+    $$('[data-slides-step]', box).forEach(function (b) { b.addEventListener('click', function () { manual(now + (+b.getAttribute('data-slides-step'))); }); });
+    track.addEventListener('keydown', function (e) {
+      if (e.target !== track || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+      e.preventDefault(); manual(now + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+    track.addEventListener('touchstart', function () { stopped = true; run(); }, { passive: true });
+    if (play) { if (!wait) play.hidden = true; play.addEventListener('click', function () { stopped = !stopped; run(); }); }
+    box.addEventListener('mouseenter', function () { held = true; run(); });
+    box.addEventListener('mouseleave', function () { held = false; run(); });
+    box.addEventListener('focusin', function () { held = true; run(); });
+    box.addEventListener('focusout', function (e) { if (!box.contains(e.relatedTarget)) { held = false; run(); } });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { inView = en[0].isIntersecting; run(); }, { threshold: 0.4 }).observe(box);
+    mark(0); run();
+  });
+
+  /* ---------- Tabs (all panels stay visible if this script does not run) ---------- */
+  $$('[data-tabs]').forEach(function (box) {
+    var tabs = $$('[role="tab"]', box);
+    function pick(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { pick(t); });
+      t.addEventListener('keydown', function (e) {
+        var n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (n === undefined) return;
+        e.preventDefault(); pick(tabs[(n + tabs.length) % tabs.length], true);
+      });
+    });
+    function fromHash() {
+      var id = location.hash.slice(1);
+      var hit = tabs.filter(function (t) { return id && t.getAttribute('aria-controls') === id; })[0];
+      if (hit) { pick(hit); document.getElementById(id).scrollIntoView({ block: 'center' }); }
+      return !!hit;
+    }
+    if (!fromHash()) pick(tabs[0]);
+    window.addEventListener('hashchange', fromHash);
+  });
+
+  /* ---------- Pathway finder ----------
+     Compares what the visitor types with the entry criteria DGMA publishes for
+     nautical courses (page checked 28 December 2026). It never says "eligible":
+     the institute and the authority decide. Nothing is sent or stored. */
+  var finder = $('[data-finder]');
+  if (finder) {
+    var fForm = $('form', finder), fOut = $('[data-finder-out]', finder), fStart = fOut.innerHTML, F = fForm.elements;
+    var PUBLISHED = {
+      dns: { name: 'DNS', file: 'dns.html', marks: 60, eng: 50, min: 17, max: 21, pcm: true, extra: 'Company sponsorship and IMU-CET are also part of the published route.' },
+      bsc: { name: 'B.Sc. Nautical Science', file: 'bsc-nautical-science.html', marks: 60, eng: 50, min: 17, max: 25, pcm: true, extra: 'IMU-CET is also part of the published route.' },
+      gp: { name: 'GP Rating', file: 'gp-rating.html', marks: 40, eng: 40, min: 17, max: 25, extra: 'Selection is run by the institute.' }
+    };
+    var OTHER = {
+      btech: ['B.Tech Marine Engineering', 'btech-marine-engineering.html', 'A four-year degree after 12th with PCM. Ask for the current marks, age and IMU-CET rules before you apply.'],
+      ccmc: ['Catering (CCMC)', 'catering.html', 'A six-month maritime catering course. Confirm the current entry rules with the institute.'],
+      eto: ['ETO course', 'eto.html', 'For electrical and electronics diplomas or degrees. Confirm that your exact branch and marks are accepted.'],
+      gme: ['Graduate Marine Engineering (GME)', 'merchant-navy-after-engineering-or-diploma.html', 'A one-year course for engineering graduates, usually mechanical. Confirm accepted degrees, marks and age limits.'],
+      dip: ['Pre-sea training for diploma holders', 'merchant-navy-after-engineering-or-diploma.html', 'A two-year pre-sea course listed by DGMA. Confirm which diplomas are accepted.']
+    };
+    var toggleBranch = function () {
+      var tech = F.level.value === 'diploma' || F.level.value === 'degree';
+      $('[data-finder-branch]', finder).hidden = !tech;
+      $('[data-finder-marks]', finder).textContent = F.level.value === '12pcm' ? 'PCM average (%)' : 'Overall marks (%)';
+    };
+    F.level.addEventListener('change', toggleBranch); toggleBranch();
+    var fRules = {
+      level: function (v) { return !!v || 'Choose your education level.'; },
+      age: function (v) { return (v !== '' && +v >= 10 && +v <= 70) || 'Enter your age in years.'; },
+      marks: function (v) { return (v !== '' && +v >= 0 && +v <= 100) || 'Enter a number from 0 to 100.'; },
+      english: function (v) { return (v !== '' && +v >= 0 && +v <= 100) || 'Enter a number from 0 to 100.'; },
+      branch: function (v) { return !!v || 'Choose the closest branch.'; }
+    };
+    liveValidate(fForm, fRules);
+    var item = function (name, file, badge, cls, text) {
+      return '<li><div class="routes__top"><a href="./' + file + '">' + name + '</a><span class="badge' + cls + '">' + badge + '</span></div><p>' + text + '</p></li>';
+    };
+    var compare = function (r, me) {
+      var gaps = [];
+      if (me.age < r.min) gaps.push('the published minimum age is ' + r.min);
+      if (me.age > r.max) gaps.push('the published upper age is ' + r.max);
+      if (me.marks < r.marks) gaps.push('the published minimum is ' + r.marks + '% ' + (r.pcm ? 'in PCM' : 'overall'));
+      if (me.eng < r.eng) gaps.push('the published minimum in English is ' + r.eng + '%');
+      if (me.colour === 'yes') gaps.push('the published standard does not allow colour blindness');
+      if (!gaps.length) return item(r.name, r.file, 'Worth discussing', '', 'What you entered is within the published marks and age range. ' + r.extra);
+      return item(r.name, r.file, 'Does not match yet', ' badge--no', 'On what you entered, ' + gaps.join(' and ') + '. Rules and relaxations can change, so ask before ruling it out.');
+    };
+    fForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      // Never leave an earlier answer beside new errors.
+      if (!validateAll(fForm, fRules)) { fOut.innerHTML = fStart; return; }
+      var me = { level: F.level.value, age: +F.age.value, marks: +F.marks.value, eng: +F.english.value, colour: F.colour.value, branch: F.branch.value };
+      var rows = [], also = function (k) { rows.push(item(OTHER[k][0], OTHER[k][1], 'Check the entry rules', ' badge--check', OTHER[k][2])); };
+      if (me.level === '12pcm') { rows.push(compare(PUBLISHED.dns, me), compare(PUBLISHED.bsc, me)); also('btech'); rows.push(compare(PUBLISHED.gp, me)); also('ccmc'); }
+      else if (me.level === '10' || me.level === '12') { rows.push(compare(PUBLISHED.gp, me)); also('ccmc'); }
+      else {
+        if (me.branch === 'elec') also('eto');
+        if (me.branch === 'mech' && me.level === 'degree') also('gme');
+        if (me.level === 'diploma' && me.branch !== 'other') also('dip');
+        rows.push(compare(PUBLISHED.gp, me)); also('ccmc');
+      }
+      var tip = me.level === '12' ? '<p>DNS, B.Sc. Nautical Science and B.Tech Marine Engineering ask for Physics, Chemistry and Mathematics in 12th.</p>'
+        : me.level === 'diploma' || me.level === 'degree' ? '<p>If you also passed 12th with PCM, choose that option to compare the deck and engineering degree routes too.</p>' : '';
+      if (me.colour === 'yes' || me.colour === 'unsure') tip += '<p>Get a colour vision test with an approved medical examiner before you pay any fee.</p>';
+      fOut.innerHTML = '<h3>Routes to look at</h3><p>This is a starting point, not an eligibility decision. The institute and the authority make the final decision.</p>' + tip +
+        '<ul class="routes">' + rows.join('') + '</ul><a class="btn btn--navy btn--sm" style="margin-top:22px" href="./contact.html">Discuss these with a counsellor</a>';
+      fOut.focus({ preventScroll: true });
+      if (window.innerWidth <= 900) fOut.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* ---------- Glossary search ---------- */
+  var gInput = $('[data-gloss-search]');
+  if (gInput) {
+    var groups = $$('.gloss'), gEmpty = $('[data-gloss-empty]');
+    gInput.addEventListener('input', function () {
+      var q = gInput.value.trim().toLowerCase(), any = false;
+      groups.forEach(function (g) {
+        var n = 0;
+        $$('dl div', g).forEach(function (d) { var ok = !q || d.textContent.toLowerCase().indexOf(q) > -1; d.hidden = !ok; if (ok) n++; });
+        g.hidden = !n; any = any || !!n;
+      });
+      gEmpty.hidden = any;
+    });
+  }
+
+  /* ---------- Tables become labelled cards on phones ---------- */
+  $$('table.compare').forEach(function (table) {
+    var heads = $$('thead th', table).map(function (h) { return h.textContent.trim(); });
+    table.setAttribute('role', 'table');
+    $$('tr', table).forEach(function (row) {
+      row.setAttribute('role', 'row');
+      [].forEach.call(row.children, function (cell, i) {
+        var isHead = cell.tagName === 'TH';
+        cell.setAttribute('role', isHead ? (cell.scope === 'col' ? 'columnheader' : 'rowheader') : 'cell');
+        if (!isHead && heads[i] && heads.length > 2) cell.setAttribute('data-label', heads[i]);
+      });
+    });
   });
 })();
