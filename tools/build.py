@@ -62,6 +62,7 @@ IMAGES = {
     "deck-sunset":  ("1780587427328-06fbc1ec4b97", "Crew member working on a ship's deck at sunset"),
     "crew-teal":    ("1776661616822-ba34fe4e5638", "Workers on a ship's deck overlooking the ocean"),
     "officers":     ("1587728409203-97f284c580fe", "Four officers in white uniforms standing at a ship's rail"),
+    "officer-cap": ("1634475388370-b020e7135c23", "Ship officer's cap with a gold anchor badge, resting by a window over the water"),
     "electrical":   ("1780034766462-e8af5f2c9e22", "Open electrical control panel with wiring and components"),
     "switchboard":  ("1544724569-5f546fd6f2b5", "Electrical switchboard with circuit breakers and wiring"),
     "galley":       ("1655184128397-5009b5a40ea6", "Stainless steel professional galley kitchen with ladles and pans"),

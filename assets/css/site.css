@@ -1307,7 +1307,6 @@ body.menu-open .site-header { -webkit-backdrop-filter: none; backdrop-filter: no
 @media (min-width: 900px) {
   .hero--home .hero__inner { width: fit-content; max-width: 100%; text-align: left; }
   .hero--home h1 { font-size: var(--text-headline); }
-  .hero--home .tri { display: block; }
   .hero--home .hero__sub { max-width: none; }
 }
 
@@ -1853,8 +1852,11 @@ h2.h2-lead.h2-lead { font-size: var(--text-lead); font-weight: 800; line-height:
     linear-gradient(90deg, rgb(16 36 46 / .86), rgb(16 36 46 / .66) 30%, rgb(16 36 46 / 0) 64%),
     linear-gradient(0deg, rgb(16 36 46 / .55), rgb(16 36 46 / 0) 32%);
 }
-.hero.hero--home h1 { font-weight: 700; letter-spacing: -.035em; line-height: 1.04; }
-.hero--home .hero__sub { max-width: 32ch; margin-top: var(--s-24); font-size: var(--text-card); line-height: 1.4; }
+/* The headline is a right-angled triangle: straight on the left, every line longer than the one above.
+   Each .tri is one line and never wraps. The longest is 8.6 times the font size, so the size follows the screen width. */
+.hero.hero--home h1 { font-size: min(9.8vw, 5rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.04; }
+.hero--home .tri { display: block; white-space: nowrap; }
+.hero--home .hero__sub { max-width: none; margin-top: var(--s-24); font-size: var(--text-card); line-height: 1.4; }
 .hero--home .hero__actions { margin-top: 40px; }
 .hero--home .hero__content { padding-bottom: calc(var(--header-h) + var(--s-24)); }
 .hero--home .hero__down { bottom: 24px; }
@@ -1869,9 +1871,13 @@ h2.h2-lead.h2-lead { font-size: var(--text-lead); font-weight: 800; line-height:
   .hero--home .hero__media .hero__video { left: 0; width: 100%; -webkit-mask-image: none; mask-image: none; }
   .hero--home .hero__content { padding-bottom: 88vw; }
 }
-/* Short laptop screens: a smaller headline keeps the main button in view */
+/* Wide screens: the ship is beside the words, so the headline is smaller and the sentence is about as long as its last line */
+@media (min-width: 761px) and (min-aspect-ratio: 6/5) {
+  .hero.hero--home h1 { font-size: min(5.2vw, 5rem, 10vh); }
+  .hero--home .hero__sub { max-width: 60vw; font-size: clamp(var(--text-body), min(1.48vw, 2.85vh), var(--text-card)); }
+}
+/* Short laptop screens: less space keeps the main button in view */
 @media (min-width: 761px) and (max-height: 700px) {
-  .hero--home h1 { font-size: min(var(--text-headline), 11.5vh); }
   .hero--home .hero__actions { margin-top: var(--s-24); }
 }
 
@@ -2014,9 +2020,13 @@ h2.h2-lead.h2-lead { font-size: var(--text-lead); font-weight: 800; line-height:
 .tell__card { position: relative; isolation: isolate; grid-column: span 3; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; min-height: 420px; padding: var(--s-24); border-radius: 24px; overflow: hidden; }
 .tell__card--photo { grid-column: span 6; padding: 40px; }
 .tell__card--compass { --text: var(--ink); --text-soft: var(--ink); background: var(--accent); color: var(--ink); }
-.tell__card--photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(8deg, rgb(16 36 46 / .97) 22%, rgb(16 36 46 / .8) 46%, rgb(16 36 46 / 0) 82%); }
+/* The cap sits on the right; the photo fades into the ink on the left, where the words are */
+.tell__card--photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--ink) 23%, rgb(16 36 46 / .78) 46%, rgb(16 36 46 / 0) 76%), linear-gradient(0deg, rgb(16 36 46 / .6), rgb(16 36 46 / 0) 45%); }
+.tell__card--photo > p { max-width: 21em; }
 .tell__art { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
 .tell__art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.tell__card--photo .tell__art { left: 22%; }
+.tell__card--photo .tell__art img { object-position: 60% 50%; }
 .tell__card--compass .tell__art { inset: -92px -92px auto auto; width: 290px; }
 .tell__card--papers .tell__art { inset: 24px 0 auto; width: min(230px, 84%); margin-inline: auto; }
 .tell__art svg { display: block; width: 100%; height: auto; }
@@ -2027,7 +2037,8 @@ h2.h2-lead.h2-lead { font-size: var(--text-lead); font-weight: 800; line-height:
 @media (max-width: 1200px) {
   .tell__card, .tell__card--photo { grid-column: span 4; padding: var(--s-24); }
   .tell__card--photo h3 { font-size: var(--text-side); }
-  .tell__card--photo::before { background: linear-gradient(0deg, rgb(16 36 46 / .97) 25%, rgb(16 36 46 / .82) 58%, rgb(16 36 46 / 0) 88%); }
+  .tell__card--photo .tell__art { inset: 0 0 38%; }
+  .tell__card--photo::before { background: linear-gradient(0deg, var(--ink) 39%, rgb(16 36 46 / .7) 54%, rgb(16 36 46 / 0) 78%); }
 }
 @media (max-width: 900px) {
   .tell__grid { margin-top: var(--s-24); }
