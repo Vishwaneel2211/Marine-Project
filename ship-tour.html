@@ -17,10 +17,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/site.css?v=721a8d44">
+  <link rel="stylesheet" href="./assets/css/site.css?v=40177063">
   <script>document.documentElement.classList.add('js');</script>
   <script src="./assets/js/form-config.js" defer></script>
-  <script src="./assets/js/site.js?v=e86f24c2" defer></script>
+  <script src="./assets/js/site.js?v=008d43ad" defer></script>
 </head>
 <body class="has-voyage" data-whatsapp="">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
           <li><a href="./services.html">How We Help</a></li>
           <li class="has-sub"><a href="./courses.html">Courses</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-courses"><span class="sr-only">Show Courses pages</span><svg class="nav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="sub-menu" id="sub-courses"><li><a href="./courses.html">All courses</a></li><li><a href="./eligibility.html">What you need to join</a></li><li><a href="./gp-rating.html">GP Rating</a></li><li><a href="./dns.html">DNS (Diploma in Nautical Science)</a></li><li><a href="./bsc-nautical-science.html">B.Sc. Nautical Science</a></li><li><a href="./btech-marine-engineering.html">B.Tech Marine Engineering</a></li><li><a href="./eto.html">ETO (Electro-Technical Officer)</a></li><li><a href="./catering.html">Catering (CCMC)</a></li></ul></li>
           <li><a href="./knowledge-centre.html" aria-current="page">Guides</a></li>
-          <li><a href="./contact.html">Contact</a></li>
+          <li><a href="./faqs.html">FAQs</a></li>
         </ul>
         <a class="btn btn--gold main-nav__cta" href="./contact.html">Talk to Us</a>
       </nav>
@@ -266,7 +266,9 @@
 /* Real-time 3D voyage for the ship tour page.
    A 240 m container ship, modelled in code at real-world scale, sails a reflective
    ocean in late-afternoon light. Scrolling moves the camera between departments.
-   If WebGL is unavailable, the photo poster underneath stays visible. */
+   If WebGL is unavailable, the photo poster underneath stays visible.
+   The same ship is also used on the home page ([data-ship-view]): there the visitor turns it by
+   dragging and picks a place, and site.js runs this file only when it is needed. */
 import * as THREE from 'three';
 import { Water } from 'three/addons/objects/Water.js';
 import { Sky } from 'three/addons/objects/Sky.js';
@@ -276,8 +278,10 @@ import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { FXAAShader } from 'three/addons/shaders/FXAAShader.js';
 
-const section = document.querySelector('[data-voyage]');
+const section = document.querySelector('[data-voyage], [data-ship-view]');
+const viewer = !!section && section.hasAttribute('data-ship-view');
 const stage = document.querySelector('[data-voyage-stage]');
 const canvas = stage && stage.querySelector('.voyage__canvas');
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -330,6 +334,11 @@ function init() {
     low: { pr: 0.85, prMin: 0.6, ao: false, msaa: 2, bloom: false, shadow: 1024, shadowEvery: 4, refl: 320, reflEvery: 3 }
   }[tier];
   document.documentElement.classList.add('gfx-' + tier);
+  // The home page view is smaller than the full-screen tour, so the same effort gives a sharper picture
+  if (viewer) {
+    Q.pr = clamp(Q.pr * Math.sqrt((1440 * 860) / (stage.clientWidth * stage.clientHeight)), Q.pr, 2);
+    Q.prMin = 0.7;
+  }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, Q.pr));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.55;
@@ -353,25 +362,30 @@ function init() {
   };
   const sky = new Sky(); sky.scale.setScalar(9000); skyUniforms(sky); scene.add(sky);
   const envSky = new Sky(); envSky.scale.setScalar(9000); skyUniforms(envSky);
+  if (viewer) {
+    // Home page: dusk. The sky runs from the page's own ink down to a soft glow, so the scene has no edges.
+    sun.setFromSphericalCoords(1, degToRad(90 - 15), degToRad(44));
+    sky.material = duskSky(sun, 1.25); envSky.material = duskSky(sun, 2.4);
+  }
   const envScene = new THREE.Scene(); envScene.add(envSky);
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(envScene).texture;
   scene.environmentIntensity = 0.6;
-  scene.fog = new THREE.FogExp2(0xa9bccb, 0.0005);
+  scene.fog = viewer ? new THREE.FogExp2(DUSK.haze, 0.00036) : new THREE.FogExp2(0xa9bccb, 0.0005);
 
-  const sunLight = new THREE.DirectionalLight(0xffe6c8, 5.2);
+  const sunLight = new THREE.DirectionalLight(viewer ? 0xffd2a0 : 0xffe6c8, viewer ? 6 : 5.2);
   sunLight.castShadow = true;
   sunLight.shadow.mapSize.set(Q.shadow, Q.shadow);
   Object.assign(sunLight.shadow.camera, { left: -150, right: 150, top: 150, bottom: -150, near: 10, far: 900 });
   sunLight.shadow.bias = -0.0003; sunLight.shadow.normalBias = 0.06;
   scene.add(sunLight, sunLight.target);
-  scene.add(new THREE.HemisphereLight(0xb4c8dc, 0x16303f, 0.25));
+  scene.add(new THREE.HemisphereLight(0xb4c8dc, 0x16303f, viewer ? 0.8 : 0.25));
 
   /* ---------- Ocean ---------- */
   const water = new Water(new THREE.PlaneGeometry(12000, 12000), {
     textureWidth: Q.refl, textureHeight: Q.refl,
     waterNormals: proceduralWaterNormals(),
-    sunDirection: sun.clone(), sunColor: 0xfff0dc, waterColor: 0x0b2a3b,
+    sunDirection: sun.clone(), sunColor: viewer ? 0xffc48c : 0xfff0dc, waterColor: viewer ? 0x0a2230 : 0x0b2a3b,
     distortionScale: 15, fog: true
   });
   water.rotation.x = -Math.PI / 2;
@@ -393,6 +407,7 @@ function init() {
   const ship = buildShip(body);
   const wake = buildWake(); frame.add(wake.mesh);
   const smoke = buildSmoke(frame);
+  const propeller = viewer ? buildSternGear(body) : null;
 
   /* ---------- Camera stations (ship-local) ----------
      az: angle around the target (0 = ahead of the bow, 90 = starboard side)
@@ -410,16 +425,27 @@ function init() {
     { t: [AX1 - 4, DECK + 9, 0], az: 70, dist: 125, h: 4, fov: 20, shift: 0.2, spot: [AX1 + 0.2, DECK + 4.4, 7], label: 'Galley & accommodation' },
     { t: [-30, 0, 0], az: 128, dist: 330, h: 380, fov: 28, shift: 0.12, pm: 1.6, pv: 0.18 }                // aerial
   ];
+  // Home page: a lower, calmer view of the whole ship, standing against the sky
+  // and close views that keep the left side free for the words
+  if (viewer) {
+    KEYS[1] = { t: [4, 13, 0], az: 34, dist: 440, h: 27, fov: 22, shift: 0 };
+    Object.assign(KEYS[2], { dist: 165 });
+    Object.assign(KEYS[4], { az: 44, dist: 128, room: 0.05 });
+    Object.assign(KEYS[5], { t: [HL - 14, DECK + 4, 0], az: 30, dist: 165, h: 30, room: 0.02 });
+    Object.assign(KEYS[6], { t: [AX1 - 2, DECK + 9, 0], az: 52, dist: 160, h: 8, room: 0.04 });
+  }
   const steps = [...document.querySelectorAll('[data-step]')];
 
   // Hotspots
   const spotLayer = stage.querySelector('.voyage__hotspots');
   const links = steps.map((s) => s.querySelector('.link-arrow'));
+  const places = viewer ? [...section.querySelectorAll('[role="tab"]')] : [];   // home page: place n is station n + 1
   const spots = KEYS.map((k, i) => {
     if (!k.spot) return null;
-    const a = document.createElement('a');
+    const a = document.createElement(viewer ? 'button' : 'a');
     a.className = 'hotspot'; a.tabIndex = -1;
-    a.href = links[i] ? links[i].getAttribute('href') : '#';
+    if (viewer) { a.type = 'button'; a.addEventListener('click', () => places[i - 1].click()); }
+    else a.href = links[i] ? links[i].getAttribute('href') : '#';
     a.innerHTML = '<span class="hotspot__dot"></span><span class="hotspot__label">' + k.label + '</span>';
     spotLayer.appendChild(a);
     return { el: a, local: new THREE.Vector3(...k.spot) };
@@ -439,9 +465,10 @@ function init() {
     const hide = [water, wake.mesh, smoke.group, ship.noAO];
     const aoRender = gtao.render.bind(gtao);
     gtao.render = (...args) => {
-      hide.forEach((o) => { o.visible = false; });
+      const shown = hide.filter((o) => o.visible);
+      shown.forEach((o) => { o.visible = false; });
       aoRender(...args);
-      hide.forEach((o) => { o.visible = true; });
+      shown.forEach((o) => { o.visible = true; });
     };
     composer.addPass(gtao);
   }
@@ -449,10 +476,16 @@ function init() {
   bloom.enabled = Q.bloom;
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
+  // Smooth the hard edges that are left after tone mapping (home page; the tour hides them with motion)
+  const fxaa = viewer ? new ShaderPass(FXAAShader) : null;
+  if (fxaa) composer.addPass(fxaa);
   const finish = new ShaderPass(FinishShader);
+  if (viewer) { finish.uniforms.uVignette.value = 0; finish.uniforms.uGrain.value = 0.014; }
   composer.addPass(finish);
 
   /* ---------- Scroll → station progress ---------- */
+  // Home page: the chosen place, and how far the visitor has turned the ship
+  const view = { i: Math.max(0, places.findIndex((p) => p.getAttribute('aria-selected') === 'true')), az: 0, h: 0, el: 0, sAz: 0, sEl: 0, spin: 0 };
   let anchors = [];
   function measure() {
     const top = window.scrollY;
@@ -463,6 +496,7 @@ function init() {
     });
   }
   function progress() {
+    if (viewer) return view.i + 1;
     const y = window.scrollY;
     if (y <= anchors[0]) return 0;
     for (let i = 0; i < anchors.length - 1; i++) {
@@ -478,24 +512,26 @@ function init() {
     renderer.setSize(W, H, false);
     composer.setPixelRatio(renderer.getPixelRatio());
     composer.setSize(W, H);
+    if (fxaa) { const r = renderer.getPixelRatio(); fxaa.uniforms.resolution.value.set(1 / (W * r), 1 / (H * r)); }
+    if (viewer) renderer.getDrawingBufferSize(sky.material.uniforms.uRes.value);
     camera.aspect = W / H;
     camera.updateProjectionMatrix();
     measure();
   }
   resize();
-  window.addEventListener('resize', resize);
-  window.addEventListener('load', measure);
+  if (viewer) new ResizeObserver(resize).observe(stage);
+  else { window.addEventListener('resize', resize); window.addEventListener('load', measure); }
 
   // Pointer parallax
   const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
-  window.addEventListener('pointermove', (e) => {
+  if (!viewer) window.addEventListener('pointermove', (e) => {
     pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
     pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
   }, { passive: true });
 
   /* ---------- Camera interpolation ---------- */
   const ease = (t) => t * t * (3 - 2 * t);
-  const cur = { az: KEYS[0].az, dist: KEYS[0].dist, h: KEYS[0].h, fov: KEYS[0].fov, shift: KEYS[0].shift, vshift: 0, t: new THREE.Vector3(...KEYS[0].t) };
+  const cur = { az: KEYS[0].az, dist: KEYS[0].dist, h: KEYS[0].h, fov: KEYS[0].fov, shift: KEYS[0].shift, vshift: 0, el: 0, t: new THREE.Vector3(...KEYS[0].t) };
   const want = { t: new THREE.Vector3() };
   function target(f) {
     const i = Math.min(Math.floor(f), KEYS.length - 2);
@@ -515,6 +551,196 @@ function init() {
       want.fov += lerp(a.pf ?? 8, b.pf ?? 8, k);
       want.vshift = lerp(a.ring ? a.vs : a.pv ?? 0.24, b.ring ? b.vs : b.pv ?? 0.24, k);
     }
+  }
+
+  /* ---------- Home page: turn the ship, pick a place ----------
+     The camera glides from place to place on one eased path, and the visitor's own
+     turning is added on top, with a little follow-through after letting go. */
+  const glide = { t: 1, time: 2.2, from: null };
+  const POSE = ['az', 'dist', 'h', 'fov', 'shift', 'vshift', 'el'];
+  function frameFor() {
+    const near = view.i > 0, a = W / H, wide = W >= 1100;
+    const back = Math.max(1, (near || !wide ? 1.2 : 1.45) / a);
+    want.dist *= back; want.h *= back;
+    want.shift = wide ? (near ? 0.17 : 0.15) + (KEYS[view.i + 1].room || 0) : 0;
+    want.vshift = wide ? (near ? 0.02 : -0.01) : 0;
+    want.el = 0;
+  }
+  function lookAround(dt) {
+    const near = view.i > 0;
+    frameFor();
+    if (!held) { view.az += view.spin * dt; view.spin *= Math.exp(-dt * 3.2); }
+    // All the way round, and from the water up to straight above
+    const rise = THREE.MathUtils.radToDeg(Math.atan2(want.h, want.dist));
+    view.el = clamp(view.el, (near ? -8 : 0) - rise, 86 - rise);
+    const follow = reduced ? 1 : 1 - Math.exp(-dt * 9);
+    view.sAz += (view.az - view.sAz) * follow; view.sEl += (view.el - view.sEl) * follow;
+    glide.t = reduced ? 1 : Math.min(1, glide.t + dt / glide.time);
+    const t = glide.t, e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, from = glide.from;
+    if (from && t < 1) {
+      POSE.forEach((k) => { cur[k] = lerp(from[k], want[k], e); });
+      // Distance in equal ratios, so the zoom feels even; between two close views the camera backs off a little
+      cur.dist = Math.exp(lerp(Math.log(from.dist), Math.log(want.dist), e)) * (1 + (near && from.near ? 0.45 : 0) * Math.sin(Math.PI * e));
+      cur.t.lerpVectors(from.t, want.t, e);
+    } else {
+      POSE.forEach((k) => { cur[k] = want[k]; }); cur.t.copy(want.t);
+    }
+    cur.az += view.sAz + (reduced ? 0 : Math.sin(time * 0.16) * (near ? 1.6 : 5));
+    cur.el += view.sEl;
+  }
+  let held = null;
+  if (viewer) {
+    section.addEventListener('tabchange', (e) => {
+      if (e.detail === view.i && glide.t >= 1 && !view.az && !view.el) return;
+      const to = KEYS[e.detail + 1].az;
+      glide.from = { ...cur, t: cur.t.clone(), near: view.i > 0 };
+      glide.from.az = to + ((((cur.az - to) % 360) + 540) % 360) - 180;   // the short way round
+      glide.t = 0; glide.time = view.i > 0 && e.detail > 0 ? 2 : 2.4;
+      view.i = e.detail; view.az = view.el = view.sAz = view.sEl = view.spin = 0;
+    });
+    canvas.addEventListener('pointerdown', (e) => {
+      if (free.on || e.button) return;
+      held = { id: e.pointerId, x: e.clientX, y: e.clientY, at: e.timeStamp };
+      view.spin = 0;
+      canvas.setPointerCapture(e.pointerId); stage.classList.add('is-held');
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!held || e.pointerId !== held.id) return;
+      const d = (e.clientX - held.x) * (view.i ? 0.16 : 0.24), ms = Math.max(8, e.timeStamp - held.at);
+      view.az += d;
+      view.spin = lerp(view.spin, clamp(d / ms * 1000, -120, 120), 0.4);
+      // A finger moving up or down scrolls the page; only a mouse also lifts the camera
+      if (e.pointerType === 'mouse') view.el += (e.clientY - held.y) * (view.i ? 0.1 : 0.16);
+      held.x = e.clientX; held.y = e.clientY; held.at = e.timeStamp;
+    });
+    const drop = (e) => {
+      if (held && e.timeStamp - held.at > 90 || reduced) view.spin = 0;   // stopped before letting go
+      held = null; stage.classList.remove('is-held');
+    };
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((n) => canvas.addEventListener(n, drop));
+    // One press swings the ship round by about 40 degrees (20 when close)
+    section.querySelectorAll('[data-turn]').forEach((b) => b.addEventListener('click', () => {
+      const deg = +b.dataset.turn * (view.i ? 20 : 40);
+      if (reduced) view.az += deg; else view.spin = deg * 3.2;
+    }));
+    // Pointing at a place in the row also shows it on the ship
+    places.forEach((p, i) => ['pointerenter', 'pointerleave', 'focus', 'blur'].forEach((n) => p.addEventListener(n, () => {
+      if (spots[i + 1]) spots[i + 1].el.classList.toggle('is-hot', n === 'pointerenter' || n === 'focus');
+    })));
+  }
+
+  /* ---------- Home page: the free view ----------
+     Full screen, no sea: the ship can be turned any way at all, also upside down. The camera is held
+     as a rotation (a quaternion), not as angles, so there is no top, bottom or stop to run into. */
+  const FREE_FOV = 22, MID = new THREE.Vector3(0, 12, 0);
+  const free = { on: false, q: new THREE.Quaternion(), from: new THREE.Quaternion(), to: null, t: 1, zoom: 1, sZoom: 1, wx: 0, wy: 0, pan: new THREE.Vector3(), sPan: new THREE.Vector3() };
+  const qStep = new THREE.Quaternion(), eStep = new THREE.Euler(), vStep = new THREE.Vector3(), mStep = new THREE.Matrix4(), fingers = new Map();
+  const FACES = { start: [[0.8, 0.2, 0.56], [0, 1, 0]], front: [[1, 0.1, 0], [0, 1, 0]], side: [[0, 0.06, 1], [0, 1, 0]], back: [[-1, 0.1, 0], [0, 1, 0]], top: [[0, 1, 0], [0, 0, -1]], under: [[0, -1, 0], [0, 0, 1]] };
+  const freeTurn = (x, y, z = 0) => { free.to = null; free.q.multiply(qStep.setFromEuler(eStep.set(-y, -x, z))).normalize(); };
+  const freeDist = () => 130 / (Math.tan(degToRad(FREE_FOV / 2)) * Math.min(W / H, 1.75)) * free.sZoom;
+  const freeZoom = (by) => { free.zoom = clamp(free.zoom * by, 0.26, 1.7); };
+  const freeMove = (dx, dy) => {
+    const m = 2 * freeDist() * Math.tan(degToRad(FREE_FOV / 2)) / H;
+    free.pan.add(vStep.set(-dx * m, dy * m, 0).applyQuaternion(free.q));
+    free.pan.set(clamp(free.pan.x, -115, 115), clamp(free.pan.y, -28, 34), clamp(free.pan.z, -30, 30));
+  };
+  function freeFace(name, now) {
+    const [dir, up] = FACES[name];
+    mStep.lookAt(vStep.set(...dir), new THREE.Vector3(), new THREE.Vector3(...up));
+    free.to = new THREE.Quaternion().setFromRotationMatrix(mStep);
+    free.from.copy(free.q); free.t = now || reduced ? 1 : 0; free.wx = free.wy = 0;
+    free.pan.set(0, 0, 0); free.zoom = name === 'start' && W < H ? 0.72 : 1;
+    if (now) { free.q.copy(free.to); free.sZoom = free.zoom; free.sPan.set(0, 0, 0); }
+  }
+  function freeCamera(dt) {
+    if (free.to) {
+      free.t = Math.min(1, free.t + dt / 1.2);
+      free.q.slerpQuaternions(free.from, free.to, ease(free.t));
+      if (free.t >= 1) free.to = null;
+    } else if (!fingers.size && (free.wx || free.wy)) {
+      freeTurn(free.wx * dt, free.wy * dt);
+      const slow = Math.exp(-dt * 2.4); free.wx *= slow; free.wy *= slow;
+      if (Math.hypot(free.wx, free.wy) < 0.004) free.wx = free.wy = 0;
+    }
+    const k = reduced ? 1 : 1 - Math.exp(-dt * 11);
+    free.sZoom += (free.zoom - free.sZoom) * k; free.sPan.lerp(free.pan, k);
+    camera.quaternion.copy(free.q);
+    camera.position.set(0, 0, freeDist()).applyQuaternion(free.q).add(free.sPan);
+    // Never inside the ship: stay outside an egg shape drawn round it
+    const n = Math.hypot(camera.position.x / 165, camera.position.y / 62, camera.position.z / 52);
+    if (n < 1) camera.position.divideScalar(Math.max(n, 0.01));
+    camera.position.add(MID).add(frame.position);
+  }
+  if (viewer) {
+    const box = section.querySelector('[data-free]'), home = document.createComment('ship stage'), opener = section.querySelector('[data-free-open]');
+    let seaRatio = 1;
+    // Put the scene in its other setting while it is out of sight, then let it fade in
+    const setFree = (on) => {
+      section.classList.add('is-swapping');
+      free.on = on; fingers.clear(); held = null; view.spin = 0; stage.classList.remove('is-held');
+      water.visible = wake.mesh.visible = smoke.group.visible = !on;
+      scene.fog.density = on ? 0 : 0.00036;
+      sky.material.uniforms.uStudio.value = on ? 1 : 0;
+      // Without the sea there is time to draw the ship sharper
+      if (on) { seaRatio = renderer.getPixelRatio(); renderer.setPixelRatio(Math.min(window.devicePixelRatio, clamp(Math.sqrt(2.2e6 / (window.innerWidth * window.innerHeight)), seaRatio, 2))); }
+      else renderer.setPixelRatio(seaRatio);
+      resize();
+      if (on) freeFace('start', true);
+      setRunning((visible || on) && !document.hidden);
+      setTimeout(() => section.classList.remove('is-swapping'), 160);
+    };
+    opener.addEventListener('click', () => {
+      section.style.height = section.offsetHeight + 'px';   // the page behind keeps its shape
+      stage.before(home); box.prepend(stage); box.showModal();
+      setFree(true);
+    });
+    box.addEventListener('close', () => { home.replaceWith(stage); section.style.height = ''; setFree(false); opener.focus({ preventScroll: true }); });
+    box.querySelector('[data-free-close]').addEventListener('click', () => box.close());
+    box.querySelectorAll('[data-face]').forEach((b) => b.addEventListener('click', () => freeFace(b.dataset.face)));
+    box.querySelectorAll('[data-zoom]').forEach((b) => b.addEventListener('click', () => freeZoom(+b.dataset.zoom)));
+    box.addEventListener('wheel', (e) => { e.preventDefault(); freeZoom(Math.exp(clamp(e.deltaY * (e.deltaMode ? 30 : 1), -150, 150) * 0.0016)); }, { passive: false });
+    box.addEventListener('keydown', (e) => {
+      const turn = { ArrowLeft: [-0.2, 0], ArrowRight: [0.2, 0], ArrowUp: [0, -0.2], ArrowDown: [0, 0.2] }[e.key];
+      if (turn) { e.preventDefault(); if (reduced) freeTurn(...turn); else { free.to = null; free.wx += turn[0] * 2.4; free.wy += turn[1] * 2.4; } }
+      if (e.key === '+' || e.key === '=') freeZoom(0.8);
+      if (e.key === '-') freeZoom(1.25);
+    });
+    canvas.addEventListener('contextmenu', (e) => { if (free.on) e.preventDefault(); });
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!free.on) return;
+      canvas.setPointerCapture(e.pointerId); stage.classList.add('is-held');
+      fingers.set(e.pointerId, { x: e.clientX, y: e.clientY, at: e.timeStamp, move: e.button > 0 || e.shiftKey });
+      free.wx = free.wy = 0; free.to = null;
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      const me = free.on && fingers.get(e.pointerId);
+      if (!me) return;
+      const dx = e.clientX - me.x, dy = e.clientY - me.y, ms = Math.max(8, e.timeStamp - me.at);
+      if (fingers.size === 1 && me.move) freeMove(dx, dy);
+      else if (fingers.size === 1) {
+        const s = 3.6 / Math.min(W, H, 900);   // a drag across the screen is a bit more than half a turn
+        freeTurn(dx * s, dy * s);
+        free.wx = lerp(free.wx, clamp(dx * s / ms * 1000, -7, 7), 0.4); free.wy = lerp(free.wy, clamp(dy * s / ms * 1000, -7, 7), 0.4);
+      } else if (fingers.size === 2) {
+        // Two fingers: closer or further, sideways, and a twist
+        const other = [...fingers.entries()].find(([id]) => id !== e.pointerId)[1];
+        const ax = me.x - other.x, ay = me.y - other.y, bx = e.clientX - other.x, by = e.clientY - other.y;
+        freeZoom(Math.hypot(ax, ay) / Math.max(20, Math.hypot(bx, by)));
+        let twist = Math.atan2(by, bx) - Math.atan2(ay, ax);
+        if (twist > Math.PI) twist -= 2 * Math.PI; else if (twist < -Math.PI) twist += 2 * Math.PI;
+        freeTurn(0, 0, twist); freeMove(dx / 2, dy / 2);
+        free.wx = free.wy = 0;
+      }
+      me.x = e.clientX; me.y = e.clientY; me.at = e.timeStamp;
+    });
+    const lift = (e) => {
+      const me = fingers.get(e.pointerId);
+      if (!me) return;
+      if (reduced || me.move || fingers.size > 1 || e.timeStamp - me.at > 90) free.wx = free.wy = 0;   // stopped before letting go
+      fingers.delete(e.pointerId);
+      if (!fingers.size) stage.classList.remove('is-held');
+    };
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((n) => canvas.addEventListener(n, lift));
   }
 
   /* ---------- Loop ---------- */
@@ -557,18 +783,27 @@ function init() {
     pointer.sy += (pointer.y - pointer.sy) * (reduced ? 1 : 0.04);
     const calm = 0.35 + 0.65 * clamp(cur.f ?? 1, 0, 1);  // steadier on the bridge
     const drift = reduced ? 0 : Math.sin(time * 0.07) * 3 * calm;
-    cur.az += (want.az + drift + pointer.sx * 3 * calm - cur.az) * k;
-    cur.f = f;
-    cur.dist += (want.dist - cur.dist) * k;
-    cur.h += (want.h - pointer.sy * 3 * calm - cur.h) * k;
-    cur.fov += (want.fov - cur.fov) * k;
-    cur.shift += (want.shift - cur.shift) * k;
-    cur.vshift += (want.vshift - cur.vshift) * k;
-    cur.t.lerp(want.t, k);
+    if (viewer) lookAround(dt);
+    else {
+      cur.az += (want.az + drift + pointer.sx * 3 * calm - cur.az) * k;
+      cur.f = f;
+      cur.dist += (want.dist - cur.dist) * k;
+      cur.h += (want.h - pointer.sy * 3 * calm - cur.h) * k;
+      cur.fov += (want.fov - cur.fov) * k;
+      cur.shift += (want.shift - cur.shift) * k;
+      cur.vshift += (want.vshift - cur.vshift) * k;
+      cur.t.lerp(want.t, k);
+    }
 
     // On the bridge the camera rides with the hull (horizon gently rolls); outside it is steady.
     const az = degToRad(cur.az), onBoard = 1 - clamp(f, 0, 1);
-    tmpV.set(cur.t.x + Math.cos(az) * cur.dist, cur.t.y + cur.h, cur.t.z + Math.sin(az) * cur.dist);
+    if (viewer) {
+      const r = Math.hypot(cur.dist, cur.h), el = Math.atan2(cur.h, cur.dist) + degToRad(cur.el), flat = r * Math.cos(el);
+      tmpV.set(cur.t.x + Math.cos(az) * flat, cur.t.y + r * Math.sin(el), cur.t.z + Math.sin(az) * flat);
+      // Passing over the ship, the camera rises above the cargo and the funnel
+      const over = (1 - sm(HB + 4, HB + 34, Math.abs(tmpV.z))) * (1 - sm(HL, HL + 34, Math.abs(tmpV.x)));
+      tmpV.y = Math.max(tmpV.y, 50 * over);
+    } else tmpV.set(cur.t.x + Math.cos(az) * cur.dist, cur.t.y + cur.h, cur.t.z + Math.sin(az) * cur.dist);
     lookV.copy(cur.t);
     const pB = body.localToWorld(tmpB.copy(tmpV)), lB = body.localToWorld(tmpL.copy(lookV));
     frame.localToWorld(tmpV).lerp(pB, onBoard);
@@ -576,24 +811,29 @@ function init() {
     tmpV.y = Math.max(tmpV.y, 3);
     camera.position.copy(tmpV);
     camera.lookAt(lookV);
+    if (free.on) freeCamera(dt);
 
     // Morning sun low over the bow for the bridge view, easing to the tour light.
-    sunNow.lerpVectors(sunHero, sun, sm(0, 1, f)).normalize();
+    if (!viewer) sunNow.lerpVectors(sunHero, sun, sm(0, 1, f)).normalize();
     sky.material.uniforms.sunPosition.value.copy(sunNow);
     water.material.uniforms.sunDirection.value.copy(sunNow);
     if (Math.abs(camera.fov - cur.fov) > 0.01) camera.fov = cur.fov;
-    camera.setViewOffset(W, H, -cur.shift * W, cur.vshift * H, W, H);
+    if (free.on) { camera.fov = FREE_FOV; camera.clearViewOffset(); }
+    else camera.setViewOffset(W, H, -cur.shift * W, cur.vshift * H, W, H);
     camera.updateProjectionMatrix();
 
     sky.position.copy(camera.position);
     sunLight.position.copy(frame.position).addScaledVector(sunNow, 450);
     sunLight.target.position.copy(frame.position);
+    // Free view: the light comes with you, over your left shoulder, so every side can be seen
+    if (free.on) sunLight.position.copy(frame.position).add(tmpV.set(-0.42, 0.55, 0.72).applyQuaternion(camera.quaternion).multiplyScalar(450));
+    if (propeller) propeller.rotation.x += live * 1.4;
 
     finish.uniforms.uTime.value = time;
     // At rest on the hero, the bridge photo covers the porthole: keep the scene warm but skip drawing it.
     const hidden = !firstFrame && f <= 0 && window.scrollY < 2 && W >= 900;
     if (!hidden) {
-      if (++shadowTick % Q.shadowEvery === 0 || firstFrame) renderer.shadowMap.needsUpdate = true;
+      if (++shadowTick % (free.on ? 2 : Q.shadowEvery) === 0 || firstFrame) renderer.shadowMap.needsUpdate = true;
       composer.render(dt);
       adapt(dt);
     }
@@ -610,16 +850,17 @@ function init() {
     frames++; if (dt > (capped ? 1 / 24 : 1 / 45)) slow++;
     sinceCheck += dt;
     if (sinceCheck < 1.2) return;
-    const bad = slow / frames > 0.125;
+    // Home page: a steady 30 frames a second also looks smooth, only uneven or slower frames do not
+    const bad = slow / frames > 0.125 && !(viewer && slow / frames > 0.9 && sinceCheck / frames < 1 / 26);
     sinceCheck = 0; frames = 0; slow = 0;
     if (!bad) return;
     if (gtao && gtao.enabled) { gtao.enabled = false; return; }
     if (bloom.enabled) { bloom.enabled = false; return; }
     const pr = renderer.getPixelRatio();
-    if (pr > Q.prMin + 0.01) { renderer.setPixelRatio(Math.max(Q.prMin, pr - 0.15)); resize(); return; }
+    if (pr > Q.prMin + 0.01) { renderer.setPixelRatio(Math.max(Q.prMin, pr - (viewer ? Math.max(0.15, pr * 0.2) : 0.15))); resize(); return; }
     if (Q.reflEvery < 4) { Q.reflEvery++; return; }
     if (sunLight.castShadow) { sunLight.castShadow = false; renderer.shadowMap.needsUpdate = true; return; }
-    if (!capped) { capped = true; }
+    if (!capped && !viewer) { capped = true; }
   }
 
   const spotV = new THREE.Vector3();
@@ -627,7 +868,8 @@ function init() {
     const f = progress();
     spots.forEach((s, i) => {
       if (!s) return;
-      const on = Math.abs(f - i) < 0.28;
+      const on = Math.abs(f - i) < 0.28 || (viewer && f === 1);
+      if (viewer) s.el.classList.toggle('is-here', f === i);
       s.el.classList.toggle('is-on', on);
       if (!on) return;
       body.localToWorld(spotV.copy(s.local)).project(camera);
@@ -642,9 +884,9 @@ function init() {
     running = on;
     if (on) { clock.getDelta(); requestAnimationFrame(tick); }
   }
-  new IntersectionObserver((en) => { visible = en[0].isIntersecting; setRunning(visible && !document.hidden); })
+  new IntersectionObserver((en) => { visible = en[0].isIntersecting; setRunning((visible || free.on) && !document.hidden); })
     .observe(section);
-  document.addEventListener('visibilitychange', () => setRunning(visible && !document.hidden));
+  document.addEventListener('visibilitychange', () => setRunning((visible || free.on) && !document.hidden));
   setRunning(true);
 
   // HUD readout
@@ -660,6 +902,29 @@ function init() {
 /* =====================================================================
    Hull form
    ===================================================================== */
+/* ---------- Dusk sky for the home page ---------- */
+const DUSK = { top: 0x12303f, mid: 0x4f8aa6, low: 0xc9d3d2, warm: 0xffc596, haze: 0xe6cdb6 };
+function duskSky(sun, gain) {
+  const c = (hex) => ({ value: new THREE.Color(hex) });
+  return new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false,
+    uniforms: { sunPosition: { value: sun.clone() }, uTop: c(DUSK.top), uMid: c(DUSK.mid), uLow: c(DUSK.low), uWarm: c(DUSK.warm), uGain: { value: gain }, uStudio: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) } },
+    vertexShader: 'varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position.z = gl_Position.w; }',
+    fragmentShader: `uniform vec3 sunPosition, uTop, uMid, uLow, uWarm; uniform float uGain, uStudio; uniform vec2 uRes; varying vec3 vDir;
+      void main(){
+        vec3 d = normalize(vDir); float y = max(d.y, 0.0);
+        vec3 c = mix(uLow, uMid, smoothstep(0.004, 0.1, y));
+        c = mix(c, uTop, smoothstep(0.06, 0.26, y));
+        // A warm band just above the horizon all the way round, strongest towards the sun
+        float s = 0.5 + 0.5 * dot(normalize(d.xz + 1e-4), normalize(sunPosition.xz));
+        c = mix(c, uWarm, exp(-pow(y / 0.042, 2.0)) * mix(0.55, 0.95, s * s));
+        // Free view: no sea or sky, a soft pool of light behind the ship instead
+        if (uStudio > 0.5) c = mix(uMid * 0.75, uTop * 0.55, smoothstep(0.0, 0.72, length(gl_FragCoord.xy / uRes - vec2(0.5, 0.52))));
+        gl_FragColor = vec4(c * uGain, 1.0);
+      }`
+  });
+}
+
 function deckY(x) { return DECK + 3.2 * sm(HL - 24, HL - 2, x); }      // sheer up to the forecastle
 function stemX(y) {                                                     // raked stem and forefoot
   if (y >= 0) return HL - 6 + 6 * Math.min(1, y / 11.2);
@@ -995,7 +1260,7 @@ function buildShip(body) {
   const AXC = (AX0 + AX1) / 2, ALEN = AX1 - AX0;
   const fronts = [0, 1, 2].map((s) => levelTexture(14, 1024, 128, 11 + s, true));
   const sides = [0, 1, 2].map((s) => levelTexture(9, 1024, 160, 21 + s, false));
-  const wallMat = (t) => new THREE.MeshStandardMaterial({ map: t.map, emissiveMap: t.glow, emissive: 0xffd29a, emissiveIntensity: 0.8, roughness: 0.62, metalness: 0.05 });
+  const wallMat = (t) => new THREE.MeshStandardMaterial({ map: t.map, emissiveMap: t.glow, emissive: 0xffd29a, emissiveIntensity: viewer ? 1.9 : 0.8, roughness: 0.62, metalness: 0.05 });
   const frontMats = fronts.map(wallMat), sideMats = sides.map(wallMat);
   const slabMat = paintedSteel(0xe2e0da, { rust: 0.2 });
   for (let k = 0; k < LEVELS; k++) {
@@ -1247,6 +1512,26 @@ function buildWake() {
 }
 
 /* ---------- Exhaust haze ---------- */
+/* Propeller and rudder: only seen from below, in the free view on the home page */
+function buildSternGear(body) {
+  const bronze = std(0xb08a4a, 0.32, 0.85), red = std(0x7a1f1a, 0.6, 0.1);
+  const prop = new THREE.Group(); prop.position.set(-HL + 8.6, -7.4, 0); body.add(prop);
+  const hub = cyl(0.5, 0.95, 3, bronze, 0, 0, 0, prop); hub.rotation.z = Math.PI / 2;
+  const blade = new THREE.Shape();
+  blade.moveTo(-0.35, 0.6); blade.bezierCurveTo(-1.7, 1.8, -1.6, 3.7, 0.1, 4); blade.bezierCurveTo(1.6, 3.6, 1.1, 1.7, 0.35, 0.6);
+  const geo = new THREE.ExtrudeGeometry(blade, { depth: 0.14, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 1, curveSegments: 14 });
+  for (let i = 0; i < 5; i++) {
+    const arm = new THREE.Group(); arm.rotation.x = i / 5 * Math.PI * 2; prop.add(arm);
+    const m = shadowed(new THREE.Mesh(geo, bronze)); m.rotation.y = degToRad(52); arm.add(m);
+  }
+  const shaft = cyl(0.7, 1.1, 7, red, -HL + 13, -7.4, 0, body); shaft.rotation.z = Math.PI / 2;
+  const fin = new THREE.Shape();
+  fin.moveTo(-3.2, 0); fin.lineTo(2, 0); fin.lineTo(1.6, -9.6); fin.lineTo(-2.6, -9.6); fin.closePath();
+  const rudder = shadowed(new THREE.Mesh(new THREE.ExtrudeGeometry(fin, { depth: 0.5, bevelEnabled: true, bevelSize: 0.25, bevelThickness: 0.25, bevelSegments: 2 }), red));
+  rudder.position.set(-HL + 4.2, -1.6, -0.25); body.add(rudder);
+  return prop;
+}
+
 function buildSmoke(frame) {
   const c = document.createElement('canvas'); c.width = c.height = 64;
   const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
@@ -1276,15 +1561,15 @@ function buildSmoke(frame) {
 
 /* ---------- Final grade: vignette and fine film grain ---------- */
 const FinishShader = {
-  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 } },
+  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uVignette: { value: 0.42 }, uGrain: { value: 0.028 } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime, uVignette, uGrain; varying vec2 vUv;
     float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)) + uTime * 7.31) * 43758.5453); }
     void main(){
       vec4 c = texture2D(tDiffuse, vUv);
       vec2 d = vUv - 0.5;
-      c.rgb *= 1.0 - 0.42 * dot(d, d);
-      c.rgb += (h(gl_FragCoord.xy) - 0.5) * 0.028;
+      c.rgb *= 1.0 - uVignette * dot(d, d);
+      c.rgb += (h(gl_FragCoord.xy) - 0.5) * uGrain;
       gl_FragColor = c;
     }`
 };
@@ -1423,7 +1708,7 @@ function levelTexture(cols, w, h, seed, front) {
     if (rnd() < (front ? 0.05 : 0.15)) continue;
     const x = k * cw + cw * 0.27, y = h * 0.3, ww = cw * 0.46, hh = h * 0.36;
     g.fillStyle = '#b9b6ae'; g.fillRect(x - 3, y - 3, ww + 6, hh + 6);
-    const lit = rnd() < 0.14;
+    const lit = rnd() < (viewer ? 0.4 : 0.14);   // more cabin lights on at dusk
     const grad = g.createLinearGradient(0, y, 0, y + hh);
     grad.addColorStop(0, lit ? '#e8cf9c' : '#5d7385'); grad.addColorStop(0.45, lit ? '#d1a868' : '#24333f'); grad.addColorStop(1, lit ? '#a87d45' : '#111a21');
     g.fillStyle = grad; g.fillRect(x, y, ww, hh);
@@ -1472,7 +1757,7 @@ function proceduralWaterNormals() {
   return t;
 }
 
-if (section && canvas && !saveData) {
+if (section && canvas && (viewer || !saveData)) {   // on the home page site.js has already asked
   try { init(); } catch (err) { section.classList.add('no-3d'); console.warn('3D voyage unavailable:', err); }
 }
 
@@ -1500,6 +1785,7 @@ if (section && canvas && !saveData) {
           <li><a href="./eligibility.html">What You Need to Join</a></li>
           <li><a href="./institutes.html">Institutes</a></li>
           <li><a href="./knowledge-centre.html">Guides</a></li>
+          <li><a href="./faqs.html">FAQs</a></li>
           <li><a href="./ship-tour.html">3D Ship Tour</a></li>
           <li><a href="./contact.html">Contact</a></li>
         </ul>

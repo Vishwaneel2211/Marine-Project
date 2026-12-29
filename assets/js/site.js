@@ -469,12 +469,22 @@
     if (!input) return;
     input.addEventListener('input', function () {
       var q = input.value.trim().toLowerCase(), n = 0;
+      if (q.length > 3) q = q.replace(/s$/, '');   // "fees" also finds "fee"
       items.forEach(function (it) { var ok = !q || it.textContent.toLowerCase().indexOf(q) > -1; it.hidden = !ok; if (ok) n++; });
       if (empty) empty.hidden = n > 0;
+      // FAQs page: a topic with no match left goes away too
+      $$('[data-faq-set]').forEach(function (s) { s.hidden = !$('[data-faq]:not([hidden])', s); });
     });
   }
   searchable($('[data-inst-search]'), $$('[data-inst]'), $('[data-inst-empty]'));
   searchable($('[data-faq-search]'), $$('[data-faq]'), $('[data-faq-empty]'));
+  // Picking a topic clears an old search first, so the topic is there to go to
+  $$('.faq-topics a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var input = $('[data-faq-search]');
+      if (input.value) { input.value = ''; input.dispatchEvent(new Event('input')); }
+    });
+  });
 
   /* ---------- Smooth accordion open/close ---------- */
   if (!reduced) {
@@ -618,13 +628,35 @@
 
   /* ---------- Slideshows ----------
      Slides sit in a native scroll-snap track, so swipe, trackpad and keyboard
-     scrolling work even without this script. */
+     scrolling work even without this script. With a mouse on a wide screen, photo slides lie on
+     top of each other instead, and the next photo sweeps in along its curved edge. */
   $$('[data-slides]').forEach(function (box) {
     var track = $('[data-slides-track]', box), slides = $$('.slide', track);
     var way = $('.slides__way', box), dots = $$('.slides__way button', box);
     var play = $('[data-slides-play]', box), count = $('.slides__count', box);
     var now = -1, timer = null, wait = +box.getAttribute('data-slides') || 0;
     var held = false, inView = false, stopped = reduced || !wait;
+    var roomy = window.matchMedia('(min-width: 901px) and (hover: hover)'), stacked = false, settle = null;
+    function layout() {
+      stacked = roomy.matches && !reduced && !box.classList.contains('slides--ships');
+      box.classList.toggle('is-stacked', stacked);
+      if (!stacked) { rest(); track.scrollTo({ left: Math.max(0, now) * track.clientWidth, behavior: 'auto' }); }
+    }
+    function rest() {
+      clearTimeout(settle);
+      box.classList.remove('is-moving');
+      slides.forEach(function (s) { s.classList.remove('is-leaving'); });
+    }
+    function sweep(i, way) {
+      if (i === now) return;
+      rest();
+      void box.offsetWidth;                       /* start the sweep again, also after quick clicks */
+      slides[now].classList.add('is-leaving');
+      box.style.setProperty('--way', way);
+      box.classList.add('is-moving');
+      mark(i);
+      settle = setTimeout(rest, 1000);
+    }
     function mark(i) {
       if (i === now) return;
       now = i;
@@ -637,7 +669,9 @@
       if (count) count.textContent = (i + 1) + ' / ' + slides.length;
     }
     function go(i) {
+      var way = i < now ? -1 : 1;
       i = (i + slides.length) % slides.length;
+      if (stacked) { sweep(i, way); return; }
       track.scrollTo({ left: i * track.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
     }
     function run() {
@@ -650,9 +684,10 @@
     track.addEventListener('scroll', function () {
       if (sTick) return;
       sTick = true;
-      frame(function () { sTick = false; mark(Math.round(track.scrollLeft / Math.max(1, track.clientWidth))); });
+      frame(function () { sTick = false; if (!stacked) mark(Math.round(track.scrollLeft / Math.max(1, track.clientWidth))); });
     }, { passive: true });
-    window.addEventListener('resize', function () { track.scrollTo({ left: now * track.clientWidth, behavior: 'auto' }); });
+    window.addEventListener('resize', function () { if (!stacked) track.scrollTo({ left: now * track.clientWidth, behavior: 'auto' }); });
+    roomy.addEventListener('change', layout);
     // Any deliberate move stops the automatic slideshow for good.
     function manual(i) { stopped = true; run(); go(i); }
     dots.forEach(function (d, n) { d.addEventListener('click', function () { manual(n); }); });
@@ -668,7 +703,7 @@
     box.addEventListener('focusin', function () { held = true; run(); });
     box.addEventListener('focusout', function (e) { if (!box.contains(e.relatedTarget)) { held = false; run(); } });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { inView = en[0].isIntersecting; run(); }, { threshold: 0.4 }).observe(box);
-    mark(0); run();
+    mark(0); layout(); run();
   });
 
   /* ---------- Tabs (all panels stay visible if this script does not run) ---------- */
@@ -680,6 +715,7 @@
         t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
         document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
       });
+      box.dispatchEvent(new CustomEvent('tabchange', { detail: tabs.indexOf(tab) }));
       if (focus) tab.focus();
     }
     tabs.forEach(function (t, i) {
@@ -698,6 +734,35 @@
     }
     if (!fromHash()) pick(tabs[0]);
     window.addEventListener('hashchange', fromHash);
+  });
+
+  /* ---------- 3D ship on the home page ----------
+     The 3D files are large, so they load only when needed: by themselves on a computer when the
+     section comes near, and after a tap on phones, on slow or data-saving connections and with
+     reduced motion. Until then, and if 3D cannot run, the picture and all the text are there. */
+  $$('[data-ship-view]').forEach(function (box) {
+    var net = navigator.connection || {}, asked = false;
+    function load() {
+      if (asked) return;
+      asked = true;
+      box.classList.add('is-loading');
+      // The scene is in the page as plain text (tools/build.py), so it also runs when the page is opened from a folder
+      var run = document.createElement('script');
+      run.type = 'module';
+      run.textContent = $('[data-ship-code]').textContent;
+      run.onerror = function () { box.classList.add('no-3d'); };
+      document.body.appendChild(run);
+    }
+    // The light line above the places slides to the one that is picked
+    box.addEventListener('tabchange', function (e) { box.style.setProperty('--i', e.detail); });
+    var go = $('[data-ship-start]', box);
+    go.hidden = false;
+    go.addEventListener('click', load);
+    var easy = window.matchMedia('(min-width: 901px) and (hover: hover)').matches && !reduced && !net.saveData && !/2g|3g/.test(net.effectiveType || '');
+    if (easy && 'IntersectionObserver' in window) {
+      var near = new IntersectionObserver(function (en) { if (en[en.length - 1].isIntersecting) { near.disconnect(); load(); } }, { rootMargin: '400px 0px' });
+      near.observe(box);
+    }
   });
 
   /* ---------- Pathway finder ----------
