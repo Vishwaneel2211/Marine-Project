@@ -93,7 +93,7 @@ NAV = [
         ("Catering (CCMC)", "catering.html"),
     ]),
     ("guides", "Guides", "knowledge-centre.html", None),
-    ("contact", "Contact", "contact.html", None),
+    ("faqs", "FAQs", "faqs.html", None),
 ]
 
 
@@ -141,6 +141,10 @@ def expand(text, root):
     for _ in range(5):  # allow includes inside includes
         text = re.sub(r"\{\{include:([\w-]+)\}\}",
                       lambda m: (SRC / "partials" / f"{m.group(1)}.html").read_text(encoding="utf-8"), text)
+    # {{faqs:dns}} copies the questions of a page, so each answer is written only once
+    text = re.sub(r"\{\{faqs:([\w-]+)\}\}", lambda m: "\n".join(
+        re.sub(r"<details[^>]*>", '<details class="acc" data-faq>', d) for d in re.findall(
+            r"<details.*?</details>", (SRC / "pages" / f"{m.group(1)}.html").read_text(encoding="utf-8"), re.S)), text)
     # {{if:key}} ... {{/if}} keeps the block only when SITE[key] is filled in;
     # {{ifnot:key}} ... {{/ifnot}} keeps it only while it is still empty.
     text = re.sub(r"\{\{if:(\w+)\}\}(.*?)\{\{/if\}\}", lambda m: m.group(2) if SITE[m.group(1)] else "", text, flags=re.S)
@@ -234,6 +238,11 @@ def build():
             scene = (ROOT / "assets/js/ship-scene.js").read_text(encoding="utf-8")
             assert "</script" not in scene.lower()
             page = page.replace(scene_tag, f'<script type="module">\n{scene}\n</script>')
+        # The home page carries the same scene as plain text; site.js runs it when it is needed.
+        code_tag = '<script type="text/plain" data-ship-code></script>'
+        if code_tag in page:
+            scene = (ROOT / "assets/js/ship-scene.js").read_text(encoding="utf-8")
+            page = page.replace(code_tag, f'<script type="text/plain" data-ship-code>\n{scene}\n</script>')
         # Cache-bust CSS and JS so visitors always get the latest version.
         for asset in ("assets/css/site.css", "assets/js/site.js", "assets/js/ship-scene.js", "assets/js/hero-film.js", "assets/js/scroll-motion.js"):
             digest = hashlib.md5((ROOT / asset).read_bytes()).hexdigest()[:8]

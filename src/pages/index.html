@@ -218,6 +218,98 @@ end_partial: home-end
       </div>
     </section>
 
+    <!-- 3D ship: turn it and pick a place (assets/js/ship-scene.js, started by site.js when needed) -->
+    <section class="section section--navy ship-view" aria-labelledby="ship-title" data-tabs data-ship-view>
+      <div class="container ship-view__head">
+        <div class="section-head" data-reveal>
+          <p class="kicker kicker--blue">3D ship view</p>
+          <h2 id="ship-title">See where each team works</h2>
+          <p>Turn the ship to look around it. Pick a place to go closer.</p>
+        </div>
+      </div>
+      <div class="ship-view__stage" data-voyage-stage>
+        <img class="ship-view__poster" src="{{root}}assets/img/ship-3d.webp" width="1920" height="900" alt="" loading="lazy" decoding="async">
+        <canvas class="voyage__canvas" aria-hidden="true"></canvas>
+        <div class="ship-view__shade" aria-hidden="true"></div>
+        <div class="voyage__hotspots" aria-hidden="true"></div>
+      </div>
+      <div class="container ship-view__foot">
+        <div class="ship-view__controls">
+          <button class="btn btn--gold ship-view__start" type="button" data-ship-start hidden>Open the 3D Ship</button>
+          <p class="ship-view__wait" role="status"><span class="ship-view__loading">Loading the 3D ship…</span><span class="ship-view__sorry">The 3D ship cannot open on this device. You can still read about each place.</span></p>
+          <div class="ship-view__turn">
+            <span class="ship-view__hint" aria-hidden="true">Drag to turn</span>
+            <button class="slides__btn" type="button" data-turn="-1" aria-label="Turn the ship left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg></button>
+            <button class="slides__btn" type="button" data-turn="1" aria-label="Turn the ship right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
+            <button class="btn btn--gold" type="button" data-free-open>Open Free View</button>
+          </div>
+        </div>
+        <div class="ship-view__places" role="tablist" aria-label="Places on the ship">
+          <button class="ship-place" type="button" role="tab" id="ship-tab-all" aria-controls="ship-all" aria-selected="true"><b>Whole ship</b><span>All the teams</span></button>
+          <button class="ship-place" type="button" role="tab" id="ship-tab-bridge" aria-controls="ship-bridge" aria-selected="false"><b>Bridge</b><span>Deck team</span></button>
+          <button class="ship-place" type="button" role="tab" id="ship-tab-engine" aria-controls="ship-engine" aria-selected="false"><b>Engine room</b><span>Engine team</span></button>
+          <button class="ship-place" type="button" role="tab" id="ship-tab-radar" aria-controls="ship-radar" aria-selected="false"><b>Electronics</b><span>Electrical team</span></button>
+          <button class="ship-place" type="button" role="tab" id="ship-tab-mooring" aria-controls="ship-mooring" aria-selected="false"><b>Mooring deck</b><span>GP Ratings</span></button>
+          <button class="ship-place" type="button" role="tab" id="ship-tab-galley" aria-controls="ship-galley" aria-selected="false"><b>Galley</b><span>Catering team</span></button>
+        </div>
+        <div class="ship-view__cards">
+          <div class="ship-view__card" role="tabpanel" id="ship-all" aria-labelledby="ship-tab-all">
+            <h3>A container ship, 240 metres long</h3>
+            <p>This is the kind of ship that carries goods between countries. Turn it to look around, then pick a place to see who works there.</p>
+            <a class="link-arrow" href="{{root}}ship-tour.html">Take the full ship tour</a>
+          </div>
+          <div class="ship-view__card" role="tabpanel" id="ship-bridge" aria-labelledby="ship-tab-bridge">
+            <h3>The bridge</h3>
+            <p>The captain and the deck officers steer the ship from here. Someone is on watch day and night.</p>
+            <a class="link-arrow" href="{{root}}career-paths.html#deck">Read about the deck team</a>
+          </div>
+          <div class="ship-view__card" role="tabpanel" id="ship-engine" aria-labelledby="ship-tab-engine">
+            <h3>The engine room</h3>
+            <p>It is below the funnel, the ship's chimney. Marine engineers run and repair the engine and all the machines.</p>
+            <a class="link-arrow" href="{{root}}career-paths.html#engine">Read about the engine team</a>
+          </div>
+          <div class="ship-view__card" role="tabpanel" id="ship-radar" aria-labelledby="ship-tab-radar">
+            <h3>Radar and electronics</h3>
+            <p>The Electro-Technical Officer (ETO) looks after the radar, the power supply and the automatic controls.</p>
+            <a class="link-arrow" href="{{root}}career-paths.html#electrical">Read about the electrical team</a>
+          </div>
+          <div class="ship-view__card" role="tabpanel" id="ship-mooring" aria-labelledby="ship-tab-mooring">
+            <h3>The mooring deck</h3>
+            <p>The crew ties the ship to the port with thick ropes here. GP Ratings do much of this hands-on work.</p>
+            <a class="link-arrow" href="{{root}}gp-rating.html">Read about GP Rating</a>
+          </div>
+          <div class="ship-view__card" role="tabpanel" id="ship-galley" aria-labelledby="ship-tab-galley">
+            <h3>The galley</h3>
+            <p>The galley is the ship's kitchen. The catering team cooks here and looks after the whole crew.</p>
+            <a class="link-arrow" href="{{root}}career-paths.html#catering">Read about the catering team</a>
+          </div>
+        </div>
+      </div>
+      <!-- Full screen: the ship on its own, free to turn any way (the scene above moves in here while it is open) -->
+      <dialog class="ship-free" data-free aria-labelledby="ship-free-title">
+        <div class="ship-free__head">
+          <h3 id="ship-free-title">Turn it any way you like</h3>
+          <p class="ship-free__mouse">Drag to turn the ship, even upside down. Scroll to zoom. Right-click and drag to move it.</p>
+          <p class="ship-free__touch">Drag with one finger to turn the ship, even upside down. Use two fingers to zoom, move or twist it.</p>
+        </div>
+        <button class="ship-free__close slides__btn" type="button" data-free-close aria-label="Close the free view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <div class="ship-free__bar" role="group" aria-label="Look at the ship from">
+          <button class="ship-free__btn" type="button" data-face="front">Front</button>
+          <button class="ship-free__btn" type="button" data-face="side">Side</button>
+          <button class="ship-free__btn" type="button" data-face="back">Back</button>
+          <button class="ship-free__btn" type="button" data-face="top">Top</button>
+          <button class="ship-free__btn" type="button" data-face="under">Underneath</button>
+          <button class="ship-free__btn" type="button" data-face="start">Start again</button>
+        </div>
+        <div class="ship-free__zoom">
+          <button class="slides__btn" type="button" data-zoom="0.72" aria-label="Go closer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button class="slides__btn" type="button" data-zoom="1.39" aria-label="Go further away"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        </div>
+      </dialog>
+    </section>
+
+    <script type="text/plain" data-ship-code></script>
+
     <!-- Slideshow: six guides to start with -->
     <section class="section" aria-labelledby="discover-title">
       <div class="container">
@@ -337,7 +429,7 @@ end_partial: home-end
         <div class="section-head" data-reveal>
           <p class="kicker kicker--blue">Common questions</p>
           <h2 id="faq-title">Quick answers for students and parents</h2>
-          <p>Short answers to help you start. The Guides page has more.</p>
+          <p>Short answers to help you start. The FAQs page has them all.</p>
         </div>
         <div class="acc-list">
           <details class="acc" data-reveal style="--i:0">
@@ -361,7 +453,7 @@ end_partial: home-end
             <div class="acc__body"><p>Yes. Parents and guardians are welcome to join the talk. They can look at the course rules, costs and institute details before anyone decides.</p></div>
           </details>
         </div>
-        <div class="section-foot" data-reveal><a class="btn btn--outline" href="{{root}}knowledge-centre.html#answers">See More Answers <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        <div class="section-foot" data-reveal><a class="btn btn--outline" href="{{root}}faqs.html">See All FAQs <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </div>
     </section>
 
