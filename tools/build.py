@@ -193,6 +193,16 @@ def placeholder_report(pages):
     (ROOT / "PLACEHOLDERS.md").write_text("\n".join(lines), encoding="utf-8")
 
 
+def wrap_long_cells(page):
+    """Wrap long table cells so the CSS can keep their lines under 65 characters."""
+    def cell(m):
+        text = re.sub(r"<[^>]+>", "", html.unescape(m.group(2))).strip()
+        if len(text) <= 60 or re.search(r"<(p|div|ul|ol|dl)\b", m.group(2)):
+            return m.group(0)
+        return f'{m.group(1)}<span class="cell">{m.group(2)}</span></td>'
+    return re.sub(r"(<td\b[^>]*>)(.*?)</td>", cell, page, flags=re.S)
+
+
 def build():
     layout = (SRC / "layout.html").read_text(encoding="utf-8")
     pages = sorted((SRC / "pages").glob("*.html"))
@@ -224,11 +234,11 @@ def build():
             assert "</script" not in scene.lower()
             page = page.replace(scene_tag, f'<script type="module">\n{scene}\n</script>')
         # Cache-bust CSS and JS so visitors always get the latest version.
-        for asset in ("assets/css/site.css", "assets/js/site.js", "assets/js/ship-scene.js"):
+        for asset in ("assets/css/site.css", "assets/js/site.js", "assets/js/ship-scene.js", "assets/js/hero-film.js", "assets/js/scroll-motion.js"):
             digest = hashlib.md5((ROOT / asset).read_bytes()).hexdigest()[:8]
             page = page.replace(f'{root}{asset}"', f'{root}{asset}?v={digest}"')
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(page, encoding="utf-8")
+        out.write_text(wrap_long_cells(page), encoding="utf-8")
         report.append((out.name, page))
         written.append(out.relative_to(ROOT).as_posix())
     placeholder_report(report)

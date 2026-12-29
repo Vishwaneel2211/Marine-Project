@@ -1,0 +1,67 @@
+<script>
+  /* Headline reveal: letters, then the sentence, then the button. Plays once, about 1.2 seconds.
+     It sits right after the text so nothing flashes. The text is plain HTML: without this script it simply shows. */
+  (function () {
+    var box = document.querySelector('.hero--home .hero__inner');
+    var STEP = 30, LINE = 120, LAST = 680, END = 1200;   /* ms: between letters, between lines, last letter starts, all done */
+    function show() { box.classList.remove('is-waiting', 'is-playing'); }
+
+    function play() {
+      var h1 = box.querySelector('h1'), plain = h1.innerHTML, size = parseFloat(getComputedStyle(h1).fontSize);
+      try {
+        /* Note where each letter sits, so the split headline looks the same as the plain one */
+        var letters = [], lines = [], range = document.createRange(), walk = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT), nodes = [], node;
+        while ((node = walk.nextNode())) if (node.data.trim()) nodes.push(node);
+        nodes.forEach(function (n) {
+          var bits = document.createDocumentFragment();
+          var found = n.data.split(/(\s+)/), at = 0;
+          found.forEach(function (part) {
+            if (!part.trim()) { bits.append(part); at += part.length; return; }
+            var word = document.createElement('span');
+            word.className = 'hero__word';
+            Array.from(part).forEach(function (ch) {
+              range.setStart(n, at); range.setEnd(n, at += ch.length);
+              var r = range.getBoundingClientRect(), el = document.createElement('span');
+              el.className = 'hero__letter';
+              el.textContent = ch;
+              word.append(el);
+              var line = lines.findIndex(function (l) { return Math.abs(l.top - r.top) < size / 2; });
+              if (line < 0) line = lines.push({ top: r.top, count: 0 }) - 1;
+              letters.push({ el: el, x: r.left, line: line, n: lines[line].count++ });
+            });
+            bits.append(word);
+          });
+          n.__bits = bits;
+        });
+        nodes.forEach(function (n) { n.replaceWith(n.__bits); });
+        Array.from(h1.children).forEach(function (el) { el.setAttribute('aria-hidden', 'true'); });
+
+        /* Letters in separate boxes lose their fine spacing: put it back */
+        var now = letters.map(function (l) { return l.el.getBoundingClientRect().left; });
+        var gap = lines.reduce(function (g, l, i) { return i ? Math.min(g, (LAST - STEP * (l.count - 1)) / i) : g; }, LINE);
+        letters.forEach(function (l, i) {
+          if (l.n) l.el.style.marginLeft = ((l.x - letters[i - 1].x - now[i] + now[i - 1]) / size).toFixed(4) + 'em';
+          l.el.style.animationDelay = Math.max(0, Math.round(l.line * gap + l.n * STEP)) + 'ms';
+        });
+        box.classList.replace('is-waiting', 'is-playing');
+        setTimeout(function () { h1.innerHTML = plain; show(); }, END + 100);
+      } catch (e) { h1.innerHTML = plain; show(); }
+    }
+
+    /* The intro film covers the page at first: start as it fades away */
+    var fading = 0;
+    function whenClear() {
+      var film = document.querySelector('.mni-overlay');
+      if (film && film.classList.contains('mni-hidden')) fading = fading || Date.now();
+      if ((film && !(fading && Date.now() - fading > 350)) || document.documentElement.classList.contains('has-intro')) { setTimeout(whenClear, 50); return; }
+      Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 500); })]).then(play);
+    }
+
+    try {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      box.classList.add('is-waiting');
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(whenClear, 0); });
+      else whenClear();
+    } catch (e) { show(); }
+  })();
+  </script>

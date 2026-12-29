@@ -10,6 +10,26 @@
   var y = $('[data-year]');
   if (y) y.textContent = new Date().getFullYear();
 
+  /* ---------- Development only: press G to show the layout grid ---------- */
+  if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+    var gridTool = document.createElement('script');
+    gridTool.src = './assets/js/dev-grid.js';
+    document.head.appendChild(gridTool);
+  }
+
+  /* ---------- One animation loop for the whole page: every script asks for its next frame here ---------- */
+  var frameTasks = [], frameAsked = false;
+  function runFrame(now) {
+    var tasks = frameTasks;
+    frameTasks = []; frameAsked = false;
+    tasks.forEach(function (fn) { try { fn(now); } catch (e) { setTimeout(function () { throw e; }); } });
+  }
+  function frame(fn) {
+    if (frameTasks.indexOf(fn) < 0) frameTasks.push(fn);
+    if (!frameAsked) { frameAsked = true; requestAnimationFrame(runFrame); }
+  }
+  window.siteFrame = frame;
+
   /* ---------- Header: transparent over the hero, solid once scrolled ---------- */
   var header = $('[data-header]');
   var voyage = $('[data-voyage]');
@@ -87,7 +107,7 @@
       if (rail) rail.classList.toggle('is-on', railLinks.some(function (a) { return +a.getAttribute('data-rail') === active; }));
       railLinks.forEach(function (a) { a.classList.toggle('is-active', +a.getAttribute('data-rail') === active); });
     }
-    window.addEventListener('scroll', function () { if (!vTick) { vTick = true; requestAnimationFrame(voyageUpdate); } }, { passive: true });
+    window.addEventListener('scroll', function () { if (!vTick) { vTick = true; frame(voyageUpdate); } }, { passive: true });
     window.addEventListener('resize', function () { voyageMeasure(); voyageUpdate(); });
     window.addEventListener('load', function () { voyageMeasure(); voyageUpdate(); });
     voyageMeasure();
@@ -152,7 +172,7 @@
     if (stage && view && ring) {
       irisLayout();
       var iTick = false;
-      window.addEventListener('scroll', function () { if (!iTick) { iTick = true; requestAnimationFrame(function () { iTick = false; irisUpdate(); }); } }, { passive: true });
+      window.addEventListener('scroll', function () { if (!iTick) { iTick = true; frame(function () { iTick = false; irisUpdate(); }); } }, { passive: true });
       window.addEventListener('resize', irisLayout);
       window.addEventListener('load', irisLayout);
     }
@@ -191,7 +211,7 @@
         if (el._run !== run) return;
         var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
         num.textContent = Math.round(target * e);
-        if (k < 1) requestAnimationFrame(step);
+        if (k < 1) frame(step);
       })(t0);
     }
     function moveGlider(tab) {
@@ -237,8 +257,37 @@
       if (y > window.innerHeight * 1.2) return;
       heroPhoto.style.transform = 'translate3d(0,' + (y * 0.15).toFixed(1) + 'px,0) scale(' + (1.06 + y * 0.00008).toFixed(4) + ')';
     }
-    window.addEventListener('scroll', function () { if (!pTick) { pTick = true; requestAnimationFrame(parallax); } }, { passive: true });
+    window.addEventListener('scroll', function () { if (!pTick) { pTick = true; frame(parallax); } }, { passive: true });
     parallax();
+  }
+
+  /* ---------- Press effect on iPhones: they only show :active when the page listens for touch ---------- */
+  document.addEventListener('touchstart', function () {}, { passive: true });
+
+  /* ---------- A button that shows how its own task is going: loading, success or error ---------- */
+  var STATE_ICONS = {
+    loading: '<path d="M10 2.5a7.5 7.5 0 1 1-7.5 7.5"/>',
+    success: '<path d="M4 10.5 8.5 15 16 5.5"/>',
+    error: '<path d="M5 5l10 10M15 5 5 15"/>'
+  };
+  function stateButton(btn) {
+    var label = btn.innerHTML, live = document.createElement('span');
+    live.className = 'sr-only';
+    live.setAttribute('role', 'status');
+    btn.after(live);
+    return function (state, text) {
+      live.textContent = state ? text : '';
+      if (!state) {
+        btn.innerHTML = label; btn.style.minWidth = '';
+        btn.removeAttribute('data-state'); btn.removeAttribute('aria-disabled');
+        return;
+      }
+      btn.style.minWidth = btn.offsetWidth + 'px';   // so it never gets narrower while the words change
+      btn.innerHTML = '<span class="btn__state" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + STATE_ICONS[state] + '</svg></span>' + esc(text);
+      btn.setAttribute('data-state', state);
+      // Not "disabled": that would throw keyboard users off the button
+      if (state === 'error') btn.removeAttribute('aria-disabled'); else btn.setAttribute('aria-disabled', 'true');
+    };
   }
 
   /* ---------- Shared form helpers ---------- */
@@ -339,22 +388,31 @@
     liveValidate(form, rules);
     var summary = $('.error-summary', form);
     var success = form.nextElementSibling && form.nextElementSibling.hasAttribute('data-form-success') ? form.nextElementSibling : null;
-    var btn = $('[type="submit"]', form), label = btn.textContent;
+    var show = stateButton($('[type="submit"]', form)), busy = false;
+    form.addEventListener('input', function () { if (!busy) show(null); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (busy) return;
+      show(null);
       if (!validateAll(form, rules, summary)) return;
       var data = { form: form.getAttribute('data-enquiry-form'), page: location.pathname, submitted: new Date().toISOString() };
       Array.prototype.forEach.call(form.elements, function (el) {
         if (!el.name) return;
         data[el.name] = el.type === 'checkbox' ? el.checked : el.value.trim();
       });
-      btn.disabled = true; btn.textContent = 'Sending…';
+      busy = true;
+      show('loading', 'Sending…');
+      // The button shows the result for a moment, then the full message opens
       function done(sent) {
-        btn.disabled = false; btn.textContent = label;
-        if (!success) return;
-        $('[data-form-offline]', success).hidden = sent;
-        $('[data-form-sent]', success).hidden = !sent;
-        form.hidden = true; success.hidden = false; success.focus();
+        if (sent) show('success', 'Sent'); else show('error', 'Not sent');
+        setTimeout(function () {
+          busy = false;
+          if (!success) return;
+          show(null);
+          $('[data-form-offline]', success).hidden = sent;
+          $('[data-form-sent]', success).hidden = !sent;
+          form.hidden = true; success.hidden = false; success.focus();
+        }, 900);
       }
       if (!cfg.endpoint) { setTimeout(function () { done(false); }, reduced ? 50 : 500); return; }
       var headers = { 'Content-Type': 'application/json', 'Accept': 'application/json' };
@@ -362,9 +420,11 @@
       fetch(cfg.endpoint, { method: 'POST', headers: headers, body: JSON.stringify(data) })
         .then(function (r) { if (!r.ok) throw new Error(r.status); done(true); })
         .catch(function () {
-          btn.disabled = false; btn.textContent = label;
+          busy = false;
+          show('error', 'Not sent. Try again');
           $('ul', summary).innerHTML = '<li>Sorry, your message could not be sent. Please try again, or contact us by phone or email.</li>';
-          summary.hidden = false; summary.focus();
+          // Leave the button's error in view for a moment, unless they are already trying again
+          setTimeout(function () { if (!busy) { summary.hidden = false; summary.focus(); } }, 900);
         });
     });
     if (success) {
@@ -424,11 +484,11 @@
         e.preventDefault();
         if (d.open) {
           body.style.height = body.scrollHeight + 'px';
-          requestAnimationFrame(function () { body.style.height = '0px'; });
+          frame(function () { body.style.height = '0px'; });
           body.addEventListener('transitionend', function te() { body.removeEventListener('transitionend', te); d.open = false; body.style.height = ''; });
         } else {
           d.open = true; body.style.height = '0px';
-          requestAnimationFrame(function () { body.style.height = body.scrollHeight + 'px'; });
+          frame(function () { body.style.height = body.scrollHeight + 'px'; });
           body.addEventListener('transitionend', function te() { body.removeEventListener('transitionend', te); body.style.height = ''; });
         }
       });
@@ -507,18 +567,53 @@
     });
   });
 
-  /* ---------- Route line and timeline draw as they scroll into view ---------- */
+  /* ---------- Route line and timeline draw as they scroll into view ----------
+     The six steps also hold still: the section stays on the screen while scrolling sails the route
+     from step 1 to step 6, then the page moves on. Scrolling back plays it backward.
+     On screens too short for the heading and all steps together, the section scrolls as normal. */
   $$('[data-route], [data-timeline]').forEach(function (el) {
     if (reduced) { el.style.setProperty('--p', 1); return; }
-    var tick = false;
+    var tick = false, held = false, run = 0;
+    var section = el.hasAttribute('data-route') && el.closest('.section--route'), hold;
+    if (section) {
+      hold = document.createElement('div');
+      hold.className = 'route-hold';
+      section.before(hold);
+      hold.append(section);
+    }
+    function fits() { return el.getBoundingClientRect().bottom - section.getBoundingClientRect().top <= window.innerHeight - 12; }
+    function measure() {
+      if (!section) return;
+      hold.classList.add('is-held');
+      hold.classList.remove('is-tight');
+      held = fits();
+      if (!held) { hold.classList.add('is-tight'); held = fits(); }
+      if (!held) hold.classList.remove('is-held', 'is-tight');
+      run = held ? Math.round(window.innerHeight * 1.3) : 0;
+      hold.style.height = held ? section.offsetHeight + run + 'px' : '';
+      upd();
+    }
     function upd() {
       tick = false;
-      var r = el.getBoundingClientRect(), vh = window.innerHeight;
-      var p = Math.min(1, Math.max(0, (vh * 0.8 - r.top) / (r.height + vh * 0.2)));
-      el.style.setProperty('--p', p.toFixed(3));
+      var p, vh = window.innerHeight;
+      if (held) {
+        /* A short rest before the ship leaves and after it arrives */
+        p = (-hold.getBoundingClientRect().top / run - 0.05) / 0.8;
+      } else {
+        var r = el.getBoundingClientRect();
+        p = (vh * 0.8 - r.top) / (r.height + vh * 0.2);
+      }
+      el.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(3));
     }
-    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
-    upd();
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; frame(upd); } }, { passive: true });
+    if (!section) { upd(); return; }
+    window.addEventListener('resize', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    /* Reaching a button below the edge with the keyboard goes to the end of the hold, where it shows */
+    section.addEventListener('focusin', function (e) {
+      if (held && e.target.getBoundingClientRect().bottom > window.innerHeight) window.scrollTo({ top: hold.getBoundingClientRect().bottom + window.scrollY - window.innerHeight, behavior: 'instant' });
+    });
+    measure();
   });
 
   /* ---------- Slideshows ----------
@@ -555,7 +650,7 @@
     track.addEventListener('scroll', function () {
       if (sTick) return;
       sTick = true;
-      requestAnimationFrame(function () { sTick = false; mark(Math.round(track.scrollLeft / Math.max(1, track.clientWidth))); });
+      frame(function () { sTick = false; mark(Math.round(track.scrollLeft / Math.max(1, track.clientWidth))); });
     }, { passive: true });
     window.addEventListener('resize', function () { track.scrollTo({ left: now * track.clientWidth, behavior: 'auto' }); });
     // Any deliberate move stops the automatic slideshow for good.
@@ -669,7 +764,7 @@
         : me.level === 'diploma' || me.level === 'degree' ? '<p>If you also passed 12th with PCM, choose that option to see the officer courses too.</p>' : '';
       if (me.colour === 'yes' || me.colour === 'unsure') tip += '<p>Get a colour vision test with an approved medical examiner before you pay any fee.</p>';
       fOut.innerHTML = '<h3>Courses to look at</h3><p>This is only a guide. The institute and the authority make the final decision.</p>' + tip +
-        '<ul class="routes">' + rows.join('') + '</ul><a class="btn btn--navy btn--sm" style="margin-top:22px" href="./contact.html">Talk to us about these</a>';
+        '<ul class="routes">' + rows.join('') + '</ul><a class="btn btn--navy btn--sm" style="margin-top:var(--s-24)" href="./contact.html">Talk to us about these</a>';
       fOut.focus({ preventScroll: true });
       if (window.innerWidth <= 900) fOut.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
     });
