@@ -100,11 +100,11 @@
         height: 100vh;
         height: 100dvh;
         overflow: hidden;
-        background: #020b16;
+        background: var(--ink, #10242E);
         opacity: 1;
         transition: opacity var(--mni-fade-ms, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
-        font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-        color: #f8fafc;
+        font-family: var(--font, "Segoe UI", system-ui, sans-serif);
+        color: var(--paper, #F6FBFD);
         -webkit-font-smoothing: antialiased;
         user-select: none;
       }
@@ -178,9 +178,7 @@
       .mni-scrim {
         position: absolute;
         inset: 0;
-        background:
-          radial-gradient(ellipse at center, rgba(2, 11, 22, 0.20) 0%, rgba(2, 11, 22, 0.58) 72%, rgba(2, 11, 22, 0.82) 100%),
-          linear-gradient(180deg, rgba(2, 11, 22, 0.52) 0%, rgba(2, 11, 22, 0.16) 42%, rgba(2, 11, 22, 0.68) 100%);
+        background: var(--scrim, rgb(16 36 46 / .65));
         pointer-events: none;
       }
 
@@ -203,11 +201,11 @@
         max-width: 960px;
         padding: 20px 28px;
         border-radius: 16px;
-        background: rgba(3, 18, 36, 0.24);
+        background: transparent;
         backdrop-filter: blur(4px);
         -webkit-backdrop-filter: blur(4px);
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
-        border: 1px solid rgba(186, 230, 253, 0.18);
+        
+        border: 1px solid var(--slate, #4A606C);
         opacity: 0;
         transform: translateY(18px) scale(0.97);
         animation: mniTitleReveal 950ms cubic-bezier(0.16, 1, 0.3, 1) 180ms forwards;
@@ -226,14 +224,12 @@
 
       .mni-heading {
         margin: 0;
-        font-size: clamp(1.9rem, 5.2vw, 4.1rem);
+        font-size: var(--text-title, clamp(2.375rem, 1.77rem + 2.65vw, 4.25rem));
         font-weight: 800;
-        line-height: 1.1;
-        letter-spacing: 0.03em;
-        color: #ffffff;
-        text-shadow:
-          0 4px 20px rgba(0, 0, 0, 0.72),
-          0 1px 2px rgba(0, 0, 0, 0.85);
+        line-height: var(--leading-tight, 1.08);
+        letter-spacing: var(--tracking-tight, -0.03em);
+        color: inherit;
+        
       }
 
       .mni-divider {
@@ -241,7 +237,7 @@
         height: 2px;
         margin: 16px auto 14px;
         border-radius: 999px;
-        background: linear-gradient(90deg, rgba(56, 189, 248, 0), #38bdf8, #fbbf24, #38bdf8, rgba(56, 189, 248, 0));
+        background: var(--accent, #95CBE3);
         animation: mniDividerExpand 1100ms cubic-bezier(0.16, 1, 0.3, 1) 420ms forwards;
       }
 
@@ -252,12 +248,12 @@
 
       .mni-subheading {
         margin: 0;
-        font-size: clamp(0.85rem, 1.5vw, 1.15rem);
+        font-size: var(--text-label, .875rem);
         font-weight: 500;
-        letter-spacing: 0.2em;
+        letter-spacing: var(--tracking-caps, .08em);
         text-transform: uppercase;
-        color: rgba(224, 242, 254, 0.94);
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+        color: inherit;
+        
         opacity: 0;
         transform: translateY(8px);
         animation: mniSubReveal 850ms cubic-bezier(0.16, 1, 0.3, 1) 620ms forwards;
@@ -277,26 +273,35 @@
         z-index: 5;
         pointer-events: auto;
         cursor: pointer;
-        border: 1px solid rgba(224, 242, 254, 0.35);
-        background: rgba(2, 11, 22, 0.56);
-        color: #f8fafc;
+        border: 1px solid var(--mist, #C9D8DF);
+        background: var(--ink, #10242E);
+        color: var(--paper, #F6FBFD);
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
         padding: 9px 18px;
         border-radius: 999px;
-        font-size: 0.85rem;
+        font-size: var(--text-label, .875rem);
         font-weight: 600;
         letter-spacing: 0.06em;
         text-transform: uppercase;
-        transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+        transition: background-color var(--ui, 150ms ease-out), transform var(--ui, 150ms ease-out);
+        -webkit-tap-highlight-color: transparent;
       }
 
-      .mni-skip-btn:hover,
+      @media (hover: hover) {
+        .mni-skip-btn:hover {
+          background: color-mix(in srgb, var(--paper, #F6FBFD) var(--ui-tint, 8%), var(--ink, #10242E));
+        }
+      }
+
       .mni-skip-btn:focus-visible {
-        background: rgba(14, 165, 233, 0.32);
-        border-color: rgba(125, 211, 252, 0.85);
-        transform: translateY(-1px);
-        outline: none;
+        outline: 3px solid var(--paper, #F6FBFD);
+        outline-offset: 3px;
+      }
+
+      .mni-skip-btn:active {
+        transform: scale(var(--ui-press, 0.97));
+        transition-duration: 0s;
       }
 
       .mni-progress-track {
@@ -306,7 +311,7 @@
         bottom: 0;
         z-index: 5;
         height: 4px;
-        background: rgba(255, 255, 255, 0.16);
+        background: var(--slate, #4A606C);
         pointer-events: none;
       }
 
@@ -315,7 +320,7 @@
         height: 100%;
         transform-origin: left center;
         transform: scaleX(0);
-        background: linear-gradient(90deg, #0ea5e9, #38bdf8, #fbbf24);
+        background: var(--mist, #C9D8DF);
         animation: mniProgress var(--mni-duration-ms, 5000ms) linear forwards;
       }
 
