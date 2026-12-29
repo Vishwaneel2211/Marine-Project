@@ -1523,6 +1523,32 @@ p, dd, li, figcaption { text-wrap: pretty; }
 .faq-split > .section-foot { margin-top: var(--s-24); }
 .faq-split > .section-head:nth-last-child(2) { position: sticky; top: calc(var(--header-h) + 24px); }
 
+/* Guides, course and legal pages: each heading stands beside its text, so the page is filled from side to side */
+@media (min-width: 901px) {
+  .detail > .prose:first-child { grid-column: 1 / 8; }
+  .detail > .prose + .aside-card { grid-column: 8 / -1; position: sticky; }
+  .detail > .prose :is(p, li) { max-width: none; }
+  .container--text > .prose { grid-column: 1 / -1; }
+}
+@media (min-width: 1201px) {
+  .detail > .prose:first-child { grid-column: 1 / 9; padding-right: var(--s-48); }
+  .detail > .prose + .aside-card { grid-column: 9 / -1; }
+}
+@media (min-width: 1200px) {
+  .prose { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); align-content: start; }
+  .prose > * { grid-column: 2; }
+  .prose > :is(.article__meta, .note, .table-wrap, .source, .next-box, h2:has(+ .table-wrap)) { grid-column: 1 / -1; }
+  .prose > .article__meta { padding-block: 0 var(--s-24); }
+  .prose > h2 { grid-column: 1; margin-top: var(--s-48); padding: var(--s-24) var(--s-24) 0 0; border-top: 1px solid var(--line); }
+  .prose > h2:has(+ p + :is(p, ul)) { grid-row: span 2; }
+  .prose > h2 + :not(.table-wrap) { margin-top: var(--s-48); padding-top: calc(var(--s-24) + 2px); border-top: 1px solid var(--line); }
+  .prose > .article__meta + h2, .prose > .article__meta + h2 + :not(.table-wrap) { margin-top: 0; }
+  .prose > h2 + .table-wrap { margin-top: var(--s-24); }
+  .prose > h2 + .acc-list { padding-top: 0; }
+  .prose > h2 + .acc-list > .acc:first-child { border-top: 0; }
+  .container--text > .prose > p { max-width: none; padding-right: 16%; }
+}
+
 /* FAQs page: search and topics stay on the left, all questions by topic on the right */
 .section-head .faq-find { font-size: var(--text-side); font-weight: 700; line-height: var(--leading-snug); letter-spacing: var(--tracking-snug); color: var(--text); }
 .faq-find + p { margin-top: var(--s-8); }
