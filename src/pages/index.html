@@ -24,7 +24,19 @@ end_partial: home-end
         </div>
       </div>
       {{include:hero-reveal}}
-      <a class="hero__down" href="#explore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Scroll to explore</span></a>
+      <a class="hero__down" href="#more-than-cargo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Scroll to explore</span></a>
+    </section>
+
+    <!-- More than cargo: say the wrong idea first, then take one team away (more on more-than-cargo.html) -->
+    <section class="section--navy away away--home" id="more-than-cargo" aria-labelledby="away-title" data-away-box>
+      <div class="container away__head">
+        <h2 id="away-title">Think the Merchant Navy is just import and export?</h2>
+        <p>The cargo is only the reason for the trip. The career is running the ship.</p>
+      </div>
+{{include:team-away}}
+      <div class="container away__end">
+        <a class="btn btn--gold away__more" href="{{root}}more-than-cargo.html">See the full story <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
     </section>
 
     <!-- Page 2: what we do, our purpose, how we help, then the courses -->

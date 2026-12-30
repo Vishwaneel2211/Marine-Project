@@ -1,38 +1,3 @@
-/**
- * merchant-navy-intro.js
- * ----------------------
- * Drop-in, zero-dependency 5-second website intro overlay for:
- *   "Merchant Navy Career Guidance"
- *
- * Designed to pair with your realistic 360-degree floating-ship intro video
- * while keeping the heading razor-sharp and correctly spelled as real HTML/CSS
- * text. Includes a built-in animated ocean fallback with a ship floating on the
- * surface if no videoSrc is provided or if the video fails to load.
- *
- * Quick Usage (HTML):
- *   <script src="merchant-navy-intro.js"></script>
- *   <script>
- *     MerchantNavyIntro.init({
- *       videoSrc: 'intro.mp4',            // Path/URL to your realistic MP4 video
- *       heading: 'Merchant Navy Career Guidance',
- *       subheading: 'Shipping \u2022 Marine \u2022 Education \u2022 Guidance',
- *       durationMs: 5000,                 // Exact intro duration (5 seconds)
- *       startTimeSec: 0,                  // Trim opening frames (e.g. 0.5) if needed
- *       cameraMotion: 'dynamic',          // 'dynamic' | 'subtle' | 'none'
- *       playOncePerSession: false,        // true = show only once per browser session
- *       onComplete: () => console.log('Intro complete')
- *     });
- *   </script>
- *
- * Or zero-script auto-init:
- *   <script src="merchant-navy-intro.js" data-auto-init data-video="intro.mp4"></script>
- *
- * Public API:
- *   MerchantNavyIntro.init(options)   - Start/show the intro overlay
- *   MerchantNavyIntro.skip()          - Skip immediately with smooth fade-out
- *   MerchantNavyIntro.destroy()       - Remove overlay and clean up listeners/timers
- */
-
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
     module.exports = factory();
