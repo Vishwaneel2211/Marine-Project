@@ -40,6 +40,7 @@ SITE = {
     "email": "[EMAIL ADDRESS]",
     "address": "[OFFICE ADDRESS]",
     "hours": "[BUSINESS HOURS]",
+    "stories": "",                        # "yes" shows src/partials/seafarer-stories.html (real people only)
     "social": "",                         # official social profile links, once confirmed
 }
 
@@ -244,7 +245,7 @@ def build():
             scene = (ROOT / "assets/js/ship-scene.js").read_text(encoding="utf-8")
             page = page.replace(code_tag, f'<script type="text/plain" data-ship-code>\n{scene}\n</script>')
         # Cache-bust CSS and JS so visitors always get the latest version.
-        for asset in ("assets/css/site.css", "assets/js/site.js", "assets/js/ship-scene.js", "assets/js/hero-film.js", "assets/js/scroll-motion.js"):
+        for asset in ("assets/css/site.css", "assets/js/site.js", "assets/js/ship-scene.js", "assets/js/hero-film.js", "assets/js/scroll-motion.js", "assets/js/more-than-cargo.js"):
             digest = hashlib.md5((ROOT / asset).read_bytes()).hexdigest()[:8]
             page = page.replace(f'{root}{asset}"', f'{root}{asset}?v={digest}"')
         out.parent.mkdir(parents=True, exist_ok=True)
