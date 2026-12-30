@@ -1,5 +1,5 @@
 /* Home page: motion that follows the scroll position. Nothing here runs on a timer, so it all plays backward too.
-   - Leaving the dark part (the first screen and the night ship), the background goes from dark to light.
+   - Leaving the first screen, the background goes from dark to light.
    - The ship film moves slower than the page and the text moves with it.
    - "What we do, and why" stays in place for one screen of scrolling while its cards arrive.
    Only transform and opacity change. Normal scrolling is never touched.
@@ -42,7 +42,6 @@
     if (!fits) tell.classList.remove('is-pinned', 'is-compact');
     size = {
       hero: hero.offsetHeight,
-      start: Math.max(0, next.getBoundingClientRect().top + window.scrollY - hero.offsetHeight),   /* the colour change begins one screen before the next section */
       pinned: fits,
       top: tell.getBoundingClientRect().top + window.scrollY,
       run: tell.offsetHeight - stage.offsetHeight,
@@ -59,12 +58,12 @@
 
   function update() {
     if (!on) return;
-    var y = Math.max(0, window.scrollY), p = y / size.hero, d = (y - size.start) / size.hero;
+    var y = Math.max(0, window.scrollY), p = y / size.hero;
 
     /* 1. Dark to light. Between 37% and 49% light, neither text colour is clear enough, so those shades are skipped. */
-    var q = between(d, 0.12, 0.88);
+    var q = between(p, 0.12, 0.88);
     var light = q < 0.5 ? q / 0.5 * 0.37 : 0.49 + (q - 0.5) / 0.5 * 0.51;
-    if (d <= 1.1 || lastTone !== 'light') {
+    if (p <= 1.1 || lastTone !== 'light') {
       tone.style.opacity = (1 - light).toFixed(3);
       var name = light < 0.45 ? 'dark' : light < 0.86 ? 'mid' : 'light';
       if (name !== lastTone) { tell.setAttribute('data-tone', name); lastTone = name; }

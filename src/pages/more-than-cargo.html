@@ -36,13 +36,40 @@ end_partial: story-end
       </div>
     </section>
 
-    <!-- 2. Take one team away -->
-    <section class="section--navy away" id="teams" aria-labelledby="away-title" data-away-box>
-      <div class="container away__head">
-        <h2 id="away-title">Take one team away</h2>
-        <p>Every team matters. Remove any one of them and the whole ship is in trouble.</p>
+    <!-- 2. What happens if one team is missing -->
+    <section class="section missing" id="teams" aria-labelledby="missing-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 id="missing-title">What if one team is missing?</h2>
+          <p>Every team matters. Without any one of them, the whole ship is in trouble.</p>
+        </div>
+        <div class="art-grid">
+          <article class="art-card" data-reveal style="--i:0">
+            <a href="{{root}}career-paths.html#deck">
+              <span class="art-card__media">{{photo:deck-crew|(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw}}</span>
+              <span class="art-card__body"><h3>No deck team</h3><p>Nobody steers the ship, keeps watch or follows the route.</p><span class="link-arrow">Meet the deck team</span></span>
+            </a>
+          </article>
+          <article class="art-card" data-reveal style="--i:1">
+            <a href="{{root}}career-paths.html#engine">
+              <span class="art-card__media">{{photo:engine-pipes|(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw}}</span>
+              <span class="art-card__body"><h3>No engine team</h3><p>Nobody runs or repairs the engine. The ship stops in the middle of the sea.</p><span class="link-arrow">Meet the engine team</span></span>
+            </a>
+          </article>
+          <article class="art-card" data-reveal style="--i:2">
+            <a href="{{root}}career-paths.html#electrical">
+              <span class="art-card__media">{{photo:switchboard|(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw}}</span>
+              <span class="art-card__body"><h3>No electrical team</h3><p>When the power, radar or controls fail, there is no specialist on board to find the fault.</p><span class="link-arrow">Meet the electrical team</span></span>
+            </a>
+          </article>
+          <article class="art-card" data-reveal style="--i:3">
+            <a href="{{root}}career-paths.html#catering">
+              <span class="art-card__media">{{photo:galley|(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw}}</span>
+              <span class="art-card__body"><h3>No catering team</h3><p>Nobody cooks for the crew, and there is no shop at sea.</p><span class="link-arrow">Meet the catering team</span></span>
+            </a>
+          </article>
+        </div>
       </div>
-{{include:team-away}}
     </section>
 
     <!-- 3. Match them to a team -->

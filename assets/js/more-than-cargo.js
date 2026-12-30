@@ -1,77 +1,13 @@
-/* "More than cargo": used on the home page and on more-than-cargo.html.
-   1. Take one team away: each switch shows the same ship at night without that team.
-      A still picture changes first; a short moving loop then starts on top of it when the connection allows.
-   2. Match: the visitor picks what they like and sees the team that fits. Nothing is saved or sent.
-   3. Short videos open in a tall pop-up. 4. Share buttons.
+/* "More than cargo" (more-than-cargo.html)
+   1. Match: the visitor picks what they like and sees the team that fits. Nothing is saved or sent.
+   2. Short videos open in a tall pop-up. 3. Share buttons.
    Without this script all the text shows, and the videos can be saved with their links. */
 (function () {
   'use strict';
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var tall = window.matchMedia('(max-width: 900px)');
-  var net = navigator.connection || {};
-  var light = net.saveData || /2g|3g/.test(net.effectiveType || '');
 
-  /* ---------- 1. Take one team away ---------- */
-  $$('[data-away-box]').forEach(function (box) {
-    var switches = $$('[data-away]', box), looks = $$('[data-look]', box), results = $$('[data-result]', box);
-    var now = 'all', near = false, seen = false, folder = $('img', looks[0]).getAttribute('src').split('assets/img/')[0] + 'assets/video/away/';
-    function look(name) { return looks.filter(function (l) { return l.getAttribute('data-look') === name; })[0]; }
-    function still(name) { $('img', look(name)).loading = 'eager'; }
-
-    function roll() {
-      looks.forEach(function (l) {
-        var v = $('video', l), mine = l.getAttribute('data-look') === now;
-        if (!mine || !seen || calm.matches || light || document.hidden) { v.pause(); return; }
-        var src = folder + (tall.matches ? 'tall-' : 'wide-') + now + '.mp4';
-        if (v.getAttribute('src') !== src) { l.classList.remove('is-moving'); v.src = src; }
-        var p = v.play();
-        if (p && p.catch) p.catch(function () {});
-      });
-    }
-    looks.forEach(function (l) { $('video', l).addEventListener('playing', function () { l.classList.add('is-moving'); }); });
-
-    var timer;
-    function show(name) {
-      now = name;
-      switches.forEach(function (s) { s.setAttribute('aria-checked', String(s.getAttribute('data-away') !== name)); });
-      results.forEach(function (r) { r.hidden = r.getAttribute('data-result') !== name; });
-      box.setAttribute('data-now', name);
-      var next = look(name), pic = $('img', next);
-      still(name);
-      // The new picture fades in over the old one, so the sea never goes blank between them
-      function swap() {
-        if (now !== name) return;
-        looks.forEach(function (l) { l.classList.toggle('is-under', l !== next && l.classList.contains('is-on')); l.classList.toggle('is-on', l === next); });
-        clearTimeout(timer);
-        timer = setTimeout(function () { looks.forEach(function (l) { l.classList.remove('is-under'); }); }, 900);
-        roll();
-      }
-      if (pic.complete) swap(); else { pic.addEventListener('load', swap, { once: true }); pic.addEventListener('error', swap, { once: true }); }
-    }
-    switches.forEach(function (s) {
-      s.addEventListener('click', function () { var name = s.getAttribute('data-away'); show(now === name ? 'all' : name); });
-    });
-    results.forEach(function (r) { r.hidden = r.getAttribute('data-result') !== 'all'; });
-    box.classList.add('is-ready');
-
-    if ('IntersectionObserver' in window) {
-      // Close by: get the other pictures ready, so a switch answers at once
-      var ready = new IntersectionObserver(function (en) {
-        if (near || !en[en.length - 1].isIntersecting) return;
-        near = true; ready.disconnect();
-        looks.forEach(function (l) { still(l.getAttribute('data-look')); });
-      }, { rootMargin: '600px 0px' });
-      ready.observe(box);
-      new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; roll(); }, { threshold: 0.15 }).observe(box);
-    }
-    document.addEventListener('visibilitychange', roll);
-    calm.addEventListener('change', roll);
-    tall.addEventListener('change', roll);
-  });
-
-  /* ---------- 2. Match ---------- */
+  /* ---------- 1. Match ---------- */
   var FITS = {
     lead: { deck: 2 }, maps: { deck: 2 }, calm: { deck: 1, engine: 1 }, physics: { engine: 1, deck: 1, electrical: 1 },
     fix: { engine: 2 }, hands: { engine: 1, electrical: 1, catering: 1 }, power: { electrical: 2 }, faults: { electrical: 1, engine: 1 },
@@ -107,7 +43,7 @@
     update();
   });
 
-  /* ---------- 3. Short videos ---------- */
+  /* ---------- 2. Short videos ---------- */
   var pop;
   $$('[data-short]').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -131,7 +67,7 @@
     });
   });
 
-  /* ---------- 4. Share: the phone's own share sheet, or WhatsApp with the link filled in ---------- */
+  /* ---------- 3. Share: the phone's own share sheet, or WhatsApp with the link filled in ---------- */
   $$('[data-share]').forEach(function (a) {
     var url = location.href.split('#')[0], words = 'More than cargo: what the Merchant Navy really is';
     a.href = 'https://wa.me/?text=' + encodeURIComponent(words + '\n' + url);
